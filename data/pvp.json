@@ -2,10 +2,12 @@
  "version": 1,
  "about": "Made by scripts/update-pvp-data.mjs. League calendar: LeekDuck via ScrapedDuck. Rankings: PvPoke (MIT licence).",
  "checked": {
-  "leagues": "2026-12-08T18:39:51.837Z",
-  "rankings": "2026-12-08T18:39:51.837Z"
+  "leagues": "2026-12-10T03:14:24.690Z",
+  "rankings": "2026-12-10T03:14:24.690Z"
  },
- "errors": [],
+ "errors": [
+  "Skipped an odd Battle League entry: {\"eventID\":\"gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-1\",\"name\":\"Great League: Mega Edition"
+ ],
  "seasons": [
   {
    "name": "Twilight Trails",
@@ -64,6 +66,10 @@
    "title": "Custom"
   },
   {
+   "name": "euic2027",
+   "title": "EUIC 2027 Championship Series Cup"
+  },
+  {
    "name": "fable",
    "title": "Fable Cup"
   },
@@ -106,6 +112,10 @@
   {
    "name": "mountain",
    "title": "Mountain Cup"
+  },
+  {
+   "name": "paw",
+   "title": "Paw Cup"
   },
   {
    "name": "premier",
