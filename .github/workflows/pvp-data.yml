@@ -7,6 +7,7 @@
 #   3. publishes the site to GitHub Pages
 # If a data source had a problem, the last good data is kept, the site is still published,
 # and the run is then marked as failed so GitHub emails you.
+# Smaller oddities (such as one calendar entry with strange dates) show as a warning on the run, with no email.
 #
 # One-off setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
 
@@ -91,6 +92,13 @@ jobs:
       - name: Publish
         id: deploy
         uses: actions/deploy-pages@v5
+
+      - name: Report data warnings
+        if: steps.update.outputs.warnings != ''
+        env:
+          WARNINGS: ${{ steps.update.outputs.warnings }}
+        run: |
+          echo "::warning::Battle League data (no action needed unless it keeps happening): $WARNINGS"
 
       - name: Report data problems
         if: steps.update.outcome == 'failure' || steps.update.outputs.errors != '0' || steps.save.outputs.failed == 'true'

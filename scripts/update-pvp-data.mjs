@@ -11,6 +11,8 @@
 //
 // If a source is down or returns something odd, the last good data is kept and the problem is
 // reported (the GitHub workflow then fails, which sends an email). The site keeps working.
+// A single calendar entry with odd dates is only a warning (shown on the run, no email), unless it
+// could be leaving the site with no league for right now.
 //
 // Runs every few hours from .github/workflows/pvp-data.yml. To run it yourself: node scripts/update-pvp-data.mjs
 //
@@ -30,7 +32,8 @@ const NOW = process.env.PVP_NOW ? Date.parse(process.env.PVP_NOW) : Date.now();
 const DAY = 864e5;
 const KEEP_PAST_DAYS = 14;   // drop weeks that ended longer ago than this
 const RANK_AHEAD_DAYS = 14;  // fetch rankings for leagues starting within this many days
-const errors = [];
+const errors = [];    // real problems: the workflow fails and GitHub emails you
+const warnings = [];  // worth a look but not urgent: shown on the run, no email
 
 if (!Number.isFinite(NOW)) throw new Error("PVP_NOW is not a valid date");
 
@@ -152,20 +155,25 @@ async function main() {
   const prevChecked = prev.checked || {};
 
   // 1. League weeks and seasons from LeekDuck (via ScrapedDuck)
-  let freshWeeks = null, freshSeasons = null;
+  let freshWeeks = null, freshSeasons = null, skipped = 0;
+  const keepIds = new Set(); // saved weeks whose calendar entry now has odd dates: keep our saved copy
   try {
     const events = await getJSON(EVENTS_URL);
     if (!Array.isArray(events) || events.length < 5) throw new Error("event list is empty or not a list");
     freshWeeks = []; freshSeasons = [];
+    const savedIds = new Set((prev.weeks || []).map(w => w.id).filter(Boolean));
     for (const ev of events) {
       if (!ev || typeof ev !== "object") continue;
       if (ev.eventType === "go-battle-league") {
         const s = Date.parse(ev.start), e = Date.parse(ev.end);
         if (!Number.isFinite(s) || !Number.isFinite(e) || e <= s || e - s > 31 * DAY || !ev.name) {
-          errors.push(`Skipped an odd Battle League entry: ${JSON.stringify(ev).slice(0, 160)}`);
+          // Usually a week that has finished, or a calendar page caught mid-edit. Not worth an email.
+          const what = `${ev.name || ev.eventID || "unnamed entry"} (start: ${ev.start ?? "none"}, end: ${ev.end ?? "none"})`;
+          if (ev.eventID && savedIds.has(String(ev.eventID))) { keepIds.add(String(ev.eventID)); console.log(`Kept the saved dates for: ${what}`); }
+          else { warnings.push(`Skipped a Battle League entry with odd dates: ${what}`); skipped++; }
           continue;
         }
-        freshWeeks.push({ key: `${iso(s)}|${iso(e)}`, title: String(ev.name), start: iso(s), end: iso(e), link: String(ev.link || "") });
+        freshWeeks.push({ key: `${iso(s)}|${iso(e)}`, ...(ev.eventID ? { id: String(ev.eventID) } : {}), title: String(ev.name), start: iso(s), end: iso(e), link: String(ev.link || "") });
       } else if (ev.eventType === "season" && ev.name && ev.start && ev.end) {
         freshSeasons.push({ name: String(ev.name), start: String(ev.start), end: String(ev.end) });
       }
@@ -176,13 +184,18 @@ async function main() {
 
   // Merge weeks. The calendar is trusted for weeks that haven't started; a week that has
   // started is kept even if the calendar has dropped it.
-  let weeks = (prev.weeks || []).map(w => ({ key: w.key, title: w.title, start: w.start, end: w.end, link: w.link || "", ...(w.manual ? { manual: true } : {}) }));
+  let weeks = (prev.weeks || []).map(w => ({ key: w.key, ...(w.id ? { id: w.id } : {}), title: w.title, start: w.start, end: w.end, link: w.link || "", ...(w.manual ? { manual: true } : {}) }));
   if (freshWeeks && freshWeeks.length) {
     const keys = new Set(freshWeeks.map(w => w.key));
-    weeks = weeks.filter(w => !keys.has(w.key) && (Date.parse(w.start) <= NOW || w.manual)).concat(freshWeeks);
+    weeks = weeks.filter(w => !keys.has(w.key) && (Date.parse(w.start) <= NOW || w.manual || keepIds.has(w.id))).concat(freshWeeks);
   }
   for (const w of add) { weeks = weeks.filter(x => x.key !== w.key); weeks.push(w); }
   weeks = weeks.filter(w => Date.parse(w.end) > NOW - KEEP_PAST_DAYS * DAY).sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+
+  // A skipped entry only matters enough to email about if it may be the week that's on right now
+  if (skipped && !weeks.some(w => Date.parse(w.start) <= NOW && Date.parse(w.end) > NOW)) {
+    errors.push("No Battle League week is saved for right now, and a calendar entry was skipped (it may be this week). See the warnings on this run.");
+  }
 
   let seasons = prev.seasons || [];
   if (freshSeasons && freshSeasons.length) {
@@ -253,6 +266,7 @@ async function main() {
       rankings: rankingsOk ? iso(NOW) : (prevChecked.rankings || null)
     },
     errors,
+    warnings,
     seasons,
     cups,
     weeks,
@@ -273,10 +287,11 @@ async function main() {
   console.log(`Ranking lists saved: ${Object.keys(rankings).map(k => `${k} (${rankings[k].dex.length})`).join(", ") || "none"}`);
   if (missing.size) console.log(`No PvPoke list (CP limit only): ${[...missing].join(", ")}`);
   console.log(changed ? "Data changed." : "No change in data.");
+  if (warnings.length) console.log("Warnings (no email):\n- " + warnings.join("\n- "));
   if (errors.length) console.log("Problems:\n- " + errors.join("\n- "));
   if (process.env.GITHUB_OUTPUT) {
-    const summary = errors.join(" / ").replace(/[\r\n]+/g, " ").slice(0, 900);
-    appendFileSync(process.env.GITHUB_OUTPUT, `changed=${changed}\nerrors=${errors.length}\nsummary=${summary}\n`);
+    const oneLine = list => list.join(" / ").replace(/[\r\n]+/g, " ").slice(0, 900);
+    appendFileSync(process.env.GITHUB_OUTPUT, `changed=${changed}\nerrors=${errors.length}\nsummary=${oneLine(errors)}\nwarnings=${oneLine(warnings)}\n`);
   }
 }
 
