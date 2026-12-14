@@ -20,7 +20,7 @@ Build Pokémon GO search strings by tapping instead of typing. Pick what you wan
 - Share a search as a link
 - Paste in any search string to edit it
 - Trade list builder: pick regional forms (e.g. Hisuian Voltorb but not Kanto Voltorb), with name suggestions, spell-checking and shareable lists
-- Battle League: what's on now: a ready-made search for each GO Battle League league and cup that's currently live, using PvPoke's rankings. Type any rank range for each one (e.g. 1 to 100), or leave it blank for every ranked Pokémon; each box shows how far that cup's rankings go. Updates itself every few hours
+- Battle League: what's on now: a ready-made search for each GO Battle League league and cup that's currently live. By default it finds everything that can enter (the CP limit plus the cup's allowed types and banned Pokémon), so you can just tap Copy. Switch to “PvPoke ranked” to use PvPoke's rankings instead: type any rank range (e.g. 1 to 100), or leave it blank for every ranked Pokémon. Updates itself every few hours
 - Works offline once you've opened it
 - Works on any phone; add it to your home screen to use it like an app
 - Free, no sign-up, no cookies
@@ -39,7 +39,7 @@ Battle League schedule from [LeekDuck](https://leekduck.com/events/) via [Scrape
 
 ## How the Battle League section stays up to date
 
-A GitHub Actions workflow (`.github/workflows/pvp-data.yml`) runs every 6 hours. It runs `scripts/update-pvp-data.mjs`, which reads the league calendar and PvPoke's rankings and saves them to `data/pvp.json`, then publishes the site. If a source is down or sends something odd, the last good data is kept, the site still publishes, and the run is marked as failed so GitHub sends an email. The site warns visitors if the data is more than 2 days old.
+A GitHub Actions workflow (`.github/workflows/pvp-data.yml`) runs every 6 hours. It runs `scripts/update-pvp-data.mjs`, which reads the league calendar, PvPoke's rankings and each cup's entry rules, and saves them to `data/pvp.json`, then publishes the site. If a source is down or sends something odd, the last good data is kept, the site still publishes, and the run is marked as failed so GitHub sends an email. The site warns visitors if the data is more than 2 days old.
 
 ---
 
