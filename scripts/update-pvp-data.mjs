@@ -5,7 +5,8 @@
 //   1. Reads which GO Battle League leagues and cups are on, and when, from LeekDuck's
 //      event calendar (via ScrapedDuck: https://github.com/bigfoott/ScrapedDuck).
 //   2. Matches each league or cup to PvPoke's rankings (https://github.com/pvpoke/pvpoke, MIT licence)
-//      and saves the ranked Pokédex numbers.
+//      and saves the ranked Pokédex numbers, plus each cup's entry rules as search terms
+//      (for the site's "Everything that can enter" option).
 //   3. Merges with the last saved file, so a week that has already started is never lost
 //      (ScrapedDuck sometimes drops the current week once it has begun).
 //
@@ -111,6 +112,106 @@ export function describeLeague(name, cups) {
   return lg;
 }
 
+// ---------- cup rules -> search terms ----------
+// Turns a PvPoke cup's entry rules into game search clauses, for "Everything that can enter".
+// The search is a list of clauses joined with "&" (all must match); each clause is a list of terms
+// joined with "," (any can match). "#25" stands for Pokédex number 25; the site swaps in the name.
+// Works the same way as PvPoke's own filter (GameMaster.generateFilteredPokemonList):
+// every include rule must match, any exclude rule rules a Pokémon out, and a Pokémon listed by name
+// in the include rules is always allowed. Rules that a search can't express are listed in "notes".
+const REGION_TAG = { alolan: "alola", galarian: "galar", hisuian: "hisui", paldean: "paldea" };
+const TAG_TERM = { legendary: "legendary", mythical: "mythical", ultrabeast: "ultra beasts", shadow: "shadow" };
+const TAG_WORD = { legendary: "Legendary", mythical: "Mythical", ultrabeast: "Ultra Beast", shadow: "Shadow" };
+const RULE_WORD = { evolution: "evolution stage", cost: "charged move cost", distance: "buddy distance", move: "move", moveType: "move type" };
+const cap1 = s => s.charAt(0).toUpperCase() + s.slice(1);
+const orList = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " or " + a[a.length - 1];
+
+export function cupRules(cup, cp, pokemon) {
+  const applies = f => f && Array.isArray(f.values) && f.values.length && (!f.leagues || f.leagues.includes(cp));
+  const inc = (cup.include || []).filter(applies), exc = (cup.exclude || []).filter(applies);
+  const real = pokemon.filter(p => p.released !== false && !(p.tags || []).includes("mega") && !/_xs$/.test(p.speciesId));
+  const byId = new Map(pokemon.map(p => [p.speciesId, p]));
+  const region = p => { for (const t of p.tags || []) if (REGION_TAG[t]) return REGION_TAG[t]; return ""; };
+  const isShadow = p => (p.tags || []).includes("shadow") || /_shadow$/.test(p.speciesId);
+  const baseName = p => String(p.speciesName).replace(/\s*\(.*$/, "");
+  const text = [], clauses = [], someForms = [], cantTell = [], cantSearch = [];
+  const add = (list, x) => { if (!list.includes(x)) list.push(x); };
+  const names = a => a.length > 5 ? a.slice(0, 5).join(", ") + ` and ${a.length - 5} more` : orList(a).replace(/ or ([^,]*)$/, " and $1");
+  const done = () => {
+    const notes = [];
+    if (someForms.length) notes.push(`Only some forms of ${names(someForms)} can enter.`);
+    if (cantTell.length) notes.push(`The search can't tell apart the forms of ${names(cantTell)}, so it may include a banned one.`);
+    if (cantSearch.length) notes.push(`The ${orList(cantSearch).replace(/ or ([^,]*)$/, " and $1")} ${cantSearch.length > 1 ? "rules" : "rule"} can't be searched for.`);
+    return { clauses, text: text.join(" · "), notes };
+  };
+  const note = m => add(cantSearch, m);
+
+  // Include rules
+  const idInc = inc.filter(f => f.filterType === "id");
+  const otherInc = inc.filter(f => f.filterType !== "id");
+  const idDex = [];
+  // (A listed Mega means the Pokémon that Mega Evolves into it; a listed Shadow is treated as the species.)
+  const chosen = idInc.flatMap(f => f.values.map(String)).map(id => byId.get(id)).filter(Boolean);
+  for (const p of chosen) {
+    if (!idDex.includes(p.dex)) idDex.push(p.dex);
+    const regions = new Set(chosen.filter(q => q.dex === p.dex).map(q => (q.tags || []).includes("mega") ? "" : region(q)));
+    if (real.some(q => q.dex === p.dex && !regions.has(region(q)))) add(someForms, baseName(p));
+  }
+  for (const f of otherInc) {
+    if (f.filterType === "type") { clauses.push(f.values.map(String)); text.push(orList(f.values.map(cap1)) + " types"); }
+    else if (f.filterType === "dex") {
+      const r = []; for (let k = 0; k + 1 < f.values.length; k += 2) r.push(`${f.values[k]}-${f.values[k + 1]}`);
+      if (r.length) { clauses.push(r); text.push("Pokédex numbers " + r.join(", ").replace(/-/g, "–")); }
+    } else if (f.filterType === "tag" && f.values.every(t => TAG_TERM[t])) {
+      clauses.push(f.values.map(t => TAG_TERM[t])); text.push(orList(f.values.map(t => TAG_WORD[t])) + " Pokémon only");
+    } else note(RULE_WORD[f.filterType] || f.filterType);
+  }
+  if (idDex.length && !otherInc.length) {
+    // Only the listed Pokémon can enter (exclude rules never apply to them)
+    clauses.push(idDex.map(n => `#${n}`));
+    text.push(`Only ${idDex.length} chosen Pokémon`);
+    return done();
+  }
+  if (idDex.length) text.push(`plus ${idDex.length} chosen Pokémon`);
+
+  // Exclude rules
+  const banned = new Set(exc.filter(f => f.filterType === "id").flatMap(f => f.values.map(String)));
+  const isBanned = p => banned.has(p.speciesId) || banned.has(p.speciesId.replace(/_shadow$/, ""));
+  for (const f of exc) {
+    if (f.filterType === "type") { for (const t of f.values) clauses.push([`!${t}`]); text.push("No " + orList(f.values.map(cap1)) + " types"); }
+    else if (f.filterType === "dex") {
+      for (let k = 0; k + 1 < f.values.length; k += 2) clauses.push([`!${f.values[k]}-${f.values[k + 1]}`]);
+    } else if (f.filterType === "tag") {
+      const known = f.values.filter(t => TAG_TERM[t]);
+      for (const t of known) clauses.push([`!${TAG_TERM[t]}`]);
+      if (known.length) text.push("No " + orList(known.map(t => TAG_WORD[t])) + " Pokémon");
+      if (f.values.some(t => !TAG_TERM[t] && t !== "mega")) note("tag");
+    } else if (f.filterType !== "id") note(RULE_WORD[f.filterType] || f.filterType);
+  }
+  // Banned Pokémon: rule out the species, but keep any of its forms that are still allowed,
+  // using the region and shadow terms. Forms a search can't tell apart are left in, with a note.
+  const bannedDex = [...new Set(real.filter(isBanned).map(p => p.dex))];
+  for (const d of bannedDex) {
+    const forms = real.filter(p => p.dex === d), out = forms.filter(isBanned), kept = forms.filter(p => !isBanned(p));
+    const keptRegions = [...new Set(kept.map(region).filter(Boolean))];
+    for (const r of [...new Set(out.map(region))]) {
+      const sOut = new Set(out.filter(p => region(p) === r).map(isShadow));
+      const sKept = new Set(kept.filter(p => region(p) === r).map(isShadow));
+      const clash = [...sOut].some(x => sKept.has(x));
+      if (clash) { add(cantTell, baseName(forms[0])); continue; }
+      const clause = [`!#${d}`];
+      if (r) clause.push(`!${r}`); else clause.push(...keptRegions);
+      if (sKept.size) clause.push(sOut.has(true) ? "!shadow" : "shadow");
+      if (idDex.length) clause.push(...idDex.filter(n => n !== d).map(n => `#${n}`));
+      clauses.push(clause);
+    }
+  }
+  if (bannedDex.length) text.push(`${bannedDex.length} Pokémon banned`);
+  // A Pokémon listed by name in the include rules is allowed whatever the other rules say
+  if (idDex.length) for (const c of clauses) if (!c.some(t => /^#\d+$/.test(t))) c.push(...idDex.map(n => `#${n}`));
+  return done();
+}
+
 // ---------- rankings -> Pokédex numbers ----------
 function toDex(list, bySpecies, label) {
   if (!Array.isArray(list) || list.length < 20) throw new Error(`${label}: ranking list is missing or too short`);
@@ -205,13 +306,14 @@ async function main() {
   seasons = seasons.filter(s => Date.parse(s.end) > NOW - 120 * DAY).sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
 
   // 2. PvPoke's cup list and Pokémon list
-  let cups = prev.cups || [], bySpecies = null;
+  let cups = prev.cups || [], bySpecies = null, gm = null;
   try {
-    const gm = await getJSON(`${PVPOKE}/gamemaster.json`);
+    gm = await getJSON(`${PVPOKE}/gamemaster.json`);
     if (!gm || !Array.isArray(gm.pokemon) || gm.pokemon.length < 500 || !Array.isArray(gm.cups) || gm.cups.length < 5) throw new Error("game data is missing parts");
     bySpecies = new Map(gm.pokemon.map(p => [p.speciesId, p]));
     cups = gm.cups.filter(c => c && c.name && c.title).map(c => ({ name: String(c.name), title: String(c.title) }));
   } catch (e) {
+    gm = null;
     errors.push(`PvPoke game data: ${e.message}`);
   }
 
@@ -224,6 +326,7 @@ async function main() {
       const lg = describeLeague(name, cups);
       if (lg.kind === "catch") { if (season) lg.catchFrom = season.start; }
       lg.rank = lg.cup ? `${lg.cup}-${lg.cp}` : null;
+      if (lg.kind !== "catch" && lg.cup) lg.rules = lg.rank; // entry rules, saved under the same key
       delete lg.cup;
       return lg;
     });
@@ -252,6 +355,23 @@ async function main() {
       if (prevRankings[key]) rankings[key] = prevRankings[key]; else missing.add(key);
     }
   }
+  // Entry rules for leagues on now or soon (kept from last time if PvPoke's data couldn't be read)
+  const prevRules = prev.rules || {};
+  const rules = {};
+  for (const w of weeks) {
+    if (Date.parse(w.end) <= NOW || Date.parse(w.start) > NOW + RANK_AHEAD_DAYS * DAY) continue;
+    for (const lg of w.leagues) {
+      if (!lg.rules || rules[lg.rules]) continue;
+      const cut = lg.rules.lastIndexOf("-"), cupName = lg.rules.slice(0, cut), cp = Number(lg.rules.slice(cut + 1));
+      const cup = gm && gm.cups.find(c => c && c.name === cupName);
+      if (cup) {
+        try { rules[lg.rules] = cupRules(cup, cp, gm.pokemon); }
+        catch (e) { errors.push(`Cup rules ${lg.rules}: ${e.message}`); if (prevRules[lg.rules]) rules[lg.rules] = prevRules[lg.rules]; }
+      } else if (prevRules[lg.rules]) rules[lg.rules] = prevRules[lg.rules];
+    }
+  }
+  for (const w of weeks) for (const lg of w.leagues) if (lg.rules && !rules[lg.rules]) delete lg.rules;
+
   // No list for a league: the site shows its CP limit only
   for (const w of weeks) for (const lg of w.leagues) if (lg.rank && missing.has(lg.rank) && !rankings[lg.rank]) lg.rank = null;
 
@@ -270,10 +390,11 @@ async function main() {
     seasons,
     cups,
     weeks,
-    rankings
+    rankings,
+    rules
   };
 
-  const meaningful = d => JSON.stringify({ seasons: d.seasons, cups: d.cups, weeks: d.weeks, rankings: d.rankings });
+  const meaningful = d => JSON.stringify({ seasons: d.seasons, cups: d.cups, weeks: d.weeks, rankings: d.rankings, rules: d.rules });
   const changed = meaningful(prev) !== meaningful(data);
 
   await mkdir(new URL("../data/", import.meta.url), { recursive: true });
@@ -285,6 +406,7 @@ async function main() {
   const live = weeks.filter(w => Date.parse(w.start) <= NOW && Date.parse(w.end) > NOW);
   console.log(`Weeks saved: ${weeks.length} (live now: ${live.map(w => w.title).join(" / ") || "none"})`);
   console.log(`Ranking lists saved: ${Object.keys(rankings).map(k => `${k} (${rankings[k].dex.length})`).join(", ") || "none"}`);
+  console.log(`Entry rules saved: ${Object.keys(rules).join(", ") || "none"}`);
   if (missing.size) console.log(`No PvPoke list (CP limit only): ${[...missing].join(", ")}`);
   console.log(changed ? "Data changed." : "No change in data.");
   if (warnings.length) console.log("Warnings (no email):\n- " + warnings.join("\n- "));
