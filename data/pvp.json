@@ -2,8 +2,8 @@
  "version": 1,
  "about": "Made by scripts/update-pvp-data.mjs. League calendar: LeekDuck via ScrapedDuck. Rankings: PvPoke (MIT licence).",
  "checked": {
-  "leagues": "2026-12-13T20:59:32.009Z",
-  "rankings": "2026-12-13T20:59:32.009Z"
+  "leagues": "2026-12-14T01:28:11.560Z",
+  "rankings": "2026-12-14T01:28:11.560Z"
  },
  "errors": [],
  "warnings": [],
@@ -87,6 +87,10 @@
   {
    "name": "halloweenmega",
    "title": "Mega Halloween Cup"
+  },
+  {
+   "name": "holiday",
+   "title": "Holiday Cup"
   },
   {
    "name": "laic2027",
@@ -179,21 +183,24 @@
      "cp": 1500,
      "megas": true,
      "kind": "league",
-     "rank": "mega-1500"
+     "rank": "mega-1500",
+     "rules": "mega-1500"
     },
     {
      "name": "Ultra League: Mega Edition",
      "cp": 2500,
      "megas": true,
      "kind": "league",
-     "rank": "mega-2500"
+     "rank": "mega-2500",
+     "rules": "mega-2500"
     },
     {
      "name": "Master League: Mega Edition",
      "cp": 10000,
      "megas": true,
      "kind": "league",
-     "rank": "mega-10000"
+     "rank": "mega-10000",
+     "rules": "mega-10000"
     }
    ]
   },
@@ -210,14 +217,16 @@
      "cp": 1500,
      "megas": true,
      "kind": "league",
-     "rank": "mega-1500"
+     "rank": "mega-1500",
+     "rules": "mega-1500"
     },
     {
      "name": "Mountain Cup: Great League Edition",
      "cp": 1500,
      "megas": false,
      "kind": "cup",
-     "rank": "mountain-1500"
+     "rank": "mountain-1500",
+     "rules": "mountain-1500"
     }
    ]
   },
@@ -234,14 +243,16 @@
      "cp": 2500,
      "megas": true,
      "kind": "league",
-     "rank": "mega-2500"
+     "rank": "mega-2500",
+     "rules": "mega-2500"
     },
     {
      "name": "Holiday Cup: Great League Edition",
      "cp": 1500,
      "megas": false,
      "kind": "cup",
-     "rank": null
+     "rank": "holiday-1500",
+     "rules": "holiday-1500"
     }
    ]
   },
@@ -258,14 +269,16 @@
      "cp": 10000,
      "megas": true,
      "kind": "league",
-     "rank": "mega-10000"
+     "rank": "mega-10000",
+     "rules": "mega-10000"
     },
     {
      "name": "Holiday Cup: Great League Edition",
      "cp": 1500,
      "megas": false,
      "kind": "cup",
-     "rank": null
+     "rank": "holiday-1500",
+     "rules": "holiday-1500"
     }
    ]
   },
@@ -282,21 +295,24 @@
      "cp": 1500,
      "megas": true,
      "kind": "league",
-     "rank": "mega-1500"
+     "rank": "mega-1500",
+     "rules": "mega-1500"
     },
     {
      "name": "Ultra League: Mega Edition",
      "cp": 2500,
      "megas": true,
      "kind": "league",
-     "rank": "mega-2500"
+     "rank": "mega-2500",
+     "rules": "mega-2500"
     },
     {
      "name": "Master League: Mega Edition",
      "cp": 10000,
      "megas": true,
      "kind": "league",
-     "rank": "mega-10000"
+     "rank": "mega-10000",
+     "rules": "mega-10000"
     }
    ]
   },
@@ -313,7 +329,8 @@
      "cp": 1500,
      "megas": true,
      "kind": "league",
-     "rank": "mega-1500"
+     "rank": "mega-1500",
+     "rules": "mega-1500"
     },
     {
      "name": "Fighting Cup: Great League Edition",
@@ -337,7 +354,8 @@
      "cp": 2500,
      "megas": true,
      "kind": "league",
-     "rank": "mega-2500"
+     "rank": "mega-2500",
+     "rules": "mega-2500"
     },
     {
      "name": "Jungle Cup: Great League Edition",
@@ -361,7 +379,8 @@
      "cp": 10000,
      "megas": true,
      "kind": "league",
-     "rank": "mega-10000"
+     "rank": "mega-10000",
+     "rules": "mega-10000"
     },
     {
      "name": "Master League",
@@ -385,21 +404,24 @@
      "cp": 1500,
      "megas": true,
      "kind": "league",
-     "rank": "mega-1500"
+     "rank": "mega-1500",
+     "rules": "mega-1500"
     },
     {
      "name": "Ultra League: Mega Edition",
      "cp": 2500,
      "megas": true,
      "kind": "league",
-     "rank": "mega-2500"
+     "rank": "mega-2500",
+     "rules": "mega-2500"
     },
     {
      "name": "Master League: Mega Edition",
      "cp": 10000,
      "megas": true,
      "kind": "league",
-     "rank": "mega-10000"
+     "rank": "mega-10000",
+     "rules": "mega-10000"
     }
    ]
   },
@@ -416,7 +438,8 @@
      "cp": 1500,
      "megas": true,
      "kind": "league",
-     "rank": "mega-1500"
+     "rank": "mega-1500",
+     "rules": "mega-1500"
     },
     {
      "name": "Master League",
@@ -440,7 +463,8 @@
      "cp": 2500,
      "megas": true,
      "kind": "league",
-     "rank": "mega-2500"
+     "rank": "mega-2500",
+     "rules": "mega-2500"
     },
     {
      "name": "Love Cup: Great League Edition",
@@ -472,7 +496,8 @@
      "cp": 10000,
      "megas": true,
      "kind": "league",
-     "rank": "mega-10000"
+     "rank": "mega-10000",
+     "rules": "mega-10000"
     },
     {
      "name": "Mega Catch Cup: Great League Edition",
@@ -505,21 +530,24 @@
      "cp": 1500,
      "megas": true,
      "kind": "league",
-     "rank": "mega-1500"
+     "rank": "mega-1500",
+     "rules": "mega-1500"
     },
     {
      "name": "Ultra League: Mega Edition",
      "cp": 2500,
      "megas": true,
      "kind": "league",
-     "rank": "mega-2500"
+     "rank": "mega-2500",
+     "rules": "mega-2500"
     },
     {
      "name": "Master League: Mega Edition",
      "cp": 10000,
      "megas": true,
      "kind": "league",
-     "rank": "mega-10000"
+     "rank": "mega-10000",
+     "rules": "mega-10000"
     },
     {
      "name": "Mega Catch Cup: Great League Edition",
@@ -533,6 +561,14 @@
   }
  ],
  "rankings": {
+  "holiday-1500": {
+   "dex": [778,428,143,302,668,979,288,680,162,667,38,975,699,206,105,417,463,603,131,939,442,365,681,222,241,53,877,765,6,221,849,352,125,823,660,478,973,806,477,618,356,462,713,364,780,777,40,181,243,867,916,28,774,351,820,630,807,460,198,327,76,698,737,26,473,75,468,346,923,937,974,87,945,217,144,362,20,115,27,663,733,22,142,845,604,71,911,264,466,812,176,74,608,81,901,166,593,108,207,82,673,145,180,226,925,836,982,272,754,335,398,832,203,662,216,531,997,732,614,171,279,487,85,101,189,190,334,701,563,378,702,738,962,709,146,627,472,523,345,164,373,642,998,182,18,446,724,644,615,596,407,591,781,42,149,587,94,652,862,227,3,130,623,676,798,547,908,416,622,629,711,254,571,429,609,157,760,178,931,465,723,123,581,332,275,93,770,922,756,113,238,1000,894,497,712,83,996,169,899,496,413,200,598,866,972,310,645,432,507,505,710,250,400,441,430,841,357,154,70,542,651,528,426,239,592,122,1011,941,294,873,583,405,797,679,397,759,215,479,949,427,388,626,541,47,1019,43,295,251,554,424,91,153,135,17,301,421,384,508,277,137,586,735,44,763,822,555,695,253,458,389,128,2,124,404,249,855,715,740,459,461,842,864,769,242,907,233,929,470,274,45,286,425,284,811,354,947,312,886,830,267,103,291,584,566,567,930,573,455,520,775,887,170,741,193,114,133,469,549,512,102,311,876,471,666,628,948,492,414,585,315,521,271,597,234,641,1,192,720,650,722,561,556,474,12,387,672,486,289],
+   "top": [
+    "Mimikyu",
+    "Lopunny",
+    "Snorlax"
+   ]
+  },
   "mega-10000": {
    "dex": [382,484,130,445,888,149,384,383,483,150,646,248,376,249,792,380,381,652,214,260,373,250,655,306,36,80,730,6,791,212,475,647,643,901,716,142,644,94,718,282,809,983,889,671,645,800,181,635,802,812,448,890,717,9,658,127,398,905,428,798,257,609,487,254,115,26,121,468,893,892,534,870,243,768,649,229,706,700,1000,786,979,998,491,788,3,68,460,208,145,640,642,784,15,464,334,462,648,721,787,144,807,793,713,385,450,914,485,473,143,638,687,377,350,796,65,378,18,227,977,639,71,785,675,699,861,903,794,151,160,851,530,488,466,724,389,614,975,895,494,865,146,719,555,365,612,673,760,251,395,526,806,781,354,911,799,766,297,623,323,500,134,244,538,738,936,553,503,472,230,465,937,359,362,76,319,750,407,128,589,780,157,797,131,245,492,89,763,232,310,904,727,1019,217,348,689,934,615,720,887,641,537,1013,62,697,467,565,461,855,864,139,531,103,939,379,470,823,486,930,815,136,844,303,862,567,949,508,866,668,711,805,943,405,73,59,637,308,196,625,884,135,169,740,900,474,471,765,966,715,839,112,409,369,982,481,628,621,199,916,584,463,482,874,970,197,626,899,302,579,386,480,233,241,469,804,518,601,242,289],
    "top": [
@@ -564,6 +600,49 @@
     "Diggersby",
     "Quagsire (Shadow)"
    ]
+  }
+ },
+ "rules": {
+  "mega-1500": {
+   "clauses": [],
+   "text": "",
+   "notes": []
+  },
+  "mountain-1500": {
+   "clauses": [
+    [
+     "ground",
+     "ice",
+     "rock",
+     "steel"
+    ]
+   ],
+   "text": "Ground, Ice, Rock or Steel types",
+   "notes": []
+  },
+  "mega-2500": {
+   "clauses": [],
+   "text": "",
+   "notes": []
+  },
+  "holiday-1500": {
+   "clauses": [
+    [
+     "grass",
+     "normal",
+     "ice",
+     "ghost",
+     "flying",
+     "electric"
+    ]
+   ],
+   "text": "Grass, Normal, Ice, Ghost, Flying or Electric types",
+   "notes": []
+  },
+  "mega-10000": {
+   "clauses": [],
+   "text": "",
+   "notes": []
   }
  }
 }
