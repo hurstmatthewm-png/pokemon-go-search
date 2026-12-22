@@ -31,42 +31,9 @@ const ZONES = 14 * HOUR;     // events run on local time, so allow for every tim
 const AFTER = 24 * HOUR;     // keep Community Days and Spotlight Hours this long after they end, for the clean-up
 const ALERT_AFTER = 3 * DAY, ALERT_AGAIN = 7 * DAY;
 
-// ---------- type match-ups in Pokémon GO ----------
-const SUPER = 1.6, WEAK = 0.625, NONE = 0.390625;
-const CHART = { // defending type: [takes extra from, resists, barely affected by]
-  normal: ["fighting", "", "ghost"],
-  fire: ["water ground rock", "fire grass ice bug steel fairy", ""],
-  water: ["grass electric", "fire water ice steel", ""],
-  grass: ["fire ice poison flying bug", "water electric grass ground", ""],
-  electric: ["ground", "electric flying steel", ""],
-  ice: ["fire fighting rock steel", "ice", ""],
-  fighting: ["flying psychic fairy", "bug rock dark", ""],
-  poison: ["ground psychic", "grass fighting poison bug fairy", ""],
-  ground: ["water grass ice", "poison rock", "electric"],
-  flying: ["electric ice rock", "grass fighting bug", "ground"],
-  psychic: ["bug ghost dark", "fighting psychic", ""],
-  bug: ["fire flying rock", "grass fighting ground", ""],
-  rock: ["water grass fighting ground steel", "normal fire poison flying", ""],
-  ghost: ["ghost dark", "poison bug", "normal fighting"],
-  dragon: ["ice dragon fairy", "fire water grass electric", ""],
-  dark: ["fighting bug fairy", "ghost dark", "psychic"],
-  steel: ["fire fighting ground", "normal grass ice flying psychic bug rock dragon steel fairy", "poison"],
-  fairy: ["poison steel", "fighting bug dark", "dragon"]
-};
-const TYPES = Object.keys(CHART);
-export function weaknesses(types) {
-  const all = [], double = [];
-  for (const a of TYPES) {
-    let x = 1;
-    for (const d of types) {
-      const [s, w, n] = CHART[d].map(l => l.split(" ").includes(a));
-      x *= s ? SUPER : w ? WEAK : n ? NONE : 1;
-    }
-    if (x > 1.01) all.push(a);
-    if (x > 2) double.push(a);
-  }
-  return { all, double };
-}
+// Type match-ups are shared with the raid counters page
+await import("../guides/type-chart.js");
+const { CHART, weaknesses, moveSearch } = globalThis.PGS_TYPES;
 
 // ---------- which Pokémon is it? ----------
 const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/♀/g, "f").replace(/♂/g, "m").replace(/[^a-z0-9]/g, "");
@@ -167,10 +134,9 @@ export function searches(e, dex) {
   if (e.kind === "raid") {
     for (const p of e.pokemon) {
       const w = weaknesses(p.types);
-      const s = ts => ts.map(t => "@1" + t).join(",") + "&" + ts.map(t => "@2" + t + ",@3" + t).join(",");
       const typed = `${p.name} is ${p.types.map(cap).join(" and ")} type.`;
-      if (w.double.length) cards.push({ id: "raid-best", name: `Best types against ${p.name}`, text: `${typed} It’s doubly weak to ${list(w.double.map(cap))}, so these moves do the most damage.`, str: s(w.double) });
-      if (w.all.length > w.double.length) cards.push({ id: "raid-all", name: `Everything strong against ${p.name}`, text: `${w.double.length ? "" : typed + " "}Finds Pokémon with a fast and a charged move from ${list(w.all.map(cap))}.`, str: s(w.all) });
+      if (w.double.length) cards.push({ id: "raid-best", name: `Best types against ${p.name}`, text: `${typed} It’s doubly weak to ${list(w.double.map(cap))}, so these moves do the most damage.`, str: moveSearch(w.double) });
+      if (w.all.length > w.double.length) cards.push({ id: "raid-all", name: `Everything strong against ${p.name}`, text: `${w.double.length ? "" : typed + " "}Finds Pokémon with a fast and a charged move from ${list(w.all.map(cap))}.`, str: moveSearch(w.all) });
     }
     return cards;
   }

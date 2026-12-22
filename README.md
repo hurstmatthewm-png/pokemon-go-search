@@ -10,6 +10,7 @@ Build Pokémon GO search strings by tapping instead of typing. Pick what you wan
 
 - Tap-to-build: green = must have, blue = any of, red = exclude
 - Undo if you tap Clear all by mistake
+- Raid counters: pick a boss's types, or one of this week's bosses, and get a search for what beats it
 - Raid helpers: find Pokémon that are strong against, or weak to, any type
 - Number ranges for CP, HP, distance, age and Pokédex number
 - Custom tags and move names

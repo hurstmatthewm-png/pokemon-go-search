@@ -1,7 +1,7 @@
 // Lets the site open with no signal once it has been visited.
 // The page itself is fetched fresh when online (so updates show up straight away)
 // and falls back to the saved copy when offline.
-const CACHE = "pgs-v10";
+const CACHE = "pgs-v11";
 const FILES = [
   "./",
   "./index.html",
@@ -12,7 +12,9 @@ const FILES = [
   "./icon-512.png",
   "./pokemon-data.js",
   "./guides/guides.css",
-  "./guides/guides.js"
+  "./guides/guides.js",
+  "./guides/type-chart.js",
+  "./guides/raid-picker.js"
 ];
 
 self.addEventListener("install", e => {
@@ -51,8 +53,8 @@ self.addEventListener("fetch", e => {
     return;
   }
 
-  // Battle League data changes every few hours: always try for the latest, use the saved copy when offline.
-  if (url.pathname.endsWith("/data/pvp.json")) {
+  // Battle League and event data change every few hours: always try for the latest, use the saved copy when offline.
+  if (/\/data\/(pvp|events)\.json$/.test(url.pathname)) {
     e.respondWith(
       fetch(req)
         .then(res => {

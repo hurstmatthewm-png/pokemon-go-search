@@ -132,6 +132,12 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 - [ ] No finished events are showing (Community Days and Spotlight Hours stay for a day afterwards, marked "Just finished").
 - [ ] Copy a raid search into the game: it finds Pokémon with the right move types.
 
+**Raid counters page**
+- [ ] Tap Fire and Flying. It says "Doubly weak to Rock. Also weak to Water and Electric.", and the search starts `@1water,@1electric,@1rock&`.
+- [ ] Tick "Best moves only": the search becomes `@1rock&@2rock,@3rock`. Tick the second box too: `&!<fire&!<flying` is added.
+- [ ] Tap Electric and Flying: Ground isn't included.
+- [ ] Tap one of this week's bosses: its types fill in.
+
 **Guides**
 - [ ] Each of the five guides opens from the bottom of the page.
 - [ ] On a guide, Copy says "Copied!", and "Open in builder" loads the same search.
