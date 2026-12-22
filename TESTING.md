@@ -91,7 +91,7 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 
 **Layout**
 - [ ] Tap into the CP min box and type a number. The page doesn't zoom in, and doesn't stay shifted sideways after you leave the box.
-- [ ] Scroll down. The search box and buttons stay pinned at the top.
+- [ ] Scroll down. The title scrolls away, and the search box and buttons stay pinned at the top.
 - [ ] Turn the phone sideways and back. Nothing is cut off.
 
 **Builder**
