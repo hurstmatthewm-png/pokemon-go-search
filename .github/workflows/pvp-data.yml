@@ -98,6 +98,11 @@ jobs:
         with:
           path: _site
 
+      # Publishing straight after the upload often fails, because GitHub can take a moment to find it
+      # (https://github.com/actions/deploy-pages/issues/451)
+      - name: Give GitHub a moment
+        run: sleep 20
+
       - name: Publish
         id: deploy
         continue-on-error: true
