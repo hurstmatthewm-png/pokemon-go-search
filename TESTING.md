@@ -19,6 +19,15 @@ Last checked against the site: 22 Dec 2026 (all matched).
 | …same, and the line under it reads | `4 terms · Finds: 4★ 100%, (shiny or lucky), not traded` |
 | …then tap `traded` again while in Exclude mode | `4*&shiny,lucky` |
 
+Undo: with `4*&shiny,lucky&!traded` built, tap Clear all. The box empties and the button says "Undo". Wait a second and tap it: the same search comes back. Clear again and tap any term: the button goes back to "Clear all".
+
+| Tap in Must have mode | Line under the box reads |
+|---|---|
+| `>dragon` | `Finds: strong against Dragon` |
+| `<fire` | `Finds: weak to Fire` |
+| `count2-` | `Finds: you have 2 or more` |
+| `candykm20` | `Finds: 20 km per buddy candy` |
+
 ### Number ranges, tag and move name
 
 Add CP 1400 to 1500, HP max 100, XL candy min 296, Pokédex 1 to 151, Age 7 to 7, Tag `#PvP` and Move `@Counter`, in that order. The search box must show:
@@ -38,7 +47,7 @@ Add CP 1400 to 1500, HP max 100, XL candy min 296, Pokédex 1 to 151, Age 7 to 7
 
 ### Ready-made searches
 
-Tap each of the 13 from a cleared builder. Each must show exactly the string printed on its button.
+Tap each of the 14 from a cleared builder. Each must show exactly the string printed on its button.
 
 ### Add to my search (stacking)
 
@@ -87,7 +96,7 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 
 **Builder**
 - [ ] Build `4*&shiny,lucky&!traded` by tapping (see above). Copy, then paste it into the game's search. It finds what you'd expect.
-- [ ] Clear all empties the search. Filter the list with "fire": only matching terms show.
+- [ ] Clear all empties the search and turns into Undo. Undo brings it back. Filter the list with "fire": only matching terms show.
 - [ ] Add a CP range and a tag. They appear under "Your added terms". ✕ removes one, and Clear all (tap twice) removes all.
 
 **Ready-made, saved, paste, share**
