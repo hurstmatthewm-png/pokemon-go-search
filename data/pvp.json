@@ -2,8 +2,8 @@
  "version": 1,
  "about": "Made by scripts/update-pvp-data.mjs. League calendar: LeekDuck via ScrapedDuck. Rankings: PvPoke (MIT licence).",
  "checked": {
-  "leagues": "2026-12-17T22:11:19.933Z",
-  "rankings": "2026-12-17T22:11:19.933Z"
+  "leagues": "2026-12-22T21:33:13.368Z",
+  "rankings": "2026-12-22T21:33:13.368Z"
  },
  "errors": [],
  "warnings": [],
@@ -146,39 +146,6 @@
   }
  ],
  "weeks": [
-  {
-   "key": "2026-12-01T21:00:00.000Z|2026-12-08T21:00:00.000Z",
-   "title": "Great League: Mega Edition, Ultra League: Mega Edition, and Master League: Mega Edition | Daydream Destinations",
-   "start": "2026-12-01T21:00:00.000Z",
-   "end": "2026-12-08T21:00:00.000Z",
-   "link": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-1/",
-   "leagues": [
-    {
-     "name": "Great League: Mega Edition",
-     "cp": 1500,
-     "megas": true,
-     "kind": "league",
-     "rank": "mega-1500",
-     "rules": "mega-1500"
-    },
-    {
-     "name": "Ultra League: Mega Edition",
-     "cp": 2500,
-     "megas": true,
-     "kind": "league",
-     "rank": "mega-2500",
-     "rules": "mega-2500"
-    },
-    {
-     "name": "Master League: Mega Edition",
-     "cp": 10000,
-     "megas": true,
-     "kind": "league",
-     "rank": "mega-10000",
-     "rules": "mega-10000"
-    }
-   ]
-  },
   {
    "key": "2026-12-08T21:00:00.000Z|2026-12-15T21:00:00.000Z",
    "id": "gbl-daydream-destinations_great-league-mega-edition_mountain-cup-great-league-edition",
@@ -569,7 +536,7 @@
   }
  },
  "rules": {
-  "mega-2500": {
+  "mega-10000": {
    "clauses": [],
    "text": "",
    "notes": []
@@ -588,12 +555,12 @@
    "text": "Grass, Normal, Ice, Ghost, Flying or Electric types",
    "notes": []
   },
-  "mega-10000": {
+  "mega-1500": {
    "clauses": [],
    "text": "",
    "notes": []
   },
-  "mega-1500": {
+  "mega-2500": {
    "clauses": [],
    "text": "",
    "notes": []
