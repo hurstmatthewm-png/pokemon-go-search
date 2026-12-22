@@ -49,7 +49,7 @@ The code is split into commented blocks, in this order:
 2. **Plain-English line.** `describe()` and `explain()` produce the "Finds: …" text.
 3. **Ranges, tag and move.** `rangeTerm()` makes `cp1400-1500`, `cp2000-`, `cp-1500` and so on. Custom terms go to "Your added terms" via `addCustom()`.
 4. **Shared helpers.** `track()` sends a GoatCounter event. `store()` and `recall()` read and write the phone's storage.
-5. **`loadString()`.** Turns any search string back into picked terms (used by Paste, presets, saved searches, share links and "Open in builder"). Only one "any of" group fits the builder, so extra comma groups are kept whole as added terms.
+5. **`loadString()`.** Turns any search string back into picked terms (used by Paste, presets, saved searches, share links and "Open in builder"). Only one "any of" group fits the builder, so extra comma groups are kept whole as added terms. So is a group containing a term that's also used on its own (`4*,shiny&shiny`), and `!shiny` is kept as an added term if `shiny` is also wanted. That way joining two searches never changes what they mean.
 6. **Stacking.** `useSearch()` replaces the search, or joins with `&` when "Add to my search" is on.
 7. **Ready-made searches.** Each is a `<button class="preset" data-str="…">` in the HTML. Write `&` as `&amp;` inside `data-str`.
 8. **Saved searches**, **remember last search** and **share link** (`#s=` in the web address).
