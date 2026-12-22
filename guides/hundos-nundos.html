@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hundo and nundo search strings for Pokémon GO (100% and 0% IV)</title>
+<meta name="description" content="Copy Pokémon GO search strings for hundos (100% IV), shiny hundos, near-perfect Pokémon and nundos (0% IV), with the odds of finding each one.">
+<link rel="canonical" href="https://hurstmatthewm-png.github.io/pokemon-go-search/guides/hundos-nundos.html">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pokémon GO Search Builder">
+<meta property="og:title" content="Hundo and nundo search strings for Pokémon GO (100% and 0% IV)">
+<meta property="og:description" content="Copy Pokémon GO search strings for hundos (100% IV), shiny hundos, near-perfect Pokémon and nundos (0% IV), with the odds of finding each one.">
+<meta property="og:url" content="https://hurstmatthewm-png.github.io/pokemon-go-search/guides/hundos-nundos.html">
+<meta property="og:image" content="https://hurstmatthewm-png.github.io/pokemon-go-search/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="guides.css">
+<script data-goatcounter="https://muttchew.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="guides.js" defer></script>
+</head>
+<body data-guide="hundos-nundos">
+  <nav><a href="../">← Pokémon GO Search Builder</a></nav>
+  <main>
+    <h1>Hundo and nundo search strings for Pokémon GO (100% and 0% IV)</h1>
+    <p>A <b>hundo</b> has perfect IVs: 15 Attack, 15 Defense and 15 HP. A <b>nundo</b> is the opposite, with 0 in all three.</p>
+    <div class="card">
+      <h3>Hundos</h3>
+      <p>Every 4-star Pokémon. Only perfect ones get 4 stars.</p>
+      <code class="str">4*</code>
+      <div class="btns"><button type="button" data-copy="4*" data-name="hundos">Copy</button><a href="../#s=4*" data-open="hundos">Open in builder</a></div>
+    </div>
+    <div class="card">
+      <h3>Shiny hundos</h3>
+      <code class="str">4*&amp;shiny</code>
+      <div class="btns"><button type="button" data-copy="4*&amp;shiny" data-name="shiny-hundos">Copy</button><a href="../#s=4*%26shiny" data-open="shiny-hundos">Open in builder</a></div>
+    </div>
+    <div class="card">
+      <h3>Nundos</h3>
+      <p>Don’t use <code>0*</code> for this. It finds everything from 0% to 49%.</p>
+      <code class="str">0attack&amp;0defense&amp;0hp</code>
+      <div class="btns"><button type="button" data-copy="0attack&amp;0defense&amp;0hp" data-name="nundos">Copy</button><a href="../#s=0attack%260defense%260hp" data-open="nundos">Open in builder</a></div>
+    </div>
+    <div class="card">
+      <h3>Nearly perfect</h3>
+      <p>82–98% overall, with a perfect 15 Attack. Good for raids.</p>
+      <code class="str">3*&amp;4attack</code>
+      <div class="btns"><button type="button" data-copy="3*&amp;4attack" data-name="nearly-perfect">Copy</button><a href="../#s=3*%264attack" data-open="nearly-perfect">Open in builder</a></div>
+    </div>
+    <div class="card">
+      <h3>Shadows that might purify into a hundo</h3>
+      <p>Purifying adds 2 to each IV, up to 15. You need at least 13 in all three, but the search can only narrow it to 11 or more, so appraise each one.</p>
+      <code class="str">shadow&amp;3-4attack&amp;3-4defense&amp;3-4hp</code>
+      <div class="btns"><button type="button" data-copy="shadow&amp;3-4attack&amp;3-4defense&amp;3-4hp" data-name="shadows-that-might-purify-into-a-hundo">Copy</button><a href="../#s=shadow%263-4attack%263-4defense%263-4hp" data-open="shadows-that-might-purify-into-a-hundo">Open in builder</a></div>
+    </div>
+    <h2>Odds of a hundo</h2>
+    <table>
+      <tr><th>Where it came from</th><th>Lowest IVs</th><th>Odds</th></tr>
+      <tr><td>Wild</td><td>0</td><td>1 in 4,096</td></tr>
+      <tr><td>Wild, weather boosted</td><td>4</td><td>1 in 1,728</td></tr>
+      <tr><td>Regular raids, eggs and research</td><td>10</td><td>1 in 216</td></tr>
+      <tr><td>Lucky trade</td><td>12</td><td>1 in 64</td></tr>
+    </table>
+    <p>A nundo is 1 in 4,096 from an ordinary wild catch. You can’t get one from a weather-boosted catch, raid, egg, research or lucky trade, because their lowest IVs are above 0.</p>
+    <p>Want the best odds? See <a href="trading.html">lucky trade searches</a>.</p>
+    <h2>Make your own</h2>
+    <p>Tap “Open in builder” on any search to add or remove parts of it, or <a href="../">start from scratch</a>. It’s free, with no sign-up. Search words are in English.</p>
+    <h2>More guides</h2>
+    <ul>
+      <li><a href="transfer-junk.html">Transfer junk safely</a></li>
+      <li><a href="great-ultra-league-ivs.html">Great and Ultra League IVs</a></li>
+      <li><a href="raid-counters.html">Raid counters by type</a></li>
+      <li><a href="trading.html">Trading searches</a></li>
+    </ul>
+  </main>
+  <footer>Fan-made tool. Not affiliated with or endorsed by Niantic, Nintendo or The Pokémon Company. Pokémon and Pokémon GO are trademarks of their respective owners. Last updated 22 December 2026.</footer>
+</body>
+</html>

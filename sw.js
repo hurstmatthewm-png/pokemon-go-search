@@ -1,7 +1,7 @@
 // Lets the site open with no signal once it has been visited.
 // The page itself is fetched fresh when online (so updates show up straight away)
 // and falls back to the saved copy when offline.
-const CACHE = "pgs-v6";
+const CACHE = "pgs-v7";
 const FILES = [
   "./",
   "./index.html",
@@ -10,7 +10,9 @@ const FILES = [
   "./apple-touch-icon.png",
   "./icon-192.png",
   "./icon-512.png",
-  "./pokemon-data.js"
+  "./pokemon-data.js",
+  "./guides/guides.css",
+  "./guides/guides.js"
 ];
 
 self.addEventListener("install", e => {
@@ -30,15 +32,21 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== location.origin) return;
 
+  // The builder is saved as "./". Guide pages are saved under their own address once visited,
+  // so they never replace the builder's saved copy.
   if (req.mode === "navigate") {
+    const guide = url.pathname.includes("/guides/");
+    const key = guide ? url.pathname : "./";
     e.respondWith(
       fetch(req)
         .then(res => {
-          const copy = res.clone();
-          caches.open(CACHE).then(c => c.put("./", copy));
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then(c => c.put(key, copy));
+          }
           return res;
         })
-        .catch(() => caches.match("./"))
+        .catch(() => caches.match(key).then(hit => hit || caches.match("./")))
     );
     return;
   }

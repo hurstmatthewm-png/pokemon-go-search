@@ -27,6 +27,14 @@ Build Pokémon GO search strings by tapping instead of typing. Pick what you wan
 - Works on any phone; add it to your home screen to use it like an app
 - Free, no sign-up, no cookies
 
+## Guides
+
+- [Transfer junk safely](https://hurstmatthewm-png.github.io/pokemon-go-search/guides/transfer-junk.html)
+- [Great and Ultra League IVs](https://hurstmatthewm-png.github.io/pokemon-go-search/guides/great-ultra-league-ivs.html)
+- [Hundos and nundos](https://hurstmatthewm-png.github.io/pokemon-go-search/guides/hundos-nundos.html)
+- [Raid counters by type](https://hurstmatthewm-png.github.io/pokemon-go-search/guides/raid-counters.html)
+- [Trading searches](https://hurstmatthewm-png.github.io/pokemon-go-search/guides/trading.html)
+
 ## How search strings work
 
 In Pokémon GO, `&` means AND, `,` means OR and `!` means NOT. Commas group before ampersands, so `a&b,c&!d` reads as "a AND (b OR c) AND NOT d".

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokémon GO transfer search string: clear junk safely</title>
+<meta name="description" content="Copy a Pokémon GO search string that finds low-IV Pokémon to transfer, while leaving out shinies, legendaries, lucky, costume, tagged and favourite Pokémon.">
+<link rel="canonical" href="https://hurstmatthewm-png.github.io/pokemon-go-search/guides/transfer-junk.html">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pokémon GO Search Builder">
+<meta property="og:title" content="Pokémon GO transfer search string: clear junk safely">
+<meta property="og:description" content="Copy a Pokémon GO search string that finds low-IV Pokémon to transfer, while leaving out shinies, legendaries, lucky, costume, tagged and favourite Pokémon.">
+<meta property="og:url" content="https://hurstmatthewm-png.github.io/pokemon-go-search/guides/transfer-junk.html">
+<meta property="og:image" content="https://hurstmatthewm-png.github.io/pokemon-go-search/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="guides.css">
+<script data-goatcounter="https://muttchew.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="guides.js" defer></script>
+</head>
+<body data-guide="transfer-junk">
+  <nav><a href="../">← Pokémon GO Search Builder</a></nav>
+  <main>
+    <h1>Pokémon GO transfer search string: clear junk safely</h1>
+    <p>Storage full? This search finds your low-star Pokémon and leaves out the ones people most often regret losing. Copy it, paste it into the search bar in your Pokémon storage, and look over the results before you transfer.</p>
+    <div class="card">
+      <h3>Transfer junk</h3>
+      <p>0-star and 1-star Pokémon with nothing special about them.</p>
+      <code class="str">0*,1*&amp;!shiny&amp;!lucky&amp;!shadow&amp;!purified&amp;!legendary&amp;!mythical&amp;!costume&amp;!background&amp;!dynamax&amp;!gigantamax&amp;!favorite&amp;!#&amp;!evolvenew&amp;!xxl&amp;!xxs</code>
+      <div class="btns"><button type="button" data-copy="0*,1*&amp;!shiny&amp;!lucky&amp;!shadow&amp;!purified&amp;!legendary&amp;!mythical&amp;!costume&amp;!background&amp;!dynamax&amp;!gigantamax&amp;!favorite&amp;!#&amp;!evolvenew&amp;!xxl&amp;!xxs" data-name="transfer-junk">Copy</button><a href="../#s=0*%2C1*%26!shiny%26!lucky%26!shadow%26!purified%26!legendary%26!mythical%26!costume%26!background%26!dynamax%26!gigantamax%26!favorite%26!%23%26!evolvenew%26!xxl%26!xxs" data-open="transfer-junk">Open in builder</a></div>
+    </div>
+    <h2>What it leaves out</h2>
+    <ul>
+      <li>Shiny, lucky, shadow and purified Pokémon</li>
+      <li>Legendary and Mythical Pokémon</li>
+      <li>Costumes and special backgrounds</li>
+      <li>Dynamax and Gigantamax Pokémon</li>
+      <li>Your favourites, and anything you've tagged</li>
+      <li>Anything that could evolve into a new Pokédex entry</li>
+      <li>The biggest and smallest sizes (XXL and XXS)</li>
+    </ul>
+    <h2>Safer versions</h2>
+    <div class="card">
+      <h3>Only today’s catches</h3>
+      <p>A quick tidy-up at the end of the day.</p>
+      <code class="str">age0&amp;0*,1*&amp;!shiny&amp;!lucky&amp;!shadow&amp;!purified&amp;!legendary&amp;!mythical&amp;!costume&amp;!background&amp;!dynamax&amp;!gigantamax&amp;!favorite&amp;!#&amp;!evolvenew&amp;!xxl&amp;!xxs</code>
+      <div class="btns"><button type="button" data-copy="age0&amp;0*,1*&amp;!shiny&amp;!lucky&amp;!shadow&amp;!purified&amp;!legendary&amp;!mythical&amp;!costume&amp;!background&amp;!dynamax&amp;!gigantamax&amp;!favorite&amp;!#&amp;!evolvenew&amp;!xxl&amp;!xxs" data-name="only-today-s-catches">Copy</button><a href="../#s=age0%260*%2C1*%26!shiny%26!lucky%26!shadow%26!purified%26!legendary%26!mythical%26!costume%26!background%26!dynamax%26!gigantamax%26!favorite%26!%23%26!evolvenew%26!xxl%26!xxs" data-open="only-today-s-catches">Open in builder</a></div>
+    </div>
+    <div class="card">
+      <h3>Only if you have another one</h3>
+      <p>Skips any Pokémon you have just one of. If every copy is junk, they’ll all show, so keep one back.</p>
+      <code class="str">count2-&amp;0*,1*&amp;!shiny&amp;!lucky&amp;!shadow&amp;!purified&amp;!legendary&amp;!mythical&amp;!costume&amp;!background&amp;!dynamax&amp;!gigantamax&amp;!favorite&amp;!#&amp;!evolvenew&amp;!xxl&amp;!xxs</code>
+      <div class="btns"><button type="button" data-copy="count2-&amp;0*,1*&amp;!shiny&amp;!lucky&amp;!shadow&amp;!purified&amp;!legendary&amp;!mythical&amp;!costume&amp;!background&amp;!dynamax&amp;!gigantamax&amp;!favorite&amp;!#&amp;!evolvenew&amp;!xxl&amp;!xxs" data-name="only-if-you-have-another-one">Copy</button><a href="../#s=count2-%260*%2C1*%26!shiny%26!lucky%26!shadow%26!purified%26!legendary%26!mythical%26!costume%26!background%26!dynamax%26!gigantamax%26!favorite%26!%23%26!evolvenew%26!xxl%26!xxs" data-open="only-if-you-have-another-one">Open in builder</a></div>
+    </div>
+    <h2>Before you tap Transfer</h2>
+    <ul>
+      <li><b>Transfers can’t be undone.</b> Scroll through the results first.</li>
+      <li><b>Watch for good Battle League Pokémon.</b> Great and Ultra League often suit a low Attack IV, so a useful one can have a low star rating. Check the <a href="great-ultra-league-ivs.html">Great and Ultra League search</a> first.</li>
+      <li><b>Watch for special moves.</b> To keep Pokémon with event or retired moves, add <code>&amp;!@special</code> to the end.</li>
+      <li><b>Trading soon?</b> Low-star Pokémon can still be worth trading, because IVs change in a trade. See <a href="trading.html">trading searches</a>.</li>
+    </ul>
+    <h2>Make your own</h2>
+    <p>Tap “Open in builder” on any search to add or remove parts of it, or <a href="../">start from scratch</a>. It’s free, with no sign-up. Search words are in English.</p>
+    <h2>More guides</h2>
+    <ul>
+      <li><a href="great-ultra-league-ivs.html">Great and Ultra League IVs</a></li>
+      <li><a href="hundos-nundos.html">Hundos and nundos</a></li>
+      <li><a href="raid-counters.html">Raid counters by type</a></li>
+      <li><a href="trading.html">Trading searches</a></li>
+    </ul>
+  </main>
+  <footer>Fan-made tool. Not affiliated with or endorsed by Niantic, Nintendo or The Pokémon Company. Pokémon and Pokémon GO are trademarks of their respective owners. Last updated 22 December 2026.</footer>
+</body>
+</html>

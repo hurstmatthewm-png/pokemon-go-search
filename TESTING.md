@@ -121,6 +121,11 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 - [ ] Open the site from the home screen icon: it opens full screen, without Safari's bars.
 - [ ] Turn on flight mode and reopen it from the home screen: it still loads and builds searches.
 
+**Guides**
+- [ ] Each of the five guides opens from the bottom of the page.
+- [ ] On a guide, Copy says "Copied!", and "Open in builder" loads the same search.
+- [ ] From the home screen icon, the link at the top of a guide takes you back to the builder.
+
 **Other**
 - [ ] Jump to buttons scroll to each section.
 - [ ] The Buy me a coffee button opens the coffee page.
