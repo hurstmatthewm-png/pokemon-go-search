@@ -7,7 +7,7 @@ Two parts:
 
 If a change is meant to alter one of the results below, update this file in the same pull request and say why.
 
-Last checked against the site: 1 Dec 2026 (all matched).
+Last checked against the site: 22 Dec 2026 (all matched).
 
 ## 1. Must-match searches
 
@@ -16,7 +16,7 @@ Last checked against the site: 1 Dec 2026 (all matched).
 | Do this | Search box must show |
 |---|---|
 | Must have: `4*`. Any of: `shiny`, `lucky`. Exclude: `traded` | `4*&shiny,lucky&!traded` |
-| …same, and the line under it reads | `4 terms · Finds: 4★ (100% (hundo)), (shiny or lucky), not traded` |
+| …same, and the line under it reads | `4 terms · Finds: 4★ 100%, (shiny or lucky), not traded` |
 | …then tap `traded` again while in Exclude mode | `4*&shiny,lucky` |
 
 ### Number ranges, tag and move name
@@ -32,17 +32,23 @@ Add CP 1400 to 1500, HP max 100, XL candy min 296, Pokédex 1 to 151, Age 7 to 7
 | `4*&shiny,lucky&!traded` | `4*&shiny,lucky&!traded` |
 | `shiny,lucky&0*,1*&!favorite` | `shiny,lucky&0*,1*&!favorite` (second OR group kept whole) |
 | `!shiny,lucky&4*` | `4*&!shiny,lucky` (same meaning, reordered) |
+| `4*,shiny&shiny` | `shiny&4*,shiny` (the group is kept whole) |
+| `shiny&!shiny` | `shiny&!shiny` (finds nothing in the game, which is what it says) |
 | `  4* & shiny , lucky  ` (extra spaces) | `4*&shiny,lucky` |
 
 ### Ready-made searches
 
-Tap each of the 12 from a cleared builder. Each must show exactly the string printed on its button.
+Tap each of the 13 from a cleared builder. Each must show exactly the string printed on its button.
 
 ### Add to my search (stacking)
 
 Paste `4*`, turn on "Add to my search", then tap "Shinies to trade". Must show:
 
 `4*&shiny&!traded&!favorite&!legendary&!mythical`
+
+Then Clear all, turn the switch off, paste `4*,shiny`, turn it on and tap "Shinies to trade" again. Must show:
+
+`shiny&4*,shiny&!traded&!favorite&!legendary&!mythical`
 
 ### Trade list builder
 
@@ -52,7 +58,7 @@ Paste `4*`, turn on "Add to my search", then tap "Shinies to trade". Must show:
 | `mew` | `151` (the name would also find Mewtwo) |
 | `mr. mime` | `122` (name has punctuation) |
 | `pikachu` | `pikachu` |
-| `galarian ponyta, ponyta` | `ponyta&galar` (current behaviour: the second entry merges into the first, so Kanto Ponyta isn't included. See the note at the end.) |
+| `galarian ponyta, ponyta` | `ponyta`, with Ponyta set to "Any form" and a note saying so (same if added the other way round) |
 
 ### Share link
 
@@ -117,8 +123,3 @@ If `scripts/update-pvp-data.mjs` or the workflow changed:
 - [ ] GitHub > Actions > "Battle League data and site" > Run workflow. The run goes green.
 - [ ] The run's log lists the live leagues and ranking lists.
 - [ ] The site's Battle League section says "Checked less than an hour ago".
-
-## Known quirks (found while writing this file, not yet fixed)
-
-- The plain-English line shows double brackets for 4★: "4★ (100% (hundo))".
-- In the trade list, adding a Pokémon that's already on the list merges the two entries. "Galarian Ponyta" then "Ponyta" ends up as Galarian only.

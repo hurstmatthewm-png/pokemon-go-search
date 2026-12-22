@@ -306,7 +306,7 @@ const GROUPS=[
    ["megaevolve","can Mega Evolve"],["mega1","Mega level 1"],["mega2","Mega level 2"],["mega3","Mega level 3"]]},
  {name:"Status",terms:[
    ["favorite"],["defender","in a gym"],["traded"],["hatched"],["eggsonly","only from eggs"],
-   ["hypertraining","can be hyper trained"],["#","has any tag"],["buddy","any buddy level"]]},
+   ["hypertraining","being hyper trained now"],["#","has any tag"],["buddy","any buddy level"]]},
  {name:"Where caught",terms:[
    ["raid"],["remoteraid","remote raid"],["exraid","EX raid"],["research","research reward"],
    ["gbl","GO Battle League"],["rocket","Team GO Rocket"],["snapshot","photobomb"]]},
@@ -318,7 +318,7 @@ const GROUPS=[
  {name:"Appraisal – Defense bars",terms:r(0,4).map(n=>[n+"defense","IV "+BAR_IV[n]])},
  {name:"Appraisal – HP bars",terms:r(0,4).map(n=>[n+"hp","IV "+BAR_IV[n]]),
   note:"Each bar section is 5 IV points (stats go 0–15). Ranges work too, e.g. 0-1attack means Attack IV 0–5."},
- {name:"Buddy level",terms:r(0,5).map(n=>["buddy"+n,["not a buddy","Good","Great","Ultra","Best","Best (max)"][n]])},
+ {name:"Buddy level",terms:r(0,5).map(n=>["buddy"+n,["never your buddy","was your buddy, no level yet","Good","Great","Ultra","Best"][n]])},
  {name:"Year caught",terms:r(2016,new Date().getFullYear()).map(y=>["year"+y])},
  {name:"Moves – special",terms:[["@weather","weather-boosted move"],["@special","legacy / exclusive move"]]},
  {name:"Moves – any move of type",terms:TYPES.map(t=>["@"+t])},
@@ -386,7 +386,7 @@ function barRange(x){
 }
 function describe(t){
   let m;
-  if((m=t.match(/^([0-4])\*$/)))return m[1]+"★ ("+STAR_PCT[+m[1]]+")";
+  if((m=t.match(/^([0-4])\*$/)))return m[1]+"★ "+STAR_PCT[+m[1]].replace(/ \(.*/,"");
   if((m=t.match(/^([0-4](?:-[0-4])?)(attack|defense|hp)$/)))return cap(m[2])+" IV "+barRange(m[1]);
   if((m=t.match(/^cp([\d-]+)$/)))return "CP "+rng(m[1]);
   if((m=t.match(/^hp([\d-]+)$/)))return "HP "+rng(m[1]);
@@ -404,7 +404,7 @@ function describe(t){
   if(t.charAt(0)==="#")return "tagged “"+t.slice(1)+"”";
   if(t.charAt(0)==="+")return cap(t.slice(1))+" family";
   if(LABEL_OF[t]&&!/^buddy\d$/.test(t))return t.charAt(0)==="@"?LABEL_OF[t]:LABEL_OF[t];
-  if((m=t.match(/^buddy(\d)$/)))return "buddy level: "+LABEL_OF[t];
+  if((m=t.match(/^buddy(\d)$/)))return (+m[1]>1?"buddy level: ":"")+LABEL_OF[t];
   if(t.charAt(0)==="@")return "knows "+cap(t.slice(1));
   return t;
 }
@@ -599,18 +599,27 @@ function recall(k,def){try{var v=localStorage.getItem(k);return v===null?def:JSO
 // "a&b,c&!d" -> a = must have, b and c = any of, d = exclude.
 // Only one "any of" group fits the builder, so any further comma groups
 // (or negated comma groups) are kept as-is as custom terms, which keeps the meaning.
+// A term can only be picked one way at a time. So if a term in the "any of" group is also needed
+// on its own ("4*,shiny&shiny"), that group is kept whole too, and if a term is both wanted and
+// excluded ("shiny&!shiny"), the exclusion is kept as a custom term. Nothing is quietly dropped.
 function loadString(str){
   str=String(str||"").slice(0,20000).toLowerCase().replace(/\s*([&,!])\s*/g,"$1").trim();
   state.clear();order.length=0;
-  var anyUsed=false;
+  var anyUsed=false,parts=[],alone={};
   str.split("&").forEach(function(part){
-    part=part.trim();if(!part)return;
+    part=part.trim();if(!part||parts.indexOf(part)>-1)return;
+    parts.push(part);
+    if(part.indexOf(",")===-1)alone[part.replace(/^!/,"")]=1;
+  });
+  parts.forEach(function(part){
     if(part.indexOf(",")>-1){
-      if(!anyUsed&&part.indexOf("!")===-1){
+      if(!anyUsed&&part.indexOf("!")===-1&&!part.split(",").some(function(t){return alone.hasOwnProperty(t.trim());})){
         anyUsed=true;
         part.split(",").forEach(function(t){t=t.trim();if(t)put(t,"any");});
       }else put(part,"must");
-    }else if(part.charAt(0)==="!"&&part.length>1)put(part.slice(1),"ex");
+    }else if(part.charAt(0)==="!"&&part.length>1){
+      if(parts.indexOf(part.slice(1))>-1)put(part,"must");else put(part.slice(1),"ex");
+    }
     else put(part,"must");
   });
   // tidy away custom terms left over from an earlier search that this one doesn't use
@@ -796,13 +805,23 @@ document.getElementById("share").addEventListener("click",function(){
       .sort(function(a,b){return a.d-b.d;}).slice(0,3).map(function(x){return x.e;});
   }
 
+  // A Pokémon already on the list is updated rather than added twice. A plain name means "any form",
+  // which also covers the regional forms, so mixing the two gives "Any form", with a note to say so.
+  var note="";
+  function takeNote(){var n=note;note="";return n;}
   function addEntry(e){
     if(!e.name)return;
     var ex=null;list.forEach(function(x){if(keyOf(x)===keyOf(e))ex=x;});
     var d=find(e.name);
     var avail=formsAvail({name:e.name});
     var forms=e.forms.filter(function(f){return avail.indexOf(f)>-1;});
-    if(ex){forms.forEach(function(f){if(ex.forms.indexOf(f)<0)ex.forms.push(f);});}
+    if(ex){
+      if(e.forms.length&&!forms.length)return; // asked for a form this Pokémon doesn't have
+      if(!ex.forms.length!==!forms.length){
+        ex.forms=[];
+        note=displayName(ex)+" is now set to “Any form”, which covers every version you asked for. Tap a form below to narrow it down.";
+      }else forms.forEach(function(f){if(ex.forms.indexOf(f)<0)ex.forms.push(f);});
+    }
     else list.push({name:d?d.key:e.name,forms:forms});
   }
   function setMsg(text,buttons){
@@ -829,11 +848,11 @@ document.getElementById("share").addEventListener("click",function(){
         addEntry({name:s.key,forms:first.forms});
         unknown.shift();
         nameIn.value=unknown.map(function(p){return p.name;}).join(", ");
-        save();setMsg("");if(unknown.length)addFromBox(false);
+        save();if(unknown.length)addFromBox(false);else setMsg(takeNote());
       }};});
       btns.push({label:"Add anyway",go:function(){addFromBox(true);}});
       setMsg("“"+first.name+"” isn't a Pokémon name."+(sugg.length?" Did you mean:":""),btns);
-    }else{nameIn.value="";setMsg("");}
+    }else{nameIn.value="";setMsg(takeNote());}
     save();
   }
 
@@ -857,7 +876,7 @@ document.getElementById("share").addEventListener("click",function(){
         var before=segs.join("");
         addEntry({name:e.key,forms:p.forms});
         nameIn.value=before.replace(/[,;\n&\s]+$/,"");
-        if(nameIn.value)addFromBox(false);else{save();setMsg("");}
+        if(nameIn.value)addFromBox(false);else{save();setMsg(takeNote());}
         hideSug();nameIn.focus();
       });
       sug.appendChild(b);
@@ -921,7 +940,7 @@ document.getElementById("share").addEventListener("click",function(){
       return {name:clean(bits[0]),forms:t.filter(function(f){return ORDER.indexOf(f)>-1;})};
     }).filter(function(e){return e.name;});
     if(!items.length)return;
-    list=[];items.forEach(addEntry);save();
+    list=[];items.forEach(addEntry);takeNote();save();
     sec.open=true;
     setMsg("Loaded a shared trade list with "+list.length+" Pokémon. Tap Copy, then paste it into the game.");
     setTimeout(function(){sec.scrollIntoView({behavior:"smooth",block:"start"});},300);
