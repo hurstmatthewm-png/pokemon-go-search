@@ -24,3 +24,11 @@ table{width:100%;border-collapse:collapse;margin:0 0 12px;background:var(--card)
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-size:15px}
 .small,footer{font-size:13px;color:var(--muted)}
 footer{max-width:720px;margin:0 auto;padding:0 16px 40px}
+/* Event searches page */
+.event{margin-bottom:24px}
+.event h3{font-size:17px;margin:18px 0 0}
+h4{font-size:16px;margin:0}
+.when{font-size:14px;color:var(--muted);margin:0 0 8px}
+.badge{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:999px;background:#1a7f43;color:#fff;font-size:12px;font-weight:600;vertical-align:2px}
+.badge.done{background:#6b7280}
+[hidden]{display:none!important}

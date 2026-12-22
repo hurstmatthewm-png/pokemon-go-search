@@ -127,6 +127,11 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 - [ ] Open the site from the home screen icon: it opens full screen, without Safari's bars.
 - [ ] Turn on flight mode and reopen it from the home screen: it still loads and builds searches.
 
+**This week's events**
+- [ ] "This week's events" in the Jump to row opens the page. Anything on right now says "On now".
+- [ ] No finished events are showing (Community Days and Spotlight Hours stay for a day afterwards, marked "Just finished").
+- [ ] Copy a raid search into the game: it finds Pokémon with the right move types.
+
 **Guides**
 - [ ] Each of the five guides opens from the bottom of the page.
 - [ ] On a guide, Copy says "Copied!", and "Open in builder" loads the same search.

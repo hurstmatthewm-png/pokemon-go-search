@@ -29,6 +29,7 @@ Build Pokémon GO search strings by tapping instead of typing. Pick what you wan
 
 ## Guides
 
+- [This week’s event searches](https://hurstmatthewm-png.github.io/pokemon-go-search/guides/events.html) (updates by itself)
 - [Transfer junk safely](https://hurstmatthewm-png.github.io/pokemon-go-search/guides/transfer-junk.html)
 - [Great and Ultra League IVs](https://hurstmatthewm-png.github.io/pokemon-go-search/guides/great-ultra-league-ivs.html)
 - [Hundos and nundos](https://hurstmatthewm-png.github.io/pokemon-go-search/guides/hundos-nundos.html)
@@ -47,9 +48,11 @@ Pokémon names and regional form data from [PokéAPI](https://github.com/PokeAPI
 
 Battle League schedule from [LeekDuck](https://leekduck.com/events/) via [ScrapedDuck](https://github.com/bigfoott/ScrapedDuck). PvP rankings from [PvPoke](https://github.com/pvpoke/pvpoke) (MIT licence).
 
-## How the Battle League section stays up to date
+## How the Battle League section and event searches stay up to date
 
 A GitHub Actions workflow (`.github/workflows/pvp-data.yml`) runs every 6 hours. It runs `scripts/update-pvp-data.mjs`, which reads the league calendar, PvPoke's rankings and each cup's entry rules, and saves them to `data/pvp.json`, then publishes the site. If a source is down or sends something odd, the last good data is kept, the site still publishes, and the run is marked as failed so GitHub sends an email. The site warns visitors if the data is more than 2 days old.
+
+The same workflow runs `scripts/update-events.mjs`, which makes the event searches page (`guides/events.html`) from the same calendar. If the calendar is down, the last good events are kept and finished ones still disappear.
 
 ---
 

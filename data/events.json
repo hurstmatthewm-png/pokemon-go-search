@@ -1,0 +1,386 @@
+{
+ "version": 1,
+ "about": "Made by scripts/update-events.mjs. Calendar: LeekDuck via ScrapedDuck. Types: PvPoke (MIT licence).",
+ "events": [
+  {
+   "id": "shadow-dialga-in-shadow-raids-december-2026",
+   "kind": "raid",
+   "name": "Shadow Dialga in Shadow Raids",
+   "start": "2026-12-02T06:00:00",
+   "end": "2027-01-05T22:00:00",
+   "pokemon": [
+    {
+     "name": "Shadow Dialga",
+     "num": 483,
+     "types": [
+      "steel",
+      "dragon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ho-oh-in-5-star-raid-battles-december-2026",
+   "kind": "raid",
+   "name": "Ho-Oh in 5-star Raid Battles",
+   "start": "2026-12-16T06:00:00",
+   "end": "2026-12-22T22:00:00",
+   "pokemon": [
+    {
+     "name": "Ho-Oh",
+     "num": 250,
+     "types": [
+      "fire",
+      "flying"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mega-skarmory-in-mega-raids-december-2026",
+   "kind": "raid",
+   "name": "Mega Skarmory in Mega Raids",
+   "start": "2026-12-16T06:00:00",
+   "end": "2026-12-22T22:00:00",
+   "pokemon": [
+    {
+     "name": "Mega Skarmory",
+     "num": 227,
+     "types": [
+      "steel",
+      "flying"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lugia-in-5-star-raid-battles-december-2026",
+   "kind": "raid",
+   "name": "Lugia in 5-star Raid Battles",
+   "start": "2026-12-23T06:00:00",
+   "end": "2026-12-29T22:00:00",
+   "pokemon": [
+    {
+     "name": "Lugia",
+     "num": 249,
+     "types": [
+      "psychic",
+      "flying"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mega-glalie-in-mega-raids-december-2026",
+   "kind": "raid",
+   "name": "Mega Glalie in Mega Raids",
+   "start": "2026-12-23T06:00:00",
+   "end": "2026-12-29T22:00:00",
+   "pokemon": [
+    {
+     "name": "Mega Glalie",
+     "num": 362,
+     "types": [
+      "ice"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pokemonspotlighthour2026-12-24",
+   "kind": "spotlight",
+   "name": "Delibird Spotlight Hour",
+   "start": "2026-12-24T18:00:00",
+   "end": "2026-12-24T19:00:00",
+   "pokemon": [
+    {
+     "name": "Delibird",
+     "num": 225
+    }
+   ]
+  },
+  {
+   "id": "mega-falinks-in-mega-raids-december-2026",
+   "kind": "raid",
+   "name": "Mega Falinks in Mega Raids",
+   "start": "2026-12-30T06:00:00",
+   "end": "2027-01-05T22:00:00",
+   "pokemon": [
+    {
+     "name": "Mega Falinks",
+     "num": 870,
+     "types": [
+      "fighting"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tornadus-thundurus-landorus-therian-formes-in-5-star-raid-battles-december-2026",
+   "kind": "raid",
+   "name": "Tornadus, Thundurus, and Landorus (Therian Formes) in 5-star Raid Battles",
+   "start": "2026-12-30T06:00:00",
+   "end": "2027-01-05T22:00:00",
+   "pokemon": [
+    {
+     "name": "Tornadus (Therian)",
+     "num": 641,
+     "types": [
+      "flying"
+     ]
+    },
+    {
+     "name": "Thundurus (Therian)",
+     "num": 642,
+     "types": [
+      "electric",
+      "flying"
+     ]
+    },
+    {
+     "name": "Landorus (Therian)",
+     "num": 645,
+     "types": [
+      "ground",
+      "flying"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pokemonspotlighthour2026-12-31",
+   "kind": "spotlight",
+   "name": "Plusle and Minun Spotlight Hour",
+   "start": "2026-12-31T18:00:00",
+   "end": "2026-12-31T19:00:00",
+   "pokemon": [
+    {
+     "name": "Plusle",
+     "num": 311
+    },
+    {
+     "name": "Minun",
+     "num": 312
+    }
+   ]
+  },
+  {
+   "id": "january-communitydayclassic2027",
+   "kind": "community",
+   "name": "Treecko Community Day Classic",
+   "start": "2027-01-02T14:00:00",
+   "end": "2027-01-02T17:00:00",
+   "pokemon": [
+    {
+     "name": "Treecko",
+     "num": 252
+    }
+   ]
+  },
+  {
+   "id": "mega-latios-in-mega-raids-january-2027",
+   "kind": "raid",
+   "name": "Mega Latios in Mega Raids",
+   "start": "2027-01-06T06:00:00",
+   "end": "2027-01-12T22:00:00",
+   "pokemon": [
+    {
+     "name": "Mega Latios",
+     "num": 381,
+     "types": [
+      "dragon",
+      "psychic"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shadow-palkia-in-shadow-raids-january-2027",
+   "kind": "raid",
+   "name": "Shadow Palkia in Shadow Raids",
+   "start": "2027-01-06T06:00:00",
+   "end": "2027-02-02T22:00:00",
+   "pokemon": [
+    {
+     "name": "Shadow Palkia",
+     "num": 484,
+     "types": [
+      "water",
+      "dragon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pokemonspotlighthour2027-01-07",
+   "kind": "spotlight",
+   "name": "Machop Spotlight Hour",
+   "start": "2027-01-07T18:00:00",
+   "end": "2027-01-07T19:00:00",
+   "pokemon": [
+    {
+     "name": "Machop",
+     "num": 66
+    }
+   ]
+  },
+  {
+   "id": "mega-latias-in-mega-raids-january-2027",
+   "kind": "raid",
+   "name": "Mega Latias in Mega Raids",
+   "start": "2027-01-13T06:00:00",
+   "end": "2027-01-19T22:00:00",
+   "pokemon": [
+    {
+     "name": "Mega Latias",
+     "num": 380,
+     "types": [
+      "dragon",
+      "psychic"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pokemonspotlighthour2027-01-14",
+   "kind": "spotlight",
+   "name": "Shroomish Spotlight Hour",
+   "start": "2027-01-14T18:00:00",
+   "end": "2027-01-14T19:00:00",
+   "pokemon": [
+    {
+     "name": "Shroomish",
+     "num": 285
+    }
+   ]
+  },
+  {
+   "id": "january-communityday2027",
+   "kind": "community",
+   "name": "Charcadet Community Day",
+   "start": "2027-01-16T14:00:00",
+   "end": "2027-01-16T17:00:00",
+   "pokemon": [
+    {
+     "name": "Charcadet",
+     "num": 935
+    }
+   ]
+  },
+  {
+   "id": "mega-mawile-in-mega-raids-january-2027",
+   "kind": "raid",
+   "name": "Mega Mawile in Mega Raids",
+   "start": "2027-01-20T06:00:00",
+   "end": "2027-01-26T22:00:00",
+   "pokemon": [
+    {
+     "name": "Mega Mawile",
+     "num": 303,
+     "types": [
+      "steel",
+      "fairy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "raikou-entei-suicune-in-5-star-raid-battles-january-2027",
+   "kind": "raid",
+   "name": "Raikou, Entei, and Suicune in 5-star Raid Battles",
+   "start": "2027-01-20T06:00:00",
+   "end": "2027-01-26T22:00:00",
+   "pokemon": [
+    {
+     "name": "Raikou",
+     "num": 243,
+     "types": [
+      "electric"
+     ]
+    },
+    {
+     "name": "Entei",
+     "num": 244,
+     "types": [
+      "fire"
+     ]
+    },
+    {
+     "name": "Suicune",
+     "num": 245,
+     "types": [
+      "water"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pokemonspotlighthour2027-01-21",
+   "kind": "spotlight",
+   "name": "Goldeen, Remoraid, and Finneon Spotlight Hour",
+   "start": "2027-01-21T18:00:00",
+   "end": "2027-01-21T19:00:00",
+   "pokemon": [
+    {
+     "name": "Goldeen",
+     "num": 118
+    },
+    {
+     "name": "Remoraid",
+     "num": 223
+    },
+    {
+     "name": "Finneon",
+     "num": 456
+    }
+   ]
+  },
+  {
+   "id": "mega-steelix-in-mega-raids-january-2027",
+   "kind": "raid",
+   "name": "Mega Steelix in Mega Raids",
+   "start": "2027-01-27T06:00:00",
+   "end": "2027-02-02T22:00:00",
+   "pokemon": [
+    {
+     "name": "Mega Steelix",
+     "num": 208,
+     "types": [
+      "steel",
+      "ground"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reshiram-in-5-star-raid-battles-january-2027",
+   "kind": "raid",
+   "name": "Reshiram in 5-star Raid Battles",
+   "start": "2027-01-27T06:00:00",
+   "end": "2027-02-02T22:00:00",
+   "pokemon": [
+    {
+     "name": "Reshiram",
+     "num": 643,
+     "types": [
+      "dragon",
+      "fire"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pokemonspotlighthour2027-01-28",
+   "kind": "spotlight",
+   "name": "Stunky Spotlight Hour",
+   "start": "2027-01-28T18:00:00",
+   "end": "2027-01-28T19:00:00",
+   "pokemon": [
+    {
+     "name": "Stunky",
+     "num": 434
+    }
+   ]
+  }
+ ]
+}

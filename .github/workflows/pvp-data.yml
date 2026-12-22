@@ -1,12 +1,14 @@
-# Keeps the "Battle League: what's on now" data fresh and publishes the site.
+# Keeps the "Battle League: what's on now" data and the event searches page fresh, and publishes the site.
 #
 # Runs every 6 hours, whenever main changes, and on demand (Actions tab > this workflow > Run workflow).
 # Each run:
 #   1. updates data/pvp.json from LeekDuck's calendar (via ScrapedDuck) and PvPoke's rankings
-#   2. saves the file to the repo if the leagues or rankings changed
-#   3. publishes the site to GitHub Pages
+#   2. updates data/events.json and guides/events.html (this week's event searches) from the same calendar
+#   3. saves those files to the repo if anything changed
+#   4. publishes the site to GitHub Pages
 # If a data source had a problem, the last good data is kept, the site is still published,
 # and the run is then marked as failed so GitHub emails you.
+# The event searches only do this once they've been broken for 3 days, then at most weekly.
 # Smaller oddities (such as one calendar entry with strange dates) show as a warning on the run, with no email.
 #
 # One-off setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
@@ -52,28 +54,35 @@ jobs:
         continue-on-error: true
         run: node scripts/update-pvp-data.mjs
 
+      - name: Update event searches
+        id: events
+        continue-on-error: true
+        run: node scripts/update-events.mjs
+
       - name: Save data changes to the repo
         id: save
-        if: steps.update.outputs.changed == 'true'
+        if: steps.update.outputs.changed == 'true' || steps.events.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp data/pvp.json "$RUNNER_TEMP/pvp.json"
+          files="data/pvp.json data/events.json guides/events.html"
+          for f in $files; do cp "$f" "$RUNNER_TEMP/$(basename "$f")"; done
+          put_back() { for f in $files; do cp "$RUNNER_TEMP/$(basename "$f")" "$f"; done; }
           saved=no
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
-            cp "$RUNNER_TEMP/pvp.json" data/pvp.json
-            git add data/pvp.json
+            put_back
+            git add $files
             if git diff --cached --quiet; then echo "Nothing new to save."; saved=yes; break; fi
-            git commit -m "Update Battle League data"
+            git commit -m "Update Battle League and event data"
             if git push origin HEAD:main; then saved=yes; break; fi
             echo "Push failed (main moved on?), trying again."
             git reset --hard origin/main
             sleep 10
           done
           # Publish what we have either way; the last step reports a failed save
-          cp "$RUNNER_TEMP/pvp.json" data/pvp.json
+          put_back
           if [ "$saved" != yes ]; then echo "failed=true" >> "$GITHUB_OUTPUT"; fi
 
       - name: Gather the site files
@@ -100,12 +109,27 @@ jobs:
         run: |
           echo "::warning::Battle League data (no action needed unless it keeps happening): $WARNINGS"
 
+      - name: Report event search notes
+        if: steps.events.outputs.notes != ''
+        env:
+          NOTES: ${{ steps.events.outputs.notes }}
+        run: |
+          echo "::warning::Event searches (no action needed): $NOTES"
+
+      - name: Report event search problems
+        if: steps.events.outcome == 'failure' || steps.events.outputs.alert != ''
+        env:
+          ALERT: ${{ steps.events.outputs.alert }}
+        run: |
+          echo "::error::The event searches page isn't updating (the site was still published, and finished events still disappear): ${ALERT:-see the 'Update event searches' step}"
+          exit 1
+
       - name: Report data problems
-        if: steps.update.outcome == 'failure' || steps.update.outputs.errors != '0' || steps.save.outputs.failed == 'true'
+        if: always() && (steps.update.outcome == 'failure' || steps.update.outputs.errors != '0' || steps.save.outputs.failed == 'true')
         env:
           SUMMARY: ${{ steps.update.outputs.summary }}
           SAVE_FAILED: ${{ steps.save.outputs.failed }}
         run: |
-          if [ "$SAVE_FAILED" = "true" ]; then echo "::error::Couldn't save the updated data/pvp.json to the repo (is main protected?). The site was still published with it."; fi
+          if [ "$SAVE_FAILED" = "true" ]; then echo "::error::Couldn't save the updated data to the repo (is main protected?). The site was still published with it."; fi
           if [ -n "$SUMMARY" ] || [ "$SAVE_FAILED" != "true" ]; then echo "::error::The Battle League data update had a problem (the site was still published with the last good data): ${SUMMARY:-see the 'Update Battle League data' step}"; fi
           exit 1
