@@ -19,7 +19,7 @@ Build Pokémon GO search strings by tapping instead of typing. Pick what you wan
 - Stack searches: turn on “Add to my search” at the top, and ready-made searches, saved searches, “Open in builder” and Paste add to what's already in the builder instead of replacing it (e.g. a Battle League ranking plus the Great League IV shape)
 - “Jump to” buttons for Ready-made, Saved, Battle League, Trade list and Paste
 - Picks up where you left off
-- Share a search as a link
+- Share a search, or the site itself, with a friend
 - Paste in any search string to edit it
 - Trade list builder: pick regional forms (e.g. Hisuian Voltorb but not Kanto Voltorb), with name suggestions, spell-checking and shareable lists
 - Battle League: what's on now: a ready-made search for each GO Battle League league and cup that's currently live. By default it finds everything that can enter (the CP limit plus the cup's allowed types and banned Pokémon), so you can just tap Copy. Switch to “PvPoke ranked” to use PvPoke's rankings instead: type any rank range (e.g. 1 to 100), or leave it blank for every ranked Pokémon. Updates itself every few hours

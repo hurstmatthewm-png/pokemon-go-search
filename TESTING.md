@@ -107,6 +107,12 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 - [ ] Paste a string and tap Load: terms light up.
 - [ ] Turn on "Add to my search", then tap a ready-made search: it adds to the search instead of replacing it.
 
+**Sharing**
+- [ ] Copy a search: a "Tell a friend" bar appears at the bottom, and goes away after about 10 seconds.
+- [ ] Copy another in the same visit: the bar doesn't come back.
+- [ ] Reload, copy again, and tap ✕ on the bar. Reload and copy once more: it stays away for good.
+- [ ] Share link and Share list: the message ends with "Made with Pokémon GO Search Builder (free)". The copied search doesn't.
+
 **Trade list**
 - [ ] Type "voltor": suggestions appear. Pick Voltorb, then tap Hisuian.
 - [ ] Type a misspelling (e.g. "pikachoo"): it offers "Pikachu".

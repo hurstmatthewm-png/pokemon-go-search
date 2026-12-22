@@ -54,6 +54,7 @@ The code is split into commented blocks, in this order:
 6. **Stacking.** `useSearch()` replaces the search, or joins with `&` when "Add to my search" is on.
 7. **Ready-made searches.** Each is a `<button class="preset" data-str="…">` in the HTML. Write `&` as `&amp;` inside `data-str`.
 8. **Saved searches**, **remember last search** and **share link** (`#s=` in the web address).
+   Shared messages end with `MADE_WITH`; copied searches never do. `offerFriend()` shows the "Tell a friend" bar after a copy, once per visit, and never again once it's used or closed.
 9. **Trade list builder** (self-contained block). Uses names, but switches to the Pokédex number if a name would also match a different family (e.g. `mew` also finds Mewtwo) or has spaces or punctuation.
 10. **Battle League** (self-contained block). Reads `data/pvp.json` when the section is opened. Warns if the data is over 2 days old.
 11. Paste, Jump to, usage stats, start-up, and registering `sw.js`.
@@ -62,7 +63,7 @@ The code is split into commented blocks, in this order:
 
 Don't rename or change the format of these, or people lose their saved searches and old links stop working. If a format must change, read the old format too (the trade list already does this for an older layout).
 
-- Phone storage: `pgs-saved` (saved searches, up to 50), `pgs-last` (last search), `pgs-tradelist` (trade list). `pgs-pvp-top` is an old setting that the page now deletes.
+- Phone storage: `pgs-saved` (saved searches, up to 50), `pgs-last` (last search), `pgs-tradelist` (trade list), `pgs-friend-done` (don't show "Tell a friend" again). `pgs-pvp-top` is an old setting that the page now deletes.
 - Links: `#s=<search string>` and `#t=voltorb~hisui,vulpix~alola,flamigo` (name, then `~` and forms joined with `+`).
 
 ### pokemon-data.js
