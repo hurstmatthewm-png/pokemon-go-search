@@ -524,31 +524,7 @@
  ],
  "raids": [
   {
-   "name": "Hisuian Growlithe",
-   "star": 1,
-   "types": [
-    "fire",
-    "rock"
-   ]
-  },
-  {
-   "name": "Bronzor",
-   "star": 1,
-   "types": [
-    "steel",
-    "psychic"
-   ]
-  },
-  {
-   "name": "Helioptile",
-   "star": 1,
-   "types": [
-    "electric",
-    "normal"
-   ]
-  },
-  {
-   "name": "Dedenne",
+   "name": "Dedenne wearing Holiday Attire",
    "star": 1,
    "types": [
     "electric",
@@ -556,27 +532,47 @@
    ]
   },
   {
-   "name": "Alolan Golem",
+   "name": "Wooloo wearing Holiday Attire",
+   "star": 1,
+   "types": [
+    "normal"
+   ]
+  },
+  {
+   "name": "Rolycoly",
+   "star": 1,
+   "types": [
+    "rock"
+   ]
+  },
+  {
+   "name": "Sudowoodo wearing winter attire",
    "star": 3,
    "types": [
-    "rock",
+    "rock"
+   ]
+  },
+  {
+   "name": "Tangrowth wearing holiday attire",
+   "star": 3,
+   "types": [
+    "grass"
+   ]
+  },
+  {
+   "name": "Charjabug wearing winter attire",
+   "star": 3,
+   "types": [
+    "bug",
     "electric"
    ]
   },
   {
-   "name": "Magneton",
+   "name": "Clodsire wearing holiday attire",
    "star": 3,
    "types": [
-    "electric",
-    "steel"
-   ]
-  },
-  {
-   "name": "Alolan Marowak",
-   "star": 3,
-   "types": [
-    "fire",
-    "ghost"
+    "poison",
+    "ground"
    ]
   },
   {
