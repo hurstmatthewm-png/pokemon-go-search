@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokémon GO trade search strings: lucky trades, shinies and regional forms</title>
+<meta name="description" content="Copy Pokémon GO search strings for guaranteed lucky trades (2020 and 2021 Pokémon), shinies to trade, trade evolutions and regional forms.">
+<link rel="canonical" href="https://hurstmatthewm-png.github.io/pokemon-go-search/guides/trading.html">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pokémon GO Search Builder">
+<meta property="og:title" content="Pokémon GO trade search strings: lucky trades, shinies and regional forms">
+<meta property="og:description" content="Copy Pokémon GO search strings for guaranteed lucky trades (2020 and 2021 Pokémon), shinies to trade, trade evolutions and regional forms.">
+<meta property="og:url" content="https://hurstmatthewm-png.github.io/pokemon-go-search/guides/trading.html">
+<meta property="og:image" content="https://hurstmatthewm-png.github.io/pokemon-go-search/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="guides.css">
+<script data-goatcounter="https://muttchew.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="guides.js" defer></script>
+</head>
+<body data-guide="trading">
+  <nav><a href="../">← Pokémon GO Search Builder</a></nav>
+  <main>
+    <h1>Pokémon GO trade search strings</h1>
+    <p>These searches find Pokémon that are worth trading. Each one leaves out Pokémon that have already been traded, because a Pokémon can only be traded once.</p>
+    <h2>Guaranteed lucky trades</h2>
+    <p>Trading an old enough Pokémon guarantees that both Pokémon turn lucky, up to a limit for each player. Lucky Pokémon have at least 12 in every IV and cost half the Stardust to power up.</p>
+    <div class="card">
+      <h3>Caught in 2020 or earlier</h3>
+      <p>Guaranteed lucky until you reach your limit.</p>
+      <code class="str">year2016-2020&amp;!traded&amp;!shadow&amp;!mythical&amp;!favorite</code>
+      <div class="btns"><button type="button" data-copy="year2016-2020&amp;!traded&amp;!shadow&amp;!mythical&amp;!favorite" data-name="caught-in-2020-or-earlier">Copy</button><a href="../#s=year2016-2020%26!traded%26!shadow%26!mythical%26!favorite" data-open="caught-in-2020-or-earlier">Open in builder</a></div>
+    </div>
+    <div class="card">
+      <h3>Caught in 2021</h3>
+      <p>These count from 29 December 2026 at 10 am PST (18:00 UTC).</p>
+      <code class="str">year2021&amp;!traded&amp;!shadow&amp;!mythical&amp;!favorite</code>
+      <div class="btns"><button type="button" data-copy="year2021&amp;!traded&amp;!shadow&amp;!mythical&amp;!favorite" data-name="caught-in-2021">Copy</button><a href="../#s=year2021%26!traded%26!shadow%26!mythical%26!favorite" data-open="caught-in-2021">Open in builder</a></div>
+    </div>
+    <p><b>What’s changing:</b> on 29 December 2026 the limit goes up from 45 to 55 guaranteed lucky trades, and Pokémon from 2021 start to count. Only one of the two Pokémon has to be old enough, and the player trading it away must still be under their limit.</p>
+    <h2>Shinies and trade evolutions</h2>
+    <div class="card">
+      <h3>Shinies to trade</h3>
+      <p>Shinies you haven’t marked as a favourite. A shiny counts as a Special Trade, usually limited to one a day.</p>
+      <code class="str">shiny&amp;!legendary&amp;!traded&amp;!shadow&amp;!mythical&amp;!favorite</code>
+      <div class="btns"><button type="button" data-copy="shiny&amp;!legendary&amp;!traded&amp;!shadow&amp;!mythical&amp;!favorite" data-name="shinies-to-trade">Copy</button><a href="../#s=shiny%26!legendary%26!traded%26!shadow%26!mythical%26!favorite" data-open="shinies-to-trade">Open in builder</a></div>
+    </div>
+    <div class="card">
+      <h3>Free trade evolutions</h3>
+      <p>These evolve without Candy after a trade.</p>
+      <code class="str">tradeevolve&amp;!traded&amp;!shadow</code>
+      <div class="btns"><button type="button" data-copy="tradeevolve&amp;!traded&amp;!shadow" data-name="free-trade-evolutions">Copy</button><a href="../#s=tradeevolve%26!traded%26!shadow" data-open="free-trade-evolutions">Open in builder</a></div>
+    </div>
+    <div class="card">
+      <h3>Duplicates to offer</h3>
+      <p>Pokémon you have two or more of.</p>
+      <code class="str">count2-&amp;!legendary&amp;!traded&amp;!shadow&amp;!mythical&amp;!favorite</code>
+      <div class="btns"><button type="button" data-copy="count2-&amp;!legendary&amp;!traded&amp;!shadow&amp;!mythical&amp;!favorite" data-name="duplicates-to-offer">Copy</button><a href="../#s=count2-%26!legendary%26!traded%26!shadow%26!mythical%26!favorite" data-open="duplicates-to-offer">Open in builder</a></div>
+    </div>
+    <h2>Regional forms</h2>
+    <p>Want Hisuian Voltorb but not the Kanto one? The trade list builder makes the search for you, and gives you a link to send to a friend.</p>
+    <p><a class="big" href="../#t=voltorb~hisui%2Cvulpix~alola" data-open="trade-list-example">Try an example trade list</a></p>
+    <p class="small">Opening the example replaces any trade list you’ve already made in the builder.</p>
+    <h2>What can’t be traded</h2>
+    <ul>
+      <li>Pokémon that have already been traded</li>
+      <li>Shadow Pokémon</li>
+      <li>Mythical Pokémon, apart from Meltan and Melmetal (these searches leave those two out as well)</li>
+    </ul>
+    <h2>Make your own</h2>
+    <p>Tap “Open in builder” on any search to add or remove parts of it, or <a href="../">start from scratch</a>. It’s free, with no sign-up. Search words are in English.</p>
+    <h2>More guides</h2>
+    <ul>
+      <li><a href="transfer-junk.html">Transfer junk safely</a></li>
+      <li><a href="great-ultra-league-ivs.html">Great and Ultra League IVs</a></li>
+      <li><a href="hundos-nundos.html">Hundos and nundos</a></li>
+      <li><a href="raid-counters.html">Raid counters by type</a></li>
+    </ul>
+  </main>
+  <footer>Fan-made tool. Not affiliated with or endorsed by Niantic, Nintendo or The Pokémon Company. Pokémon and Pokémon GO are trademarks of their respective owners. Last updated 22 December 2026.</footer>
+</body>
+</html>

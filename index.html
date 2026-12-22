@@ -144,6 +144,8 @@
   .coffee{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px auto 16px;max-width:320px;padding:12px 18px;border-radius:12px;background:#ffdd00;color:#1d1d1d;font-weight:700;text-decoration:none;font-size:16px}
   .coffee:focus-visible{outline:3px solid var(--any);outline-offset:2px}
   footer{font-size:12px;color:var(--muted);padding:0 4px;line-height:1.5}
+  .guides{list-style:none;margin:-6px 0 12px;padding:0;font-size:14px}
+  .guides a{display:inline-block;padding:7px 0}
   details.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
   details.sec summary{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);cursor:pointer;list-style:none}
   details.sec summary::-webkit-details-marker{display:none}
@@ -289,6 +291,8 @@
 
   <footer>
     <a class="coffee" href="https://buymeacoffee.com/muttchew" target="_blank" rel="noopener">☕ Found this useful? Buy me a coffee</a>
+    <p><b>Guides:</b></p>
+    <ul class="guides"><li><a href="guides/transfer-junk.html">Transfer junk safely</a></li><li><a href="guides/great-ultra-league-ivs.html">Great and Ultra League IVs</a></li><li><a href="guides/hundos-nundos.html">Hundos and nundos</a></li><li><a href="guides/raid-counters.html">Raid counters by type</a></li><li><a href="guides/trading.html">Trading searches</a></li></ul>
     <p><b>How the string is put together:</b> in Pokémon GO, <code>&amp;</code> means AND, <code>,</code> means OR, and <code>!</code> means NOT. Commas are grouped before ampersands, so <code>a&amp;b,c&amp;!d</code> reads as “a AND (b OR c) AND NOT d”.</p>
     <p>Terms come from Niantic’s help page plus well-known community terms (e.g. raid, gbl, rocket, gender, specialbackground). The game adds and renames terms now and then, so if one returns nothing it may have changed. Search terms are in English; other game languages use translated words.</p>
     <p>Battle League schedule from <a href="https://leekduck.com/events/" target="_blank" rel="noopener">LeekDuck</a> (via <a href="https://github.com/bigfoott/ScrapedDuck" target="_blank" rel="noopener">ScrapedDuck</a>). Rankings from <a href="https://pvpoke.com/" target="_blank" rel="noopener">PvPoke</a> (MIT licence).</p>
@@ -414,6 +418,7 @@ function describe(t){
   if((m=t.match(/^countcandyxl([\d-]+)$/)))return rng(m[1])+" XL candy";
   if((m=t.match(/^countcandy([\d-]+)$/)))return rng(m[1])+" candy";
   if((m=t.match(/^year(\d{4})$/)))return "caught in "+m[1];
+  if((m=t.match(/^year([\d-]+)$/)))return "caught in "+rng(m[1]);
   if((m=t.match(/^[\d-]+$/)))return "Pokédex #"+rng(t);
   if((m=t.match(/^@([123])(\w+)$/))&&TYPES.includes(m[2]))return ["","fast","charged","second charged"][+m[1]]+" move is "+cap(m[2]);
   if((m=t.match(/^@(\w+)$/))&&TYPES.includes(m[1]))return "has a "+cap(m[1])+" move";
@@ -608,7 +613,7 @@ function termName(t){
   var known=LABEL_OF.hasOwnProperty(t);
   var n=t;
   if(!known){
-    if(/^(cp|hp|age|distance|countcandyxl|countcandy|count|candykm)[\d-]+$/.test(t))n=t.replace(/[\d-]+$/,"")+" range";
+    if(/^(cp|hp|age|distance|countcandyxl|countcandy|count|candykm|year)[\d-]+$/.test(t))n=t.replace(/[\d-]+$/,"")+" range";
     else if(/^[0-4]-[0-4](attack|defense|hp)$/.test(t))n=t.replace(/^[0-4]-[0-4]/,"")+" bar range";
     else if(/^[\d-]+$/.test(t))n="pokedex number";
     else if(t.charAt(0)==="#")n="tag";
@@ -1290,6 +1295,13 @@ document.querySelectorAll("[data-jump]").forEach(function(b){
   });
 });
 
+// Links straight to a section, e.g. the guide pages' link to #pvp-sec
+(function(){
+  if(location.hash!=="#pvp-sec")return;
+  var b=document.querySelector('[data-jump="pvp-sec"]');
+  setTimeout(function(){b.click();},300);
+})();
+
 // ---------- usage stats: sections opened, home screen launches, shared links, coffee taps ----------
 document.querySelectorAll("details.sec").forEach(function(d){
   var sum=d.querySelector("summary");
@@ -1301,6 +1313,8 @@ document.querySelectorAll("details.sec").forEach(function(d){
 (function(){
   var app=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
   if(app)track("launch-home-screen","Opened from home screen");
+  var fromGuide=/\/guides\//.test(document.referrer); // "Open in builder" on a guide page, counted there instead
+  if(fromGuide)return;
   if(/^#s=/.test(location.hash))track("arrived-shared-search","Arrived from a shared search link");
   if(/^#t=/.test(location.hash))track("arrived-shared-trade-list","Arrived from a shared trade list link");
 })();
