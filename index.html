@@ -89,6 +89,7 @@
   .fchip.on{background:var(--any);border-color:var(--any);color:#fff}
   .stack-toggle.on{background:var(--any);border-color:var(--any);color:#fff}
   .jump{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+  a.fchip{text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);line-height:normal}
   .jump span{font-size:13px;color:var(--muted);margin-right:2px}
   #added.collapsed .addwrap:nth-child(n+21){display:none}
   .more-added{margin-top:8px;padding:5px 12px;font-size:13px;border-radius:999px}
@@ -203,6 +204,7 @@
     <button type="button" class="fchip" data-jump="pvp-sec">Battle League</button>
     <button type="button" class="fchip" data-jump="trade-sec">Trade list</button>
     <button type="button" class="fchip" data-jump="paste-sec">Paste</button>
+    <a class="fchip" href="guides/events.html">This week’s events</a>
   </nav>
   <details class="sec" id="presets-sec">
     <summary>Ready-made searches</summary>
@@ -298,7 +300,7 @@
   <footer>
     <a class="coffee" href="https://buymeacoffee.com/muttchew" target="_blank" rel="noopener">☕ Found this useful? Buy me a coffee</a>
     <p><b>Guides:</b></p>
-    <ul class="guides"><li><a href="guides/transfer-junk.html">Transfer junk safely</a></li><li><a href="guides/great-ultra-league-ivs.html">Great and Ultra League IVs</a></li><li><a href="guides/hundos-nundos.html">Hundos and nundos</a></li><li><a href="guides/raid-counters.html">Raid counters by type</a></li><li><a href="guides/trading.html">Trading searches</a></li></ul>
+    <ul class="guides"><li><a href="guides/events.html">This week’s event searches</a></li><li><a href="guides/transfer-junk.html">Transfer junk safely</a></li><li><a href="guides/great-ultra-league-ivs.html">Great and Ultra League IVs</a></li><li><a href="guides/hundos-nundos.html">Hundos and nundos</a></li><li><a href="guides/raid-counters.html">Raid counters by type</a></li><li><a href="guides/trading.html">Trading searches</a></li></ul>
     <p><b>How the string is put together:</b> in Pokémon GO, <code>&amp;</code> means AND, <code>,</code> means OR, and <code>!</code> means NOT. Commas are grouped before ampersands, so <code>a&amp;b,c&amp;!d</code> reads as “a AND (b OR c) AND NOT d”.</p>
     <p>Terms come from Niantic’s help page plus well-known community terms (e.g. raid, gbl, rocket, gender, specialbackground). The game adds and renames terms now and then, so if one returns nothing it may have changed. Search terms are in English; other game languages use translated words.</p>
     <p>Battle League schedule from <a href="https://leekduck.com/events/" target="_blank" rel="noopener">LeekDuck</a> (via <a href="https://github.com/bigfoott/ScrapedDuck" target="_blank" rel="noopener">ScrapedDuck</a>). Rankings from <a href="https://pvpoke.com/" target="_blank" rel="noopener">PvPoke</a> (MIT licence).</p>

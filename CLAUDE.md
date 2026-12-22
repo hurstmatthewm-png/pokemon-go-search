@@ -36,6 +36,7 @@ There is no build step. The files in the repo are the site.
 | `data/pvp.json` | Battle League leagues and PvPoke rankings. Written only by the update script. |
 | `scripts/update-pvp-data.mjs` | Fetches the league calendar and rankings and writes `data/pvp.json`. |
 | `.github/workflows/pvp-data.yml` | Runs the script every 6 hours **and publishes the site**. |
+| `scripts/update-events.mjs` | Makes `guides/events.html` (this week's event searches) and `data/events.json`. |
 | `guides/*.html` | Five short guide pages, mainly for people arriving from Google. Plain pages sharing `guides/guides.css` and `guides/guides.js` (Copy buttons and stats). Linked from the footer of `index.html`. |
 | `sw.js` | Offline copy of the site ("service worker"). |
 | `manifest.webmanifest`, icons, `og-image.png`, `sitemap.xml` | Home screen install, link previews and search engines. |
@@ -80,9 +81,18 @@ One line per Pokémon in Pokédex order: `[name, forms, family id]`. Position in
 - Catch cups are ranked with the normal league list and limited by `age0-N` (days since the season began) plus `!mythical`.
 - A cup PvPoke hasn't ranked gets a CP-limit-only search.
 
+### Event searches page
+
+- Matt wants this to run with no upkeep. **Never edit `guides/events.html` or `data/events.json` by hand**: change `scripts/update-events.mjs`.
+- It covers Community Days, Spotlight Hours, weekly raid bosses and named raid days, from the same calendar as Battle League. Other events don't list their Pokémon, so they're left out.
+- If it isn't certain which Pokémon or types are meant, it leaves that one out and adds a note to the run. Keep it that way: a wrong search is worse than none.
+- Event times are local, with no time zone. The script keeps 14 hours of slack, and `guides/guides.js` hides finished events using the visitor's own clock.
+- It emails (by failing the run) only after 3 days of trouble, then at most weekly. The Battle League script still emails straight away if the same calendar fails.
+- Test it with `EVENTS_NOW`, `EVENTS_URL`, `GAMEMASTER_URL` and `EVENTS_OUT` (write somewhere else).
+
 ### Guide pages
 
-- A new guide needs adding to `sitemap.xml`, the footer list in `index.html`, README.md, and the "More guides" list on each guide.
+- A new guide needs adding to `sitemap.xml`, the footer list in `index.html`, README.md, the "More guides" list on each guide, and the list in `scripts/update-events.mjs`.
 - Each search appears three times on its card: shown, in `data-copy`, and encoded in the "Open in builder" link. Change all three.
 - `guides/trading.html` states the guaranteed lucky trade rules (catch year and limit). These have changed every New Year, so check them each December, along with "Lucky trade fodder" in the ready-made searches.
 - `index.html#pvp-sec` opens the Battle League section. The guides link to it.
@@ -90,7 +100,7 @@ One line per Pokémon in Pokédex order: `[name, forms, family id]`. Position in
 ## Traps and gotchas
 
 1. **Bump the offline copy's version.** `sw.js` has `const CACHE = "pgs-vN"`. Phones keep `pokemon-data.js`, icons and the manifest from the offline copy until that changes. Add 1 to it in every change that touches `index.html`, `pokemon-data.js`, `guides/guides.css`, `guides/guides.js`, an icon or the manifest. If the page needs a new file to work offline, add it to `FILES`.
-2. **A robot also saves to main.** The workflow commits `data/pvp.json` whenever leagues or rankings change. Always start from the latest main, and fetch and rebase before pushing. Never edit `data/pvp.json` by hand: use `--add-week` or the script. The `checked` times in the repo's copy can look days old. That's normal, because the robot only commits when real data changes, while the published copy carries the fresh times.
+2. **A robot also saves to main.** The workflow commits `data/pvp.json`, `data/events.json` and `guides/events.html` whenever leagues, rankings or events change. Always start from the latest main, and fetch and rebase before pushing. Never edit `data/pvp.json` by hand: use `--add-week` or the script. The `checked` times in the repo's copy can look days old. That's normal, because the robot only commits when real data changes, while the published copy carries the fresh times.
 3. **The workflow is the publisher.** GitHub Pages is set to publish from GitHub Actions, not from the branch. If the workflow breaks (even a typo in the `.yml`), the site stops updating. Everything except `.git`, `.github`, `scripts` and `_site` gets published, including these notes.
 4. **iPhone zoom and sideways shift.** All text boxes must stay at 16px or larger (`input,textarea,select{font-size:16px!important}`), or Safari zooms in when they're tapped. Matt approved `maximum-scale=1` in the viewport tag in Nov 2026 after testing, but a later commit dropped it by accident. Check with Matt before changing the viewport tag. Don't remove the "snap back to the left edge" code (`focusout`).
 5. **How the game reads a string.** `&` = AND, `,` = OR, `!` = NOT, and commas group before ampersands (`a&b,c&!d` = a AND (b OR c) AND NOT d). `build()` always puts plain must-haves first, then the any-of group, then any extra pasted OR groups, then excludes. Names match from the start (`mew` finds Mewtwo). Search words are English only.
