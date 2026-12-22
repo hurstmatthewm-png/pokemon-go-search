@@ -9,10 +9,12 @@ Build Pokémon GO search strings by tapping instead of typing. Pick what you wan
 ## Features
 
 - Tap-to-build: green = must have, blue = any of, red = exclude
+- Undo if you tap Clear all by mistake
+- Raid helpers: find Pokémon that are strong against, or weak to, any type
 - Number ranges for CP, HP, distance, age and Pokédex number
 - Custom tags and move names
 - One-tap copy
-- Ready-made searches: transfer junk, hundos, nundos, Great/Ultra League candidates, lucky trade fodder and more
+- Ready-made searches: transfer junk, duplicates, hundos, nundos, Great/Ultra League candidates, lucky trade fodder and more
 - Save your own searches with a name (stored on your device, no account)
 - Stack searches: turn on “Add to my search” at the top, and ready-made searches, saved searches, “Open in builder” and Paste add to what's already in the builder instead of replacing it (e.g. a Battle League ranking plus the Great League IV shape)
 - “Jump to” buttons for Ready-made, Saved, Battle League, Trade list and Paste
