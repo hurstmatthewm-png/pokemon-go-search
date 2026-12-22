@@ -41,7 +41,7 @@ There is no build step. The files in the repo are the site.
 
 ### index.html, top to bottom
 
-Page sections (by id): header (output box, Copy, mode buttons, Clear all, Share link, "Add to my search"), Jump to row, `presets-sec` (ready-made), `added-sec` (your added terms), `lists` (the tap-to-pick terms, drawn by code), `ranges-sec` (number ranges, tag, move name; open by default), `saved-sec`, `trade-sec`, `pvp-sec`, `paste-sec`, footer.
+Page sections (by id): title (scrolls away), pinned header (output box, Copy, mode buttons, Clear all, Share link, "Add to my search"), Jump to row, `presets-sec` (ready-made), `added-sec` (your added terms), `lists` (the tap-to-pick terms, drawn by code), `ranges-sec` (number ranges, tag, move name; open by default), `saved-sec`, `trade-sec`, `pvp-sec`, `paste-sec`, footer.
 
 The code is split into commented blocks, in this order:
 

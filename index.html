@@ -39,21 +39,30 @@
   *{box-sizing:border-box;min-width:0}
   html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
   body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
-  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);padding:12px 14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-  h1{font-size:17px;margin:0 0 8px}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);padding:8px 14px;box-shadow:0 6px 6px -4px rgba(0,0,0,.08)}
+  /* The title sits above the pinned header, so it scrolls away and leaves more room */
+  h1{font-size:17px;margin:0;padding:10px 14px 2px;background:var(--card)}
   .out{display:flex;gap:8px}
-  #output{flex:1;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:42px;word-break:break-all;resize:none}
+  #output{flex:1;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:42px;display:block;word-break:break-all;resize:none}
   button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px}
   .primary{background:var(--any);color:#fff;border-color:var(--any);font-weight:600}
   .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
-  #clear{min-width:84px}
+  header .row{margin-top:6px}
+  .acts button{padding:5px 11px;font-size:14px;line-height:20px;border-radius:999px}
+  #clear{min-width:78px}
+  @media (max-width:350px){ /* very small phones: keep each set of buttons on one line */
+    header .mode button{font-size:14px;padding:8px 2px}
+    header .acts{gap:4px}
+    .acts button{padding:5px 6px;font-size:13px}
+    #clear{min-width:62px}
+  }
   .mode button{flex:1;font-weight:600;padding:8px 6px}
   .mode button.on[data-m="must"]{background:var(--must);color:#fff;border-color:var(--must)}
   .mode button.on[data-m="any"]{background:var(--any);color:#fff;border-color:var(--any)}
   .mode button.on[data-m="ex"]{background:var(--ex);color:#fff;border-color:var(--ex)}
   .hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.4}
   .how{margin:0 2px 12px}
-  .explain{font-size:13px;color:var(--muted);margin:-2px 2px 8px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .explain{font-size:13px;color:var(--muted);margin:5px 2px 0;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .explain:empty{display:none}
   .explain b{color:var(--ink);font-weight:600}
   .gnote{font-size:12px;color:var(--muted);margin:6px 2px 0}
@@ -158,8 +167,8 @@
 </style>
 </head>
 <body>
+<h1>Pokémon GO Search Builder</h1>
 <header>
-  <h1>Pokémon GO Search Builder</h1>
   <div class="out">
     <textarea id="output" rows="2" readonly placeholder="Tap terms below to build your search…"></textarea>
     <button class="primary" id="copy">Copy</button>
@@ -170,7 +179,7 @@
     <button data-m="any">∨ Any of</button>
     <button data-m="ex">✕ Exclude</button>
   </div>
-  <div class="row">
+  <div class="row acts">
     <button id="clear">Clear all</button>
     <button id="share">Share link</button>
     <button id="stack" type="button" class="stack-toggle" aria-pressed="false" title="When on, ready-made searches, saved searches, Open in builder and Paste add to your search instead of replacing it">＋ Add to my search</button>
