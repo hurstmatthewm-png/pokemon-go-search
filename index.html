@@ -439,6 +439,7 @@ function describe(t){
   if((m=t.match(/^([<>])(\w+)$/))&&TYPES.includes(m[2]))return (m[1]===">"?"strong against ":"weak to ")+cap(m[2]);
   if((m=t.match(/^candykm([\d-]+)$/)))return rng(m[1])+" km per buddy candy";
   if(t==="count1")return "your only one";
+  if(t==="maxmove1-")return "can join Max Battles";
   if((m=t.match(/^count([\d-]+)$/)))return "you have "+rng(m[1]);
   if(TYPES.includes(t))return cap(t)+" type";
   if(REGIONS.includes(t))return "from "+cap(t);

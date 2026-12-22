@@ -42,5 +42,30 @@
   function moveSearch(types){
     return types.map(function(t){return "@1"+t;}).join(",")+"&"+types.map(function(t){return "@2"+t+",@3"+t;}).join(",");
   }
-  root.PGS_TYPES={CHART:CHART,TYPES:TYPES,weaknesses:weaknesses,moveSearch:moveSearch};
+  // Max Battles. The game can't search by Max move type, but it can be worked out:
+  // - a Dynamax Pokémon's Max attack takes its type from its fast move
+  // - a Gigantamax Pokémon's G-Max attack never changes type, whatever its fast move is
+  // - Crowned Zacian, Crowned Zamazenta and Eternatus can join in too, and also have fixed attacks
+  // Every known G-Max attack is listed, including ones not in Pokémon GO yet, so new arrivals work straight away.
+  // Urshifu has a Dark and a Water style that share a name, so it's listed under both.
+  var GMAX={
+    normal:"meowth eevee snorlax",fire:"charizard cinderace centiskorch",water:"blastoise kingler inteleon drednaw urshifu",
+    grass:"venusaur rillaboom flapple appletun",electric:"pikachu toxtricity",ice:"lapras",fighting:"machamp",poison:"garbodor",
+    ground:"sandaconda",flying:"corviknight",psychic:"orbeetle",bug:"butterfree",rock:"coalossal",ghost:"gengar",dragon:"duraludon",
+    dark:"grimmsnarl urshifu",steel:"melmetal copperajah",fairy:"hatterene alcremie"
+  };
+  var FIXED={steel:"zacian zamazenta",dragon:"eternatus"};
+  function names(from,types){
+    var out=[];
+    types.forEach(function(t){(from[t]||"").split(" ").forEach(function(n){if(n&&out.indexOf(n)<0)out.push(n);});});
+    return out;
+  }
+  // Pokémon that can join a Max Battle and whose Max attack is one of these types. Reads as:
+  // can join, AND (is Dynamax OR is one of the named ones), AND (has the right fast move OR is Gigantamax OR has a fixed attack)
+  function maxSearch(types){
+    var fixed=names(FIXED,types);
+    return "maxmove1-&"+["dynamax"].concat(names(GMAX,types),fixed).join(",")+"&"+
+      types.map(function(t){return "@1"+t;}).concat("gigantamax",fixed).join(",");
+  }
+  root.PGS_TYPES={CHART:CHART,TYPES:TYPES,GMAX:GMAX,FIXED:FIXED,weaknesses:weaknesses,moveSearch:moveSearch,maxSearch:maxSearch};
 })(typeof window!=="undefined"?window:globalThis);
