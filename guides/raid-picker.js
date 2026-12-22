@@ -1,5 +1,5 @@
 // The type picker on the raid counters page. Pick the boss's one or two types and the search fills in.
-// This week's bosses come from data/events.json, which updates by itself.
+// This week's bosses come from data/events.json, which updates by itself. Max Battles use their own kind of search.
 (function(){
   var T=window.PGS_TYPES,box=document.getElementById("picker");if(!T||!box)return;
   function $(id){return document.getElementById(id);}
@@ -24,31 +24,33 @@
     document.querySelectorAll("[data-boss]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-boss")===bossName);});
     var none=!picked.length;
     $("pick-empty").hidden=!none;$("result").hidden=none;
-    try{history.replaceState(null,"",none?location.pathname:"#"+picked.join(","));}catch(e){}
+    try{history.replaceState(null,"",none?location.pathname:"#"+picked.concat($("max").checked?"max":[]).join(","));}catch(e){}
     if(none)return;
     var w=T.weaknesses(picked),rest=w.all.filter(function(t){return w.double.indexOf(t)<0;});
     var canBest=w.double.length>0&&rest.length>0;
     $("best-row").hidden=!canBest;
     $("best-types").textContent=list(w.double);
     var use=canBest&&$("best").checked?w.double:w.all;
-    var str=T.moveSearch(use);
+    var max=$("max").checked,str=max?T.maxSearch(use):T.moveSearch(use);
     if($("sturdy").checked)str+="&"+picked.map(function(t){return "!<"+t;}).join("&");
     $("result-title").textContent=(bossName?bossName+": ":"")+picked.map(cap).join(" and ");
     $("result-text").textContent=w.double.length?"Doubly weak to "+list(w.double)+"."+(rest.length?" Also weak to "+list(rest)+".":""):"Weak to "+list(w.all)+".";
     $("result-str").textContent=str;
-    var c=$("result-copy"),o=$("result-open"),name=picked.slice().sort().join("-");
+    var c=$("result-copy"),o=$("result-open"),name=picked.slice().sort().join("-")+(max?"-max":"");
     c.setAttribute("data-copy",str);c.setAttribute("data-name",name);c.textContent="Copy";
     o.href="../#s="+encodeURIComponent(str);o.setAttribute("data-open",name);
   }
+  $("max").addEventListener("change",show);
   $("best").addEventListener("change",show);
   $("sturdy").addEventListener("change",show);
   $("pick-clear").addEventListener("click",function(){picked=[];bossName="";show();});
 
-  // Links like raid-counters.html#fire,flying (also used by the list of types further down)
+  // Links like raid-counters.html#fire,flying or #ice,steel,max (also used by the list of types further down)
   function fromLink(){
-    var t=decodeURIComponent(location.hash.slice(1)).split(",").filter(function(x,i,a){return T.TYPES.indexOf(x)>-1&&a.indexOf(x)===i;}).slice(0,2);
+    var all=[];try{all=decodeURIComponent(location.hash.slice(1)).split(",");}catch(e){}
+    var t=all.filter(function(x,i,a){return T.TYPES.indexOf(x)>-1&&a.indexOf(x)===i;}).slice(0,2);
     if(!t.length)return false;
-    picked=t;bossName="";show();return true;
+    picked=t;bossName="";$("max").checked=all.indexOf("max")>-1;show();return true;
   }
   document.querySelectorAll("#type-list a").forEach(function(a){
     a.addEventListener("click",function(ev){
@@ -58,30 +60,61 @@
   });
   window.addEventListener("hashchange",fromLink);
 
-  function bosses(events){
-    var now=Date.now(),seen={};
+  // The boss buttons, in tabs. "events" have dates; "raids" is everything in raids right now, at every star level.
+  function bosses(events,raids){
+    var now=Date.now(),tabs=[
+      {name:"5-star and Mega",rows:{}},{name:"1 and 3-star",rows:{}},{name:"Shadow",rows:{}},{name:"Max Battles",rows:{}}
+    ],seen={};
+    function add(tab,row,p,max){
+      if(!Array.isArray(p.types)||!p.types.length||!p.types.every(function(t){return T.TYPES.indexOf(t)>-1;}))return;
+      var id=tab+p.name;if(seen[id])return;seen[id]=1;
+      (tabs[tab].rows[row]=tabs[tab].rows[row]||[]).push({name:p.name,types:p.types,max:max});
+    }
+    function shadow(n){return /^Shadow /.test(n);}
     [["On now",function(s,e){return s<=now&&now<e;}],["Next up",function(s){return s>now&&s-now<7*864e5;}]].forEach(function(row){
-      var made=[];
       events.forEach(function(e){
-        if(e.kind!=="raid"||!row[1](new Date(e.start).getTime(),new Date(e.end).getTime()))return;
-        e.pokemon.forEach(function(p){
-          if(seen[p.name]||!Array.isArray(p.types)||!p.types.every(function(t){return T.TYPES.indexOf(t)>-1;}))return;
-          seen[p.name]=1;
-          var b=document.createElement("button");
-          b.type="button";b.className="boss";b.textContent=p.name;b.setAttribute("data-boss",p.name);b.setAttribute("aria-pressed","false");
-          b.addEventListener("click",function(){picked=p.types.slice();bossName=p.name;show();$("result").scrollIntoView({block:"center",behavior:"smooth"});});
-          made.push(b);
-        });
+        if((e.kind!=="raid"&&e.kind!=="max")||!row[1](new Date(e.start).getTime(),new Date(e.end).getTime()))return;
+        e.pokemon.forEach(function(p){add(e.kind==="max"?3:shadow(p.name)?2:0,row[0],p,e.kind==="max");});
       });
-      if(!made.length)return;
-      var d=document.createElement("div"),l=document.createElement("span");
-      d.className="bosses";l.textContent=row[0]+":";d.appendChild(l);made.forEach(function(b){d.appendChild(b);});
-      $("boss-rows").appendChild(d);$("boss-box").hidden=false;
     });
+    var dated={};events.forEach(function(e){if(e.kind==="raid")e.pokemon.forEach(function(p){dated[p.name]=1;});});
+    raids.forEach(function(p){
+      var low=p.star>0&&p.star<5;
+      if(!low&&dated[p.name])return; // the calendar has exact times for this one, so trust those
+      if(shadow(p.name))add(2,low?p.star+"-star":"On now",p);
+      else add(low?1:0,low?p.star+"-star":"On now",p);
+    });
+    tabs=tabs.filter(function(t){return Object.keys(t.rows).length;});
+    if(!tabs.length)return;
+    function open(tab){
+      Array.prototype.forEach.call($("boss-tabs").children,function(b,i){b.setAttribute("aria-pressed",tabs[i]===tab);});
+      var box=$("boss-rows");box.textContent="";
+      ["On now","5-star","4-star","3-star","2-star","1-star","Next up"].forEach(function(row){
+        if(!tab.rows[row])return;
+        var d=document.createElement("div"),l=document.createElement("span");
+        d.className="bosses";l.textContent=row+":";d.appendChild(l);
+        tab.rows[row].forEach(function(p){
+          var b=document.createElement("button");
+          b.type="button";b.className="boss";b.textContent=p.name;b.setAttribute("data-boss",p.name);b.setAttribute("aria-pressed",p.name===bossName);
+          b.addEventListener("click",function(){
+            picked=p.types.slice();bossName=p.name;$("max").checked=!!p.max;show();
+            $("result").scrollIntoView({block:"center",behavior:"smooth"});
+          });
+          d.appendChild(b);
+        });
+        box.appendChild(d);
+      });
+    }
+    tabs.forEach(function(t){
+      var b=document.createElement("button");
+      b.type="button";b.className="tab";b.textContent=t.name;b.addEventListener("click",function(){open(t);});
+      $("boss-tabs").appendChild(b);
+    });
+    open(tabs[0]);$("boss-box").hidden=false;
   }
 
   box.hidden=false;
   if(!fromLink())show();
   // No bosses to show (or no signal) just means that part stays hidden
-  fetch("../data/events.json").then(function(r){return r.json();}).then(function(d){bosses(d.events||[]);}).catch(function(){});
+  fetch("../data/events.json").then(function(r){return r.json();}).then(function(d){bosses(d.events||[],d.raids||[]);}).catch(function(){});
 })();

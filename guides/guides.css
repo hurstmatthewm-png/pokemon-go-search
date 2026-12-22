@@ -34,6 +34,9 @@ h4{font-size:16px;margin:0}
 /* Raid type picker */
 .types{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
 .type,.boss{min-width:0;padding:6px 2px;font-size:15px;font-weight:500;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.tab{min-width:0;padding:6px 4px;font-size:15px;font-weight:500;background:transparent;color:var(--ink);border:1px solid var(--line)}
+.tab[aria-pressed=true]{background:var(--card);border:2px solid var(--link);color:var(--link);font-weight:600}
 .bosses{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
 .bosses span{font-size:14px;color:var(--muted);margin-right:2px}
 .boss{padding:6px 14px;border-radius:999px}

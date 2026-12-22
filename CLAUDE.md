@@ -84,17 +84,18 @@ One line per Pokémon in Pokédex order: `[name, forms, family id]`. Position in
 ### Event searches page
 
 - Matt wants this to run with no upkeep. **Never edit `guides/events.html` or `data/events.json` by hand**: change `scripts/update-events.mjs`.
-- It covers Community Days, Spotlight Hours, weekly raid bosses and named raid days, from the same calendar as Battle League. Other events don't list their Pokémon, so they're left out.
+- It covers Community Days, Spotlight Hours, weekly raid bosses, named raid days, Max Mondays and Gigantamax days, from the same calendar as Battle League. `data/events.json` also has `raids`: every boss in raids now, for the raid counters page only. Other events don't list their Pokémon, so they're left out.
 - If it isn't certain which Pokémon or types are meant, it leaves that one out and adds a note to the run. Keep it that way: a wrong search is worse than none.
 - Event times are local, with no time zone. The script keeps 14 hours of slack, and `guides/guides.js` hides finished events using the visitor's own clock.
 - It emails (by failing the run) only after 3 days of trouble, then at most weekly. The Battle League script still emails straight away if the same calendar fails.
-- Test it with `EVENTS_NOW`, `EVENTS_URL`, `GAMEMASTER_URL` and `EVENTS_OUT` (write somewhere else).
+- Test it with `EVENTS_NOW`, `EVENTS_URL`, `RAIDS_URL`, `GAMEMASTER_URL` and `EVENTS_OUT` (write somewhere else).
 
 ### Guide pages
 
 - A new guide needs adding to `sitemap.xml`, the footer list in `index.html`, README.md, the "More guides" list on each guide, and the list in `scripts/update-events.mjs`.
 - On every guide except raid counters, each search appears three times on its card: shown, in `data-copy`, and encoded in the "Open in builder" link. Change all three.
-- `guides/raid-counters.html` has a type picker (`guides/raid-picker.js`). It takes this week's bosses from `data/events.json`, and its type match-ups from `guides/type-chart.js`, which `scripts/update-events.mjs` also uses. Links like `raid-counters.html#fire,flying` fill it in.
+- `guides/raid-counters.html` has a type picker (`guides/raid-picker.js`). It takes this week's bosses from `data/events.json`, and its type match-ups from `guides/type-chart.js`, which `scripts/update-events.mjs` also uses. Links like `raid-counters.html#fire,flying` or `#ice,steel,max` fill it in.
+- **Max Battle searches** (`maxSearch()` in `guides/type-chart.js`): the game can't search by Max move type, so Dynamax goes by fast move and Gigantamax goes by name. Matt tested this in the game in Dec 2026. The full list of other Dynamax bosses isn't in our source, so people pick the types and tick "Max Battle".
 - `guides/trading.html` states the guaranteed lucky trade rules (catch year and limit). These have changed every New Year, so check them each December, along with "Lucky trade fodder" in the ready-made searches.
 - `index.html#pvp-sec` opens the Battle League section. The guides link to it.
 

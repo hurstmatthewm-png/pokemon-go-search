@@ -2,18 +2,19 @@
 // Makes the "This week's event searches" page (guides/events.html) and keeps it up to date by itself.
 //
 // What it does:
-//   1. Reads Community Days, Spotlight Hours and raid bosses from LeekDuck's event calendar
+//   1. Reads Community Days, Spotlight Hours, raid bosses and Max Battles from LeekDuck's event calendar
 //      (via ScrapedDuck: https://github.com/bigfoott/ScrapedDuck).
 //   2. Works out exactly which Pokémon each one is about. If it can't be sure, that Pokémon is left out:
 //      no search is better than a wrong one.
 //   3. Looks up each raid boss's types in PvPoke's game data (MIT licence) and works out what beats it.
-//   4. Saves the events to data/events.json and writes the page.
+//   4. Saves the events, plus every boss in raids right now (for the raid counters page), to data/events.json
+//      and writes the page.
 //
 // If a source is down, the last good events are kept, and finished ones still drop off the page.
 // GitHub only emails about it once it has been broken for 3 days, then at most once a week.
 //
 // Runs every few hours from .github/workflows/pvp-data.yml. To run it yourself: node scripts/update-events.mjs
-// For testing: EVENTS_URL, GAMEMASTER_URL, EVENTS_NOW (pretend it is this date/time), EVENTS_OUT (folder to write to).
+// For testing: EVENTS_URL, RAIDS_URL, GAMEMASTER_URL, EVENTS_NOW (pretend it is this date/time), EVENTS_OUT (folder to write to).
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { appendFileSync } from "node:fs";
@@ -22,6 +23,7 @@ import { pathToFileURL } from "node:url";
 const ROOT = new URL("../", import.meta.url);
 const OUT = process.env.EVENTS_OUT ? pathToFileURL(process.env.EVENTS_OUT.replace(/\/?$/, "/")) : ROOT;
 const EVENTS_URL = process.env.EVENTS_URL || "https://raw.githubusercontent.com/bigfoott/ScrapedDuck/data/events.json";
+const RAIDS_URL = process.env.RAIDS_URL || "https://raw.githubusercontent.com/bigfoott/ScrapedDuck/data/raids.json";
 const GM_URL = process.env.GAMEMASTER_URL || "https://raw.githubusercontent.com/pvpoke/pvpoke/master/src/data/gamemaster.json";
 const NOW = process.env.EVENTS_NOW ? Date.parse(process.env.EVENTS_NOW) : Date.now();
 const SITE = "https://hurstmatthewm-png.github.io/pokemon-go-search/";
@@ -33,7 +35,7 @@ const ALERT_AFTER = 3 * DAY, ALERT_AGAIN = 7 * DAY;
 
 // Type match-ups are shared with the raid counters page
 await import("../guides/type-chart.js");
-const { CHART, weaknesses, moveSearch } = globalThis.PGS_TYPES;
+const { CHART, weaknesses, moveSearch, maxSearch } = globalThis.PGS_TYPES;
 
 // ---------- which Pokémon is it? ----------
 const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/♀/g, "f").replace(/♂/g, "m").replace(/[^a-z0-9]/g, "");
@@ -90,12 +92,25 @@ export function bossTypes(who, pokemon) {
 const when = s => Date.parse(/Z$|[+-]\d\d:\d\d$/.test(s) ? s : s + "Z"); // local times are compared as if UTC, with ZONES as slack
 const tidy = s => String(s).replace(/\.\d+/, "");
 
+const isBattle = kind => kind === "raid" || kind === "max";
+
 export function readEvents(feed, dex, pokemon, prev, warnings) {
-  const oldTypes = new Map(prev.flatMap(e => e.kind === "raid" ? e.pokemon.map(p => [p.name, p.types]) : []));
+  const oldTypes = new Map(prev.flatMap(e => isBattle(e.kind) ? e.pokemon.map(p => [p.name, p.types]) : []));
   const out = [];
   for (const ev of feed) {
-    if (!ev || typeof ev !== "object" || !ev.start || !ev.end || !ev.eventID || !ev.name) continue;
-    const s = when(ev.start), e = when(ev.end), x = ev.extraData || {};
+    if (!ev || typeof ev !== "object" || !ev.eventID || !ev.name) continue;
+    let start = ev.start, end = ev.end;
+    const maxMonday = ev.eventType === "max-mondays";
+    if (maxMonday) {
+      // Featured on the Monday, then can keep appearing until the Sunday. The calendar blanks the dates
+      // once it has started, but the Monday's date is also in the ID.
+      const day = (String(start || "").match(/^\d{4}-\d\d-\d\d/) || String(ev.eventID).match(/\d{4}-\d\d-\d\d$/) || [])[0];
+      if (!day || !Number.isFinite(when(day + "T00:00:00"))) continue;
+      start = start || day + "T06:00:00";
+      end = new Date(when(day + "T00:00:00") + 7 * DAY - 6e4).toISOString().slice(0, 19);
+    }
+    if (!start || !end) continue;
+    const s = when(start), e = when(end), x = ev.extraData || {};
     if (!Number.isFinite(s) || !Number.isFinite(e) || e <= s) continue;
     let kind, list, prefix = "";
     if (ev.eventType === "community-day") { kind = "community"; list = x.communityday && x.communityday.spawns; }
@@ -104,6 +119,9 @@ export function readEvents(feed, dex, pokemon, prev, warnings) {
     else if (ev.eventType === "raid-day") {
       const m = String(ev.name).match(/^(.+?) (?:(?:Super )?(Mega|Shadow) )?Raid Day$/i);
       kind = "raid"; list = m && !/^(super|mega|shadow)\b/i.test(m[1]) ? [{ name: (m[2] ? m[2] + " " : "") + m[1] }] : null;
+    } else if (maxMonday || ev.eventType === "max-battles") {
+      const m = String(ev.name).match(/^(?:\[[^\]]*\]\s*)?((?:Dynamax|Gigantamax) .+?) (?:during Max Monday|Max Battle Day)$/i);
+      kind = "max"; list = m ? [{ name: m[1] }] : null;
     } else continue;
     if (!Array.isArray(list) || !list.length) continue; // not announced yet
     const pokemon2 = [];
@@ -112,18 +130,34 @@ export function readEvents(feed, dex, pokemon, prev, warnings) {
       if (!who) { warnings.push(`${ev.name}: couldn't identify "${p && p.name}", so it was left out`); continue; }
       const name = prefix && !p.name.startsWith(prefix) ? prefix + p.name : p.name;
       const item = { name, num: who.num, ...(who.region ? { region: who.region } : {}) };
-      if (kind === "raid") {
+      if (isBattle(kind)) {
         item.types = pokemon ? bossTypes(who, pokemon) : oldTypes.get(name);
         if (!item.types) { warnings.push(`${ev.name}: couldn't confirm the types of "${p.name}", so it was left out`); continue; }
       }
       if (!pokemon2.some(q => q.name === item.name)) pokemon2.push(item);
     }
-    if (pokemon2.length) out.push({ id: String(ev.eventID), kind, name: String(ev.name), start: tidy(ev.start), end: tidy(ev.end), pokemon: pokemon2 });
+    if (pokemon2.length) out.push({ id: String(ev.eventID), kind, name: String(ev.name), start: tidy(start), end: tidy(end), ...(maxMonday ? { weekly: true } : {}), pokemon: pokemon2 });
   }
   return out;
 }
 
-const endsAt = e => when(e.end) + (e.kind === "raid" ? 0 : AFTER);
+// Every boss in raids right now, all star levels. This list has no dates: it's simply what's on.
+export function readRaids(feed, dex, pokemon, warnings) {
+  const out = [];
+  for (const b of feed) {
+    if (!b || !b.name || !b.tier || !Array.isArray(b.types)) continue;
+    const types = b.types.map(t => String(t && t.name || t).toLowerCase()), who = identify(b.name, b.image, dex);
+    const check = who && pokemon && bossTypes(who, pokemon), same = a => a.slice().sort().join();
+    if (!types.length || types.length > 2 || !types.every(t => CHART[t]) || (check && same(check) !== same(types))) {
+      warnings.push(`Raid list: couldn't confirm the types of "${b.name}", so it was left out`); continue;
+    }
+    const star = Number((String(b.tier).match(/^(\d)-Star/i) || [])[1]) || 0; // 0 = Mega and other special raids
+    if (!out.some(o => o.name === b.name)) out.push({ name: String(b.name), star, types });
+  }
+  return out;
+}
+
+const endsAt = e => when(e.end) + (isBattle(e.kind) ? 0 : AFTER);
 
 // ---------- events -> searches ----------
 const list = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
@@ -131,12 +165,13 @@ const cap = s => s[0].toUpperCase() + s.slice(1);
 
 export function searches(e, dex) {
   const cards = [];
-  if (e.kind === "raid") {
+  if (isBattle(e.kind)) {
+    const max = e.kind === "max", search = max ? maxSearch : moveSearch;
     for (const p of e.pokemon) {
       const w = weaknesses(p.types);
       const typed = `${p.name} is ${p.types.map(cap).join(" and ")} type.`;
-      if (w.double.length) cards.push({ id: "raid-best", name: `Best types against ${p.name}`, text: `${typed} It’s doubly weak to ${list(w.double.map(cap))}, so these moves do the most damage.`, str: moveSearch(w.double) });
-      if (w.all.length > w.double.length) cards.push({ id: "raid-all", name: `Everything strong against ${p.name}`, text: `${w.double.length ? "" : typed + " "}Finds Pokémon with a fast and a charged move from ${list(w.all.map(cap))}.`, str: moveSearch(w.all) });
+      if (w.double.length) cards.push({ id: e.kind + "-best", name: `Best types against ${p.name}`, text: `${typed} It’s doubly weak to ${list(w.double.map(cap))}, so ${max ? "these Max attacks" : "these moves"} do the most damage.`, str: search(w.double) });
+      if (w.all.length > w.double.length) cards.push({ id: e.kind + "-all", name: `Everything strong against ${p.name}`, text: `${w.double.length ? "" : typed + " "}Finds Pokémon with ${max ? `a ${w.all.map(cap).join(", ").replace(/, ([^,]*)$/, " or $1")} Max attack` : `a fast and a charged move from ${list(w.all.map(cap))}`}.`, str: search(w.all) });
     }
     return cards;
   }
@@ -161,12 +196,13 @@ const fmt = (t, o) => new Intl.DateTimeFormat("en-AU", { timeZone: "UTC", ...o }
 const dayOf = t => fmt(t, { weekday: "long", day: "numeric", month: "long" });
 const timeOf = t => fmt(t, { hour: "numeric", minute: "2-digit", hour12: true }).replace(":00", "").replace(/\s/g, " ");
 function dates(e) {
+  if (e.weekly) return `Featured ${dayOf(e.start)}, then can keep appearing until ${dayOf(e.end)}`;
   return t10(e.start) === t10(e.end) ? `${dayOf(e.start)}, ${timeOf(e.start)} to ${timeOf(e.end)} local time` : `${dayOf(e.start)} to ${dayOf(e.end)}`;
 }
 const t10 = t => t.slice(0, 10);
 // Finish time for the page's own clock: written without a zone, so each visitor's phone reads it as local
 function hideAt(e) {
-  if (e.kind === "raid") return e.end;
+  if (isBattle(e.kind)) return e.end;
   const z = /Z$/.test(e.end);
   return new Date(when(e.end) + AFTER).toISOString().slice(0, 19) + (z ? "Z" : "");
 }
@@ -177,7 +213,8 @@ export function page(events, dex) {
   const SECTIONS = [
     ["community", "Community Day", "Use these on the day. <code>age0</code> means caught in the last 24 hours, so they only look at fresh catches."],
     ["spotlight", "Spotlight Hours", "Use these on the night, once the hour is over."],
-    ["raid", "Raid bosses", "Each search finds your Pokémon with moves that beat the boss. Sort by CP to bring your strongest to the top."]
+    ["raid", "Raid bosses", "Each search finds your Pokémon with moves that beat the boss. Sort by CP to bring your strongest to the top."],
+    ["max", "Max Battles", "These only find Pokémon that can join a Max Battle. For Dynamax they check the fast move, because that sets the type of the Max attack. For Gigantamax they go by its fixed G-Max attack."]
   ];
   const body = SECTIONS.map(([kind, title, intro]) => {
     const es = live.filter(e => e.kind === kind);
@@ -186,7 +223,7 @@ export function page(events, dex) {
       <h2>${title}</h2>
       <p>${intro}</p>
 ${es.map(e => `      <div class="event" data-start="${esc(e.start)}" data-end="${esc(e.end)}" data-hide="${esc(hideAt(e))}">
-        <h3>${esc(e.name.replace(/ in (?:\S+-Star |Mega |Shadow )?(?:Raid Battles|Raids)$/i, ""))} <span class="badge" hidden></span></h3>
+        <h3>${esc(e.name.replace(/ in (?:\S+-Star |Mega |Shadow )?(?:Raid Battles|Raids)$| during Max Monday$/i, ""))} <span class="badge" hidden></span></h3>
         <p class="when">${esc(dates(e))}</p>
 ${searches(e, dex).map(c => `        <div class="card">
           <h4>${esc(c.name)}</h4>
@@ -199,7 +236,7 @@ ${searches(e, dex).map(c => `        <div class="card">
 `;
   }).join("");
   const title = "Pokémon GO event search strings: Community Day, Spotlight Hour and raids";
-  const desc = "Ready-to-copy Pokémon GO search strings for this week’s Community Day, Spotlight Hours and raid bosses: what to keep, what to transfer and what to battle with.";
+  const desc = "Ready-to-copy Pokémon GO search strings for this week’s Community Day, Spotlight Hours, raid bosses and Max Battles: what to keep, what to transfer and what to battle with.";
   return `<!DOCTYPE html>
 <!-- Made by scripts/update-events.mjs. Don't edit this file by hand: change the script instead. -->
 <html lang="en">
@@ -282,14 +319,27 @@ async function main() {
     const fresh = readEvents(feed, dex, pokemon, saved, warnings);
     // If there are plenty of raid and Community Day entries but none can be read, the calendar's layout has changed
     if (!fresh.length && feed.some(e => e && /^(raid-battles|community-day|pokemon-spotlight-hour)$/.test(e.eventType))) throw new Error("no events could be read (has its layout changed?)");
-    // An event that has started is kept even if the calendar has dropped it; one that hasn't may have been cancelled
+    // An event that has started is kept even if the calendar has dropped it; one that hasn't may have been cancelled.
+    // (The calendar sometimes blanks the dates of events that are already on, so those count as dropped too.)
     const ids = new Set(fresh.map(e => e.id));
-    events = fresh.concat(saved.filter(e => !ids.has(e.id) && !feed.some(f => f && f.eventID === e.id) && when(e.start) <= NOW));
+    events = fresh.concat(saved.filter(e => !ids.has(e.id) && !feed.some(f => f && f.eventID === e.id && f.start && f.end) && when(e.start) <= NOW));
   } catch (e) { problems.push(`Event calendar (ScrapedDuck): ${e.message}`); }
+  let raids = Array.isArray(prev.raids) ? prev.raids : [];
+  try {
+    const feed = await getJSON(RAIDS_URL);
+    if (!Array.isArray(feed)) throw new Error("raid list is not a list");
+    const fresh = readRaids(feed, dex, pokemon, warnings);
+    if (!fresh.length) throw new Error("raid list is empty or couldn't be read");
+    raids = fresh;
+  } catch (e) {
+    problems.push(`Raid list (ScrapedDuck): ${e.message}`);
+    // It has no dates, so an old copy can't be trusted for long
+    if (prev.brokenSince && NOW - Date.parse(prev.brokenSince) >= ALERT_AFTER) raids = [];
+  }
   events = events.filter(e => endsAt(e) + ZONES > NOW).sort((a, b) => when(a.start) - when(b.start) || a.id.localeCompare(b.id));
 
   // Only raise the alarm if it has been broken for days
-  const data = { version: 1, about: "Made by scripts/update-events.mjs. Calendar: LeekDuck via ScrapedDuck. Types: PvPoke (MIT licence).", events };
+  const data = { version: 1, about: "Made by scripts/update-events.mjs. Calendar: LeekDuck via ScrapedDuck. Types: PvPoke (MIT licence).", events, raids };
   let alert = "";
   if (problems.length) {
     data.brokenSince = prev.brokenSince || new Date(NOW).toISOString();
@@ -307,7 +357,7 @@ async function main() {
   await writeFile(new URL("data/events.json", OUT), text);
   await writeFile(new URL("guides/events.html", OUT), html);
 
-  console.log(`${events.length} events saved, ${changed ? "changed" : "no change"}.`);
+  console.log(`${events.length} events and ${raids.length} current raid bosses saved, ${changed ? "changed" : "no change"}.`);
   for (const p of problems) console.log("Problem: " + p);
   for (const x of warnings) console.log("Note: " + x);
   if (process.env.GITHUB_OUTPUT) {

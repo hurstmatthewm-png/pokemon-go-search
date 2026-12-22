@@ -54,6 +54,25 @@
    ]
   },
   {
+   "id": "max-mondays-2026-12-21",
+   "kind": "max",
+   "name": "Dynamax Alolan Sandshrew during Max Monday",
+   "start": "2026-12-21T06:00:00",
+   "end": "2026-12-27T23:59:00",
+   "weekly": true,
+   "pokemon": [
+    {
+     "name": "Dynamax Alolan Sandshrew",
+     "num": 27,
+     "region": "alola",
+     "types": [
+      "ice",
+      "steel"
+     ]
+    }
+   ]
+  },
+  {
    "id": "lugia-in-5-star-raid-battles-december-2026",
    "kind": "raid",
    "name": "Lugia in 5-star Raid Battles",
@@ -96,6 +115,23 @@
     {
      "name": "Delibird",
      "num": 225
+    }
+   ]
+  },
+  {
+   "id": "max-mondays-2026-12-28",
+   "kind": "max",
+   "name": "Dynamax Magikarp during Max Monday",
+   "start": "2026-12-28T06:00:00",
+   "end": "2027-01-03T23:59:00",
+   "weekly": true,
+   "pokemon": [
+    {
+     "name": "Dynamax Magikarp",
+     "num": 129,
+     "types": [
+      "water"
+     ]
     }
    ]
   },
@@ -178,6 +214,23 @@
    ]
   },
   {
+   "id": "max-mondays-2027-01-04",
+   "kind": "max",
+   "name": "Dynamax Roggenrola during Max Monday",
+   "start": "2027-01-04T06:00:00",
+   "end": "2027-01-10T23:59:00",
+   "weekly": true,
+   "pokemon": [
+    {
+     "name": "Dynamax Roggenrola",
+     "num": 524,
+     "types": [
+      "rock"
+     ]
+    }
+   ]
+  },
+  {
    "id": "mega-latios-in-mega-raids-january-2027",
    "kind": "raid",
    "name": "Mega Latios in Mega Raids",
@@ -225,6 +278,24 @@
    ]
   },
   {
+   "id": "max-mondays-2027-01-11",
+   "kind": "max",
+   "name": "Dynamax Slowpoke during Max Monday",
+   "start": "2027-01-11T06:00:00",
+   "end": "2027-01-17T23:59:00",
+   "weekly": true,
+   "pokemon": [
+    {
+     "name": "Dynamax Slowpoke",
+     "num": 79,
+     "types": [
+      "water",
+      "psychic"
+     ]
+    }
+   ]
+  },
+  {
    "id": "mega-latias-in-mega-raids-january-2027",
    "kind": "raid",
    "name": "Mega Latias in Mega Raids",
@@ -264,6 +335,40 @@
     {
      "name": "Charcadet",
      "num": 935
+    }
+   ]
+  },
+  {
+   "id": "gigantamax-inteleon-max-battle-day-makeup",
+   "kind": "max",
+   "name": "[Makeup] Gigantamax Inteleon Max Battle Day",
+   "start": "2027-01-17T14:00:00",
+   "end": "2027-01-17T17:00:00",
+   "pokemon": [
+    {
+     "name": "Gigantamax Inteleon",
+     "num": 818,
+     "types": [
+      "water"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "max-mondays-2027-01-18",
+   "kind": "max",
+   "name": "Dynamax Mareanie during Max Monday",
+   "start": "2027-01-18T06:00:00",
+   "end": "2027-01-24T23:59:00",
+   "weekly": true,
+   "pokemon": [
+    {
+     "name": "Dynamax Mareanie",
+     "num": 747,
+     "types": [
+      "poison",
+      "water"
+     ]
     }
    ]
   },
@@ -336,6 +441,40 @@
    ]
   },
   {
+   "id": "gigantamax-toxtricity-max-battle-day-2027",
+   "kind": "max",
+   "name": "Gigantamax Toxtricity Max Battle Day",
+   "start": "2027-01-23T14:00:00",
+   "end": "2027-01-23T17:00:00",
+   "pokemon": [
+    {
+     "name": "Gigantamax Toxtricity",
+     "num": 849,
+     "types": [
+      "electric",
+      "poison"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "max-mondays-2027-01-25",
+   "kind": "max",
+   "name": "Dynamax Trapinch during Max Monday",
+   "start": "2027-01-25T06:00:00",
+   "end": "2027-01-31T23:59:00",
+   "weekly": true,
+   "pokemon": [
+    {
+     "name": "Dynamax Trapinch",
+     "num": 328,
+     "types": [
+      "ground"
+     ]
+    }
+   ]
+  },
+  {
    "id": "mega-steelix-in-mega-raids-january-2027",
    "kind": "raid",
    "name": "Mega Steelix in Mega Raids",
@@ -380,6 +519,133 @@
      "name": "Stunky",
      "num": 434
     }
+   ]
+  }
+ ],
+ "raids": [
+  {
+   "name": "Hisuian Growlithe",
+   "star": 1,
+   "types": [
+    "fire",
+    "rock"
+   ]
+  },
+  {
+   "name": "Bronzor",
+   "star": 1,
+   "types": [
+    "steel",
+    "psychic"
+   ]
+  },
+  {
+   "name": "Helioptile",
+   "star": 1,
+   "types": [
+    "electric",
+    "normal"
+   ]
+  },
+  {
+   "name": "Dedenne",
+   "star": 1,
+   "types": [
+    "electric",
+    "fairy"
+   ]
+  },
+  {
+   "name": "Alolan Golem",
+   "star": 3,
+   "types": [
+    "rock",
+    "electric"
+   ]
+  },
+  {
+   "name": "Magneton",
+   "star": 3,
+   "types": [
+    "electric",
+    "steel"
+   ]
+  },
+  {
+   "name": "Alolan Marowak",
+   "star": 3,
+   "types": [
+    "fire",
+    "ghost"
+   ]
+  },
+  {
+   "name": "Ho-Oh",
+   "star": 5,
+   "types": [
+    "fire",
+    "flying"
+   ]
+  },
+  {
+   "name": "Mega Skarmory",
+   "star": 0,
+   "types": [
+    "steel",
+    "flying"
+   ]
+  },
+  {
+   "name": "Shadow Dratini",
+   "star": 1,
+   "types": [
+    "dragon"
+   ]
+  },
+  {
+   "name": "Shadow Cacnea",
+   "star": 1,
+   "types": [
+    "grass"
+   ]
+  },
+  {
+   "name": "Shadow Inkay",
+   "star": 1,
+   "types": [
+    "dark",
+    "psychic"
+   ]
+  },
+  {
+   "name": "Shadow Onix",
+   "star": 3,
+   "types": [
+    "rock",
+    "ground"
+   ]
+  },
+  {
+   "name": "Shadow Lapras",
+   "star": 3,
+   "types": [
+    "water",
+    "ice"
+   ]
+  },
+  {
+   "name": "Shadow Stantler",
+   "star": 3,
+   "types": [
+    "normal"
+   ]
+  },
+  {
+   "name": "Shadow Dialga",
+   "star": 5,
+   "types": [
+    "steel",
+    "dragon"
    ]
   }
  ]

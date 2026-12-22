@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raid counter search strings for Pokémon GO, by boss type</title>
-<meta name="description" content="Pick a raid boss’s one or two types and get a Pokémon GO search string for your Pokémon with moves that beat it. Includes this week’s raid bosses.">
+<title>Raid and Max Battle counter search strings for Pokémon GO</title>
+<meta name="description" content="Pick a raid, Shadow Raid, Dynamax or Gigantamax boss, or its types, and get a Pokémon GO search string for your Pokémon that beat it. Updated for this week’s bosses.">
 <link rel="canonical" href="https://hurstmatthewm-png.github.io/pokemon-go-search/guides/raid-counters.html">
 <meta name="theme-color" content="#2563eb">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Pokémon GO Search Builder">
-<meta property="og:title" content="Raid counter search strings for Pokémon GO, by boss type">
-<meta property="og:description" content="Pick a raid boss’s one or two types and get a Pokémon GO search string for your Pokémon with moves that beat it. Includes this week’s raid bosses.">
+<meta property="og:title" content="Raid and Max Battle counter search strings for Pokémon GO">
+<meta property="og:description" content="Pick a raid, Shadow Raid, Dynamax or Gigantamax boss, or its types, and get a Pokémon GO search string for your Pokémon that beat it. Updated for this week’s bosses.">
 <meta property="og:url" content="https://hurstmatthewm-png.github.io/pokemon-go-search/guides/raid-counters.html">
 <meta property="og:image" content="https://hurstmatthewm-png.github.io/pokemon-go-search/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,11 +25,12 @@
 <body data-guide="raid-counters">
   <nav><a href="../">← Pokémon GO Search Builder</a></nav>
   <main>
-    <h1>Raid counter search strings for Pokémon GO, by boss type</h1>
-    <p>Pick the raid boss’s type and copy a search for your Pokémon with moves that beat it.</p>
+    <h1>Raid and Max Battle counters for Pokémon GO</h1>
+    <p>Pick a raid or Max Battle boss, or just its types, and copy a search for your Pokémon that beat it.</p>
     <div id="picker" hidden>
       <div id="boss-box" hidden>
         <h2>This week’s bosses</h2>
+        <div id="boss-tabs" class="tabs"></div>
         <div id="boss-rows"></div>
       </div>
       <h2>Pick one or two types</h2>
@@ -41,6 +42,7 @@
           <p id="result-text"></p>
         </div>
         <code id="result-str" class="str"></code>
+        <label><input type="checkbox" id="max"> <span>Max Battle (Dynamax or Gigantamax boss)</span></label>
         <label id="best-row"><input type="checkbox" id="best"> <span>Best moves only (<span id="best-types"></span>)</span></label>
         <label><input type="checkbox" id="sturdy"> <span>Leave out Pokémon weak to the boss’s types</span></label>
         <div class="btns"><button type="button" id="result-copy" data-copy="" data-name="">Copy</button><a id="result-open" href="../" data-open="">Open in builder</a><button type="button" id="pick-clear" class="plain">Clear</button></div>
@@ -71,7 +73,9 @@
     </ul>
     <h2>Good to know</h2>
     <ul>
-      <li>The search finds Pokémon with both a fast and a charged move the boss is weak to. If you don’t get many, tap “Open in builder” and take part of it off.</li>
+      <li>For raids, the search finds Pokémon with both a fast and a charged move the boss is weak to. If you don’t get many, tap “Open in builder” and take part of it off.</li>
+      <li>For Max Battles, it only finds Pokémon that can join in. For Dynamax it checks the fast move, because that sets the type of the Max attack. Gigantamax Pokémon go by name, because each one’s G-Max attack has a fixed type.</li>
+      <li>Plenty of other Dynamax bosses can appear at Power Spots. If yours isn’t listed, pick its types and tick “Max Battle”.</li>
       <li>It checks moves, not how strong the Pokémon is. A low-level one with the right moves still shows.</li>
       <li>“Weak to the boss’s types” is a guide. A boss can also have moves of other types.</li>
       <li>Prefer something shorter? <code>&gt;fire</code> finds Pokémon with any move that’s strong against Fire, and <code>&lt;fire</code> finds Pokémon that are weak to it. <code>&gt;</code> seems to miss second charged moves.</li>
