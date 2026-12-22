@@ -1,0 +1,124 @@
+# Testing the site
+
+Two parts:
+
+1. **Must-match searches.** Exact strings the site has to keep producing. Claude checks these before every pull request by loading `index.html` in a headless browser. Anyone can also check them by hand.
+2. **Phone checklist.** About 10 minutes on an iPhone in Safari, done by Matt after a change goes live.
+
+If a change is meant to alter one of the results below, update this file in the same pull request and say why.
+
+Last checked against the site: 1 Dec 2026 (all matched).
+
+## 1. Must-match searches
+
+### Tapping terms
+
+| Do this | Search box must show |
+|---|---|
+| Must have: `4*`. Any of: `shiny`, `lucky`. Exclude: `traded` | `4*&shiny,lucky&!traded` |
+| …same, and the line under it reads | `4 terms · Finds: 4★ (100% (hundo)), (shiny or lucky), not traded` |
+| …then tap `traded` again while in Exclude mode | `4*&shiny,lucky` |
+
+### Number ranges, tag and move name
+
+Add CP 1400 to 1500, HP max 100, XL candy min 296, Pokédex 1 to 151, Age 7 to 7, Tag `#PvP` and Move `@Counter`, in that order. The search box must show:
+
+`cp1400-1500&hp-100&countcandyxl296-&1-151&age7&#pvp&@counter`
+
+### Paste to edit
+
+| Paste | Search box must show |
+|---|---|
+| `4*&shiny,lucky&!traded` | `4*&shiny,lucky&!traded` |
+| `shiny,lucky&0*,1*&!favorite` | `shiny,lucky&0*,1*&!favorite` (second OR group kept whole) |
+| `!shiny,lucky&4*` | `4*&!shiny,lucky` (same meaning, reordered) |
+| `  4* & shiny , lucky  ` (extra spaces) | `4*&shiny,lucky` |
+
+### Ready-made searches
+
+Tap each of the 12 from a cleared builder. Each must show exactly the string printed on its button.
+
+### Add to my search (stacking)
+
+Paste `4*`, turn on "Add to my search", then tap "Shinies to trade". Must show:
+
+`4*&shiny&!traded&!favorite&!legendary&!mythical`
+
+### Trade list builder
+
+| Type and Add | Trade list search must show |
+|---|---|
+| `hisuian voltorb, alolan vulpix, flamigo` | `voltorb,vulpix,flamigo&alola,hisui,flamigo` |
+| `mew` | `151` (the name would also find Mewtwo) |
+| `mr. mime` | `122` (name has punctuation) |
+| `pikachu` | `pikachu` |
+| `galarian ponyta, ponyta` | `ponyta&galar` (current behaviour: the second entry merges into the first, so Kanto Ponyta isn't included. See the note at the end.) |
+
+### Share link
+
+After building `4*&shiny,lucky&!traded`, the web address must end in `#s=4*%26shiny%2Clucky%26!traded`. Opening that link in a new tab must load the same search.
+
+### Battle League data script
+
+These come from `scripts/update-pvp-data.mjs` (run with Node):
+
+| League name from the calendar | Must be read as |
+|---|---|
+| `Great League: Mega Edition, Ultra League: Mega Edition, and Master League \| Daydream Destinations` | three leagues: Great League: Mega Edition, Ultra League: Mega Edition, Master League |
+| `Great League` | 1,500 CP, no Megas, list `all-1500` |
+| `Ultra League: Mega Edition` | 2,500 CP, Megas, list `mega-2500` |
+| `Mega Catch Cup: Great League Edition` | catch cup, 1,500 CP, Megas, list `mega-1500` |
+| `Some Unknown Cup` | 1,500 CP marked as a guess, no ranking list (CP limit only) |
+
+## 2. Phone checklist (iPhone, Safari)
+
+Wait a couple of minutes after the change is merged, then close and reopen the tab.
+
+**Layout**
+- [ ] Tap into the CP min box and type a number. The page doesn't zoom in, and doesn't stay shifted sideways after you leave the box.
+- [ ] Scroll down. The search box and buttons stay pinned at the top.
+- [ ] Turn the phone sideways and back. Nothing is cut off.
+
+**Builder**
+- [ ] Build `4*&shiny,lucky&!traded` by tapping (see above). Copy, then paste it into the game's search. It finds what you'd expect.
+- [ ] Clear all empties the search. Filter the list with "fire": only matching terms show.
+- [ ] Add a CP range and a tag. They appear under "Your added terms". ✕ removes one, and Clear all (tap twice) removes all.
+
+**Ready-made, saved, paste, share**
+- [ ] Ready-made searches is closed when the page opens. Open it, and tap two of them.
+- [ ] Save a search with a name, reload the page, and it's still in "Your saved searches". Delete it (tap ✕ twice).
+- [ ] Reload the page: your last search comes back.
+- [ ] Share link opens the share sheet. The link opens the same search.
+- [ ] Paste a string and tap Load: terms light up.
+- [ ] Turn on "Add to my search", then tap a ready-made search: it adds to the search instead of replacing it.
+
+**Trade list**
+- [ ] Type "voltor": suggestions appear. Pick Voltorb, then tap Hisuian.
+- [ ] Type a misspelling (e.g. "pikachoo"): it offers "Pikachu".
+- [ ] Share list opens the share sheet. The link opens the same list.
+
+**Battle League**
+- [ ] Open the section. Each live league shows with its end time, rules and a search. There's no "out of date" warning.
+- [ ] Type a rank range (e.g. 1 to 20): the search shortens. Copy, then paste it into the game.
+- [ ] "Open in builder" loads it at the top.
+
+**Home screen and offline**
+- [ ] Open the site from the home screen icon: it opens full screen, without Safari's bars.
+- [ ] Turn on flight mode and reopen it from the home screen: it still loads and builds searches.
+
+**Other**
+- [ ] Jump to buttons scroll to each section.
+- [ ] The Buy me a coffee button opens the coffee page.
+- [ ] A day later, GoatCounter shows events for anything new you added.
+
+## After the automatic data job changes
+
+If `scripts/update-pvp-data.mjs` or the workflow changed:
+- [ ] GitHub > Actions > "Battle League data and site" > Run workflow. The run goes green.
+- [ ] The run's log lists the live leagues and ranking lists.
+- [ ] The site's Battle League section says "Checked less than an hour ago".
+
+## Known quirks (found while writing this file, not yet fixed)
+
+- The plain-English line shows double brackets for 4★: "4★ (100% (hundo))".
+- In the trade list, adding a Pokémon that's already on the list merges the two entries. "Galarian Ponyta" then "Ponyta" ends up as Galarian only.

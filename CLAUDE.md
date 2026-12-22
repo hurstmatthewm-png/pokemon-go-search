@@ -1,0 +1,89 @@
+# Notes for Claude: Pokémon GO Search Builder
+
+Read this before changing anything. It explains how the site fits together, how Matt (the owner) likes changes made, and the traps that have caught us before. Keep it up to date: if a change makes something here wrong, fix this file in the same pull request.
+
+Live site: https://hurstmatthewm-png.github.io/pokemon-go-search/
+Who uses it: Pokémon GO players, almost all on phones (Matt tests on an iPhone in Safari, and from the home screen).
+Test steps: see TESTING.md.
+
+## How Matt likes changes done
+
+- **Plan first.** For anything beyond a typo, say what you'll change in plain English and wait for a yes.
+- **One branch and one pull request per change.** Give the branch a short descriptive name (e.g. `candy-ranges`). Merge only when Matt asks.
+- **Matt checks it on his iPhone.** You can't open the live site from Claude's workspace, so say exactly what to check (use TESTING.md). For risky layout or iPhone behaviour changes, offer a `test.html` copy first, and delete it once he's happy.
+- **Plain English everywhere**: site text, commit messages, pull request descriptions and replies to Matt. No jargon; explain technical terms if you must use them.
+- **Finish by listing every file created or changed, with where it lives.**
+
+## Product decisions (don't undo without asking)
+
+- English only. Other game languages were considered and dropped.
+- Keep it simple: people build their own string first. "Ready-made searches" stays collapsed by default. No "include evolutions" feature: the game's own "Show Evolutionary Line" option does that.
+- Free, no sign-up, no cookies, no ads. Don't add new outside scripts or services without asking. The only outside script is GoatCounter (visitor stats).
+- No AI credit on the site or in the README (commit history already shows it).
+- Keep the credits (PokéAPI, LeekDuck/ScrapedDuck, PvPoke) and the "fan-made, not affiliated" line in the footer and README.
+- Battle League: sits under the trade list builder; shows every ranked Pokémon unless a rank range is typed; fully automatic with no manual review step.
+- New features get GoatCounter events through `track()`, named like the existing ones (e.g. `open-…`, `copy-…`). Record what kind of thing was used, never the full search text.
+- When features change, update the Features list in README.md.
+
+## How the site fits together
+
+There is no build step. The files in the repo are the site.
+
+| File | What it is |
+|---|---|
+| `index.html` | The whole site in one file: styles, page layout and all the code. About 1,200 lines. |
+| `pokemon-data.js` | List of every Pokémon (`window.PGS_DEX`). |
+| `data/pvp.json` | Battle League leagues and PvPoke rankings. Written only by the update script. |
+| `scripts/update-pvp-data.mjs` | Fetches the league calendar and rankings and writes `data/pvp.json`. |
+| `.github/workflows/pvp-data.yml` | Runs the script every 6 hours **and publishes the site**. |
+| `sw.js` | Offline copy of the site ("service worker"). |
+| `manifest.webmanifest`, icons, `og-image.png`, `sitemap.xml` | Home screen install, link previews and search engines. |
+
+### index.html, top to bottom
+
+Page sections (by id): header (output box, Copy, mode buttons, Clear all, Share link, "Add to my search"), Jump to row, `presets-sec` (ready-made), `added-sec` (your added terms), `lists` (the tap-to-pick terms, drawn by code), `ranges-sec` (number ranges, tag, move name; open by default), `saved-sec`, `trade-sec`, `pvp-sec`, `paste-sec`, footer.
+
+The code is split into commented blocks, in this order:
+
+1. **Builder core.** `GROUPS` lists every tappable term and its label. `state` (term → must/any/ex) and `order` hold what's picked. `build()` turns them into the string. `render()` updates the screen.
+2. **Plain-English line.** `describe()` and `explain()` produce the "Finds: …" text.
+3. **Ranges, tag and move.** `rangeTerm()` makes `cp1400-1500`, `cp2000-`, `cp-1500` and so on. Custom terms go to "Your added terms" via `addCustom()`.
+4. **Shared helpers.** `track()` sends a GoatCounter event. `store()` and `recall()` read and write the phone's storage.
+5. **`loadString()`.** Turns any search string back into picked terms (used by Paste, presets, saved searches, share links and "Open in builder"). Only one "any of" group fits the builder, so extra comma groups are kept whole as added terms.
+6. **Stacking.** `useSearch()` replaces the search, or joins with `&` when "Add to my search" is on.
+7. **Ready-made searches.** Each is a `<button class="preset" data-str="…">` in the HTML. Write `&` as `&amp;` inside `data-str`.
+8. **Saved searches**, **remember last search** and **share link** (`#s=` in the web address).
+9. **Trade list builder** (self-contained block). Uses names, but switches to the Pokédex number if a name would also match a different family (e.g. `mew` also finds Mewtwo) or has spaces or punctuation.
+10. **Battle League** (self-contained block). Reads `data/pvp.json` when the section is opened. Warns if the data is over 2 days old.
+11. Paste, Jump to, usage stats, start-up, and registering `sw.js`.
+
+### Things saved on people's phones and in shared links
+
+Don't rename or change the format of these, or people lose their saved searches and old links stop working. If a format must change, read the old format too (the trade list already does this for an older layout).
+
+- Phone storage: `pgs-saved` (saved searches, up to 50), `pgs-last` (last search), `pgs-tradelist` (trade list). `pgs-pvp-top` is an old setting that the page now deletes.
+- Links: `#s=<search string>` and `#t=voltorb~hisui,vulpix~alola,flamigo` (name, then `~` and forms joined with `+`).
+
+### pokemon-data.js
+
+One line per Pokémon in Pokédex order: `[name, forms, family id]`. Position in the list + 1 = Pokédex number. Forms use `a` Alolan, `g` Galarian, `h` Hisuian, `p` Paldean. Currently 1,025 entries (to Pecharunt). It was made from PokéAPI and **there is no script in the repo to rebuild it**. To add new Pokémon, add entries at the end in the same format, and give new families a new family id.
+
+### Battle League data
+
+- The workflow runs at 17 minutes past every 6th hour (UTC), on every push to main, and on demand (GitHub > Actions > "Battle League data and site" > Run workflow).
+- The script keeps the last good data if a source fails. The site still publishes, and the run is marked failed so GitHub emails Matt.
+- Run it yourself: `node scripts/update-pvp-data.mjs`. For testing, set `PVP_NOW`, `PVP_EVENTS_URL` or `PVP_PVPOKE_URL`.
+- If the calendar is missing a week that has already started, add it by hand (times in UTC):
+  `node scripts/update-pvp-data.mjs --add-week 2026-11-24T21:00:00Z 2026-12-01T21:00:00Z "Master League and Great League"`
+- Catch cups are ranked with the normal league list and limited by `age0-N` (days since the season began) plus `!mythical`.
+- A cup PvPoke hasn't ranked gets a CP-limit-only search.
+
+## Traps and gotchas
+
+1. **Bump the offline copy's version.** `sw.js` has `const CACHE = "pgs-vN"`. Phones keep `pokemon-data.js`, icons and the manifest from the offline copy until that changes. Add 1 to it in every change that touches `index.html`, `pokemon-data.js`, an icon or the manifest. If the page needs a new file to work offline, add it to `FILES`.
+2. **A robot also saves to main.** The workflow commits `data/pvp.json` whenever leagues or rankings change. Always start from the latest main, and fetch and rebase before pushing. Never edit `data/pvp.json` by hand: use `--add-week` or the script. The `checked` times in the repo's copy can look days old. That's normal, because the robot only commits when real data changes, while the published copy carries the fresh times.
+3. **The workflow is the publisher.** GitHub Pages is set to publish from GitHub Actions, not from the branch. If the workflow breaks (even a typo in the `.yml`), the site stops updating. Everything except `.git`, `.github`, `scripts` and `_site` gets published, including these notes.
+4. **iPhone zoom and sideways shift.** All text boxes must stay at 16px or larger (`input,textarea,select{font-size:16px!important}`), or Safari zooms in when they're tapped. Matt approved `maximum-scale=1` in the viewport tag in Nov 2026 after testing, but a later commit dropped it by accident. Check with Matt before changing the viewport tag. Don't remove the "snap back to the left edge" code (`focusout`).
+5. **How the game reads a string.** `&` = AND, `,` = OR, `!` = NOT, and commas group before ampersands (`a&b,c&!d` = a AND (b OR c) AND NOT d). `build()` always puts plain must-haves first, then the any-of group, then any extra pasted OR groups, then excludes. Names match from the start (`mew` finds Mewtwo). Search words are English only.
+6. **Pushing from Claude's workspace.** Clone shallow (`--depth 1`) and push with `git -c push.negotiate=true push -u origin <branch>`. If a push is refused as too large, fetch main with a depth and rebase onto it.
+7. **You can't see the live site.** Requests from Claude's workspace to github.io are usually blocked. To check the page, load `index.html` in a headless browser (e.g. jsdom) with `pokemon-data.js` inlined, and leave the final check to Matt on his phone.
