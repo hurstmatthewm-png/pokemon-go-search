@@ -93,13 +93,14 @@ One line per Pokémon in Pokédex order: `[name, forms, family id]`. Position in
 ### Guide pages
 
 - A new guide needs adding to `sitemap.xml`, the footer list in `index.html`, README.md, the "More guides" list on each guide, and the list in `scripts/update-events.mjs`.
-- Each search appears three times on its card: shown, in `data-copy`, and encoded in the "Open in builder" link. Change all three.
+- On every guide except raid counters, each search appears three times on its card: shown, in `data-copy`, and encoded in the "Open in builder" link. Change all three.
+- `guides/raid-counters.html` has a type picker (`guides/raid-picker.js`). It takes this week's bosses from `data/events.json`, and its type match-ups from `guides/type-chart.js`, which `scripts/update-events.mjs` also uses. Links like `raid-counters.html#fire,flying` fill it in.
 - `guides/trading.html` states the guaranteed lucky trade rules (catch year and limit). These have changed every New Year, so check them each December, along with "Lucky trade fodder" in the ready-made searches.
 - `index.html#pvp-sec` opens the Battle League section. The guides link to it.
 
 ## Traps and gotchas
 
-1. **Bump the offline copy's version.** `sw.js` has `const CACHE = "pgs-vN"`. Phones keep `pokemon-data.js`, icons and the manifest from the offline copy until that changes. Add 1 to it in every change that touches `index.html`, `pokemon-data.js`, `guides/guides.css`, `guides/guides.js`, an icon or the manifest. If the page needs a new file to work offline, add it to `FILES`.
+1. **Bump the offline copy's version.** `sw.js` has `const CACHE = "pgs-vN"`. Phones keep `pokemon-data.js`, icons and the manifest from the offline copy until that changes. Add 1 to it in every change that touches `index.html`, `pokemon-data.js`, `guides/guides.css`, `guides/guides.js`, `guides/type-chart.js`, `guides/raid-picker.js`, an icon or the manifest. If the page needs a new file to work offline, add it to `FILES`.
 2. **A robot also saves to main.** The workflow commits `data/pvp.json`, `data/events.json` and `guides/events.html` whenever leagues, rankings or events change. Always start from the latest main, and fetch and rebase before pushing. Never edit `data/pvp.json` by hand: use `--add-week` or the script. The `checked` times in the repo's copy can look days old. That's normal, because the robot only commits when real data changes, while the published copy carries the fresh times.
 3. **The workflow is the publisher.** GitHub Pages is set to publish from GitHub Actions, not from the branch. If the workflow breaks (even a typo in the `.yml`), the site stops updating. Everything except `.git`, `.github`, `scripts` and `_site` gets published, including these notes.
 4. **iPhone zoom and sideways shift.** All text boxes must stay at 16px or larger (`input,textarea,select{font-size:16px!important}`), or Safari zooms in when they're tapped. Matt approved `maximum-scale=1` in the viewport tag in Nov 2026 after testing, but a later commit dropped it by accident. Check with Matt before changing the viewport tag. Don't remove the "snap back to the left edge" code (`focusout`).

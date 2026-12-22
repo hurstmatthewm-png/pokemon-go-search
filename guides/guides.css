@@ -31,4 +31,19 @@ h4{font-size:16px;margin:0}
 .when{font-size:14px;color:var(--muted);margin:0 0 8px}
 .badge{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:999px;background:#1a7f43;color:#fff;font-size:12px;font-weight:600;vertical-align:2px}
 .badge.done{background:#6b7280}
+/* Raid type picker */
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.type,.boss{min-width:0;padding:6px 2px;font-size:15px;font-weight:500;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.bosses{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.bosses span{font-size:14px;color:var(--muted);margin-right:2px}
+.boss{padding:6px 14px;border-radius:999px}
+.type[aria-pressed=true],.boss[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.result label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}
+.result input{color-scheme:light dark;width:20px;height:20px;flex:none;margin:0}
+.result .btns{margin-top:4px}
+.plain{min-width:0;padding:8px;background:transparent;color:var(--muted);font-weight:500;margin-left:auto}
+.plain-list{list-style:none;padding:0}
+.plain-list li{margin:0;border-bottom:1px solid var(--line)}
+.plain-list a{display:inline-block;padding:10px 0;font-weight:600}
+@media (max-width:350px){.type{font-size:13px}}
 [hidden]{display:none!important}
