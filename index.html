@@ -144,6 +144,10 @@
   .coffee{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px auto 16px;max-width:320px;padding:12px 18px;border-radius:12px;background:#ffdd00;color:#1d1d1d;font-weight:700;text-decoration:none;font-size:16px}
   .coffee:focus-visible{outline:3px solid var(--any);outline-offset:2px}
   footer{font-size:12px;color:var(--muted);padding:0 4px;line-height:1.5}
+  #friend{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;max-width:480px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:10px 6px 10px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:14px;line-height:1.3}
+  #friend span{flex:1}
+  #friend-go{min-height:44px;white-space:nowrap}
+  #friend-close{min-height:44px;min-width:44px;padding:0;border:0;background:transparent;color:var(--muted)}
   .guides{list-style:none;margin:-6px 0 12px;padding:0;font-size:14px}
   .guides a{display:inline-block;padding:7px 0}
   details.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
@@ -299,6 +303,12 @@
     <p class="hint">Fan-made tool. Not affiliated with or endorsed by Niantic, Nintendo or The Pokémon Company. Pokémon and Pokémon GO are trademarks of their respective owners.</p>
   </footer>
 </main>
+
+<div id="friend" class="hidden" role="status">
+  <span>Copied! Know someone who’d use this?</span>
+  <button type="button" id="friend-go" class="primary">Tell a friend</button>
+  <button type="button" id="friend-close" aria-label="Close">✕</button>
+</div>
 
 <script src="pokemon-data.js"></script>
 <script>
@@ -568,9 +578,9 @@ document.getElementById("copy").addEventListener("click",function(){
   countTerms(out.value);
   function fallback(){out.removeAttribute("readonly");out.focus();out.select();out.setSelectionRange(0,99999);
     var ok=false;try{ok=document.execCommand("copy");}catch(e){}
-    out.setAttribute("readonly","");flash(b,ok?"Copied!":"Select & copy");}
+    out.setAttribute("readonly","");flash(b,ok?"Copied!":"Select & copy");if(ok)offerFriend();}
   if(navigator.clipboard&&window.isSecureContext){
-    navigator.clipboard.writeText(out.value).then(function(){flash(b,"Copied!");},fallback);
+    navigator.clipboard.writeText(out.value).then(function(){flash(b,"Copied!");offerFriend();},fallback);
   }else fallback();
 });
 // "Clear all" turns into "Undo" until something new is picked
@@ -763,11 +773,36 @@ document.getElementById("share").addEventListener("click",function(){
   var url=location.origin+location.pathname+"#s="+encodeURIComponent(str);
   track("share-link","Shared a link");
   if(navigator.share){
-    navigator.share({title:"Pokémon GO search",text:"Pokémon GO search string: "+str,url:url}).catch(function(){});
+    navigator.share({title:"Pokémon GO search",text:"Pokémon GO search string: "+str+MADE_WITH,url:url}).catch(function(){});
   }else if(navigator.clipboard&&window.isSecureContext){
     navigator.clipboard.writeText(url).then(function(){flash(b,"Link copied!");},function(){prompt("Copy this link:",url);});
   }else prompt("Copy this link:",url);
 });
+
+// Added to the message when someone shares a search or trade list (never to the search itself)
+var MADE_WITH="\n\nMade with Pokémon GO Search Builder (free)";
+
+// ---------- "Tell a friend": a small bar after copying a search ----------
+// Shown once per visit. It goes away after 10 seconds on screen (time spent in the game doesn't count),
+// and never comes back once someone has shared the site or closed the bar.
+var FRIEND_KEY="pgs-friend-done",friendShown=false;
+function offerFriend(){
+  if(friendShown||recall(FRIEND_KEY,false))return;
+  friendShown=true;
+  var bar=document.getElementById("friend"),go=document.getElementById("friend-go"),left=10;
+  bar.classList.remove("hidden");
+  track("friend-shown","Saw Tell a friend");
+  var timer=setInterval(function(){if(!document.hidden&&!bar.contains(document.activeElement)&&--left<=0)hide();},1000);
+  function hide(){clearInterval(timer);bar.classList.add("hidden");}
+  document.getElementById("friend-close").onclick=function(){store(FRIEND_KEY,true);hide();track("friend-closed","Closed Tell a friend");};
+  go.onclick=function(){
+    var url=location.origin+location.pathname;
+    track("friend-tap","Tapped Tell a friend");
+    if(navigator.share)navigator.share({title:"Pokémon GO Search Builder",text:"This free site builds Pokémon GO search strings for you. Tap what you want, then paste it into the game.",url:url}).then(function(){store(FRIEND_KEY,true);hide();},function(){});
+    else if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(url).then(function(){store(FRIEND_KEY,true);go.textContent="Link copied!";setTimeout(hide,1500);},function(){prompt("Copy this link:",url);});
+    else prompt("Copy this link:",url);
+  };
+}
 
 // ---------- trade list builder ----------
 (function(){
@@ -1011,7 +1046,7 @@ document.getElementById("share").addEventListener("click",function(){
   document.getElementById("tl-copy").addEventListener("click",function(){
     var b=this,str=tradeString();if(!str){flash(b,"Add a Pokémon first");return;}
     track("trade-list-copy","Copied a trade list");
-    if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(str).then(function(){flash(b,"Copied!");},function(){prompt("Copy this:",str);});
+    if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(str).then(function(){flash(b,"Copied!");offerFriend();},function(){prompt("Copy this:",str);});
     else prompt("Copy this:",str);
   });
   document.getElementById("tl-share").addEventListener("click",function(){
@@ -1019,7 +1054,7 @@ document.getElementById("share").addEventListener("click",function(){
     var url=location.origin+location.pathname+"#t="+encodeURIComponent(shareCode());
     var names=list.map(function(e){return (e.forms.length?e.forms.map(function(f){return LABEL[f];}).join("/")+" ":"")+displayName(e);}).join(", ");
     track("trade-list-share","Shared a trade list");
-    if(navigator.share)navigator.share({title:"My Pokémon GO trade list",text:"Pokémon I'm after: "+names+". Open the link and tap Copy to search for them:",url:url}).catch(function(){});
+    if(navigator.share)navigator.share({title:"My Pokémon GO trade list",text:"Pokémon I'm after: "+names+". Open the link and tap Copy to search for them."+MADE_WITH,url:url}).catch(function(){});
     else if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(url).then(function(){flash(b,"Link copied!");},function(){prompt("Copy this link:",url);});
     else prompt("Copy this link:",url);
   });
@@ -1259,7 +1294,7 @@ document.getElementById("share").addEventListener("click",function(){
         track("pvp-range-size-"+g[0],"Battle League range size: "+g[1]);
         if(s.lo>1)track("pvp-range-skips-top","Battle League range skips the top ranks");
       }
-      if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(str).then(function(){flash(b,"Copied!");},function(){prompt("Copy this:",str);});
+      if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(str).then(function(){flash(b,"Copied!");offerFriend();},function(){prompt("Copy this:",str);});
       else prompt("Copy this:",str);
     }else{
       useSearch(str,"pvp");track("pvp-open-builder","Opened a Battle League search in the builder");
