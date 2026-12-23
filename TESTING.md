@@ -111,7 +111,8 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 - [ ] Copy a search: a "Tell a friend" bar appears at the bottom, and goes away after about 10 seconds.
 - [ ] Copy another in the same visit: the bar doesn't come back.
 - [ ] Reload, copy again, and tap ✕ on the bar. Reload and copy once more: it stays away for good.
-- [ ] Share link and Share list: the message ends with "Made with Pokémon GO Search Builder (free)". The copied search doesn't.
+- [ ] Share link, Share list, and Share on the raid counters page, sent by iMessage: one message with only the search, and a separate link. Copy the first message and paste it into the game: it works as is.
+- [ ] Open the shared raid link: the same types and tick boxes are filled in.
 
 **Trade list**
 - [ ] Type "voltor": suggestions appear. Pick Voltorb, then tap Hisuian.

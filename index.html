@@ -778,14 +778,13 @@ document.getElementById("share").addEventListener("click",function(){
   var url=location.origin+location.pathname+"#s="+encodeURIComponent(str);
   track("share-link","Shared a link");
   if(navigator.share){
-    navigator.share({title:"Pokémon GO search",text:"Pokémon GO search string: "+str+MADE_WITH,url:url}).catch(function(){});
+    // The message is only the search, so a friend can copy it and paste it straight into the game.
+    // iMessage sends the link as its own separate message. Don't add any words to "text".
+    navigator.share({text:str,url:url}).catch(function(){});
   }else if(navigator.clipboard&&window.isSecureContext){
     navigator.clipboard.writeText(url).then(function(){flash(b,"Link copied!");},function(){prompt("Copy this link:",url);});
   }else prompt("Copy this link:",url);
 });
-
-// Added to the message when someone shares a search or trade list (never to the search itself)
-var MADE_WITH="\n\nMade with Pokémon GO Search Builder (free)";
 
 // ---------- "Tell a friend": a small bar after copying a search ----------
 // Shown once per visit. It goes away after 10 seconds on screen (time spent in the game doesn't count),
@@ -1057,9 +1056,8 @@ function offerFriend(){
   document.getElementById("tl-share").addEventListener("click",function(){
     var b=this;if(!list.length){flash(b,"Add a Pokémon first");return;}
     var url=location.origin+location.pathname+"#t="+encodeURIComponent(shareCode());
-    var names=list.map(function(e){return (e.forms.length?e.forms.map(function(f){return LABEL[f];}).join("/")+" ":"")+displayName(e);}).join(", ");
     track("trade-list-share","Shared a trade list");
-    if(navigator.share)navigator.share({title:"My Pokémon GO trade list",text:"Pokémon I'm after: "+names+". Open the link and tap Copy to search for them."+MADE_WITH,url:url}).catch(function(){});
+    if(navigator.share)navigator.share({text:tradeString(),url:url}).catch(function(){}); // only the search, as with Share link
     else if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(url).then(function(){flash(b,"Link copied!");},function(){prompt("Copy this link:",url);});
     else prompt("Copy this link:",url);
   });

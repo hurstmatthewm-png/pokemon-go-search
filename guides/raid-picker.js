@@ -24,8 +24,7 @@
     document.querySelectorAll("[data-boss]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-boss")===bossName);});
     var none=!picked.length;
     $("pick-empty").hidden=!none;$("result").hidden=none;
-    try{history.replaceState(null,"",none?location.pathname:"#"+picked.concat($("max").checked?"max":[]).join(","));}catch(e){}
-    if(none)return;
+    if(none){try{history.replaceState(null,"",location.pathname);}catch(e){}return;}
     var w=T.weaknesses(picked),rest=w.all.filter(function(t){return w.double.indexOf(t)<0;});
     var canBest=w.double.length>0&&rest.length>0;
     $("best-row").hidden=!canBest;
@@ -33,11 +32,16 @@
     var use=canBest&&$("best").checked?w.double:w.all;
     var max=$("max").checked,str=max?T.maxSearch(use):T.moveSearch(use);
     if($("sturdy").checked)str+="&"+picked.map(function(t){return "!<"+t;}).join("&");
+    // The page's address always matches what's picked, so it can be shared
+    var hash="#"+picked.concat(max?"max":[],canBest&&$("best").checked?"best":[],$("sturdy").checked?"sturdy":[]).join(",");
+    try{history.replaceState(null,"",hash);}catch(e){}
     $("result-title").textContent=(bossName?bossName+": ":"")+picked.map(cap).join(" and ");
     $("result-text").textContent=w.double.length?"Doubly weak to "+list(w.double)+"."+(rest.length?" Also weak to "+list(rest)+".":""):"Weak to "+list(w.all)+".";
     $("result-str").textContent=str;
     var c=$("result-copy"),o=$("result-open"),name=picked.slice().sort().join("-")+(max?"-max":"");
     c.setAttribute("data-copy",str);c.setAttribute("data-name",name);c.textContent="Copy";
+    var h=$("result-share");
+    h.setAttribute("data-share",str);h.setAttribute("data-url",location.origin+location.pathname+hash);h.setAttribute("data-name",name);
     o.href="../#s="+encodeURIComponent(str);o.setAttribute("data-open",name);
   }
   $("max").addEventListener("change",show);
@@ -45,12 +49,14 @@
   $("sturdy").addEventListener("change",show);
   $("pick-clear").addEventListener("click",function(){picked=[];bossName="";show();});
 
-  // Links like raid-counters.html#fire,flying or #ice,steel,max (also used by the list of types further down)
+  // Links like raid-counters.html#fire,flying or #ice,steel,max,best,sturdy (also used by the list of types further down)
   function fromLink(){
     var all=[];try{all=decodeURIComponent(location.hash.slice(1)).split(",");}catch(e){}
     var t=all.filter(function(x,i,a){return T.TYPES.indexOf(x)>-1&&a.indexOf(x)===i;}).slice(0,2);
     if(!t.length)return false;
-    picked=t;bossName="";$("max").checked=all.indexOf("max")>-1;show();return true;
+    picked=t;bossName="";
+    ["max","best","sturdy"].forEach(function(k){$(k).checked=all.indexOf(k)>-1;});
+    show();return true;
   }
   document.querySelectorAll("#type-list a").forEach(function(a){
     a.addEventListener("click",function(ev){
