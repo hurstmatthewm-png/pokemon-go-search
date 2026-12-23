@@ -149,6 +149,7 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 **Other**
 - [ ] Jump to buttons scroll to each section.
 - [ ] The Buy me a coffee button opens the coffee page.
+- [ ] Build a search, then tap "Send feedback or an idea" at the bottom: the form opens without asking you to sign in, and your search is already in the search string box.
 - [ ] A day later, GoatCounter shows events for anything new you added.
 
 ## After the automatic data job changes
