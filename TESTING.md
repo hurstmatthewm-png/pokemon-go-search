@@ -68,6 +68,11 @@ Then Clear all, turn the switch off, paste `4*,shiny`, turn it on and tap "Shini
 | `mr. mime` | `122` (name has punctuation) |
 | `pikachu` | `pikachu` |
 | `galarian ponyta, ponyta` | `ponyta`, with Ponyta set to "Any form" and a note saying so (same if added the other way round) |
+| `151, #122, 25` | `151,122,pikachu` |
+| `1-9` | the first nine Pokémon |
+| `voltorb,vulpix,flamigo&alola,hisui,flamigo` | exactly the same search |
+| `voltorb,!25&shiny` | `voltorb`, with "Left out: !25, shiny." |
+| `1500` | nothing, with a message that the list goes up to 1025 |
 
 ### Share link
 
@@ -116,6 +121,7 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 
 **Trade list**
 - [ ] Type "voltor": suggestions appear. Pick Voltorb, then tap Hisuian.
+- [ ] Paste a list from Notes with one Pokémon per line: each one is added.
 - [ ] Type a misspelling (e.g. "pikachoo"): it offers "Pikachu".
 - [ ] Share list opens the share sheet. The link opens the same list.
 
