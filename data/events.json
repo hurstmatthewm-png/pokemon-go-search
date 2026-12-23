@@ -559,19 +559,18 @@
    ]
   },
   {
-   "name": "Ho-Oh",
+   "name": "Lugia",
    "star": 5,
    "types": [
-    "fire",
+    "psychic",
     "flying"
    ]
   },
   {
-   "name": "Mega Skarmory",
+   "name": "Mega Glalie",
    "star": 0,
    "types": [
-    "steel",
-    "flying"
+    "ice"
    ]
   },
   {
