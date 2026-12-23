@@ -75,6 +75,7 @@
   .tl-sug button{display:block;width:100%;text-align:left;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:10px 12px;background:transparent}
   .tl-sug button:last-child{border-bottom:0}
   .tl-sug small{color:var(--muted);margin-left:6px}
+  .tl-all{margin:0 0 8px}
   .tl-msg{font-size:13px;margin:-2px 2px 8px;color:var(--muted)}
   .tl-msg:empty{display:none}
   .tl-msg button{padding:4px 10px;margin:4px 4px 0 0;font-size:13px}
@@ -263,19 +264,20 @@
   </section>
 
   <details class="sec" id="trade-sec">
-    <summary>Trade list builder (pick regional forms)</summary>
-    <p class="hint" style="margin-top:0">Add the Pokémon you want, then tap the form for each, e.g. Hisuian Voltorb but not Kanto Voltorb. Send the list to a friend with “Share list”.</p>
+    <summary>Trade list builder (shinies and regional forms)</summary>
+    <p class="hint" style="margin-top:0">Add the Pokémon you want, then tap the form for each, e.g. Hisuian Voltorb but not Kanto Voltorb. Tap ✨ Shiny if you only want the shiny. Send the list to a friend with “Share list”.</p>
     <div class="tl-row">
       <input id="tl-name" placeholder="Name, number, or paste a list" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="8000" aria-label="Pokémon name or number">
       <button id="tl-add" type="button">Add</button>
       <div class="tl-sug" id="tl-sug" role="listbox"></div>
     </div>
+    <div class="tl-all"><button class="fchip" id="tl-all" type="button" aria-pressed="false">✨ All shiny</button></div>
     <div class="tl-msg" id="tl-msg"></div>
     <div class="tl-list" id="tl-list"></div>
     <div class="tl-warn" id="tl-warn"></div>
     <div class="tl-out" id="tl-out"></div>
     <div class="brow"><button id="tl-copy" type="button">Copy</button><button id="tl-share" type="button">Share list</button><button id="tl-use" type="button">Open in builder</button><button id="tl-clear" type="button">Clear list</button></div>
-    <div class="hint">Tip: you can paste a whole list like “hisuian voltorb, alolan vulpix, 973”, a range like “1-9”, or a search string. Pokémon names are used so the game's “Show Evolutionary Line” option still works; a few (like Mew, which would also find Mewtwo, or names with spaces such as Mr. Mime) use Pokédex numbers instead. Use “Open in builder” to add extras like <code>!traded</code>.</div>
+    <div class="hint">Tip: you can paste a whole list like “shiny groudon, hisuian voltorb, 973”, a range like “1-9”, or a search string. Pokémon names are used so the game's “Show Evolutionary Line” option still works; a few (like Mew, which would also find Mewtwo, or names with spaces such as Mr. Mime) use Pokédex numbers instead. Use “Open in builder” to add extras like <code>!traded</code>.</div>
   </details>
 
   <details class="sec" id="pvp-sec">
@@ -812,7 +814,7 @@ function offerFriend(){
 
 // ---------- trade list builder ----------
 (function(){
-  var KEY="pgs-tradelist",ORDER=["alola","galar","hisui","paldea"];
+  var KEY="pgs-tradelist",ALLKEY="pgs-trade-allshiny",ORDER=["alola","galar","hisui","paldea"];
   var LABEL={alola:"Alolan",galar:"Galarian",hisui:"Hisuian",paldea:"Paldean"};
   var CODE={a:"alola",g:"galar",h:"hisui",p:"paldea"};
   var WORDS={alolan:"alola",alola:"alola",galarian:"galar",galar:"galar",hisuian:"hisui",hisui:"hisui",paldean:"paldea",paldea:"paldea"};
@@ -846,30 +848,38 @@ function offerFriend(){
   function clean(n){return norm(n).replace(/[&,!;~:|#]/g,"").slice(0,30).trim();}
   ALL.forEach(function(e){BY[clean(e.key)]=e;}); // "Type: Null" loses its colon when tidied
 
+  // One line of the list. shiny is only there when it's true: "shiny only". Without it, shiny or not.
+  function entry(name,forms,shiny){var e={name:clean(name),forms:forms};if(shiny)e.shiny=true;return e;}
+
   var list=recall(KEY,[]);
   if(!Array.isArray(list))list=[];
   // older saved lists used {name, form}
   list=list.map(function(e){
     var f=Array.isArray(e.forms)?e.forms:(e.form?[e.form]:[]);
-    return {name:clean(e.name),forms:f.filter(function(x){return ORDER.indexOf(x)>-1;})};
+    return entry(e.name,f.filter(function(x){return ORDER.indexOf(x)>-1;}),e.shiny);
   }).filter(function(e){return e.name;});
+  // "All shiny": every Pokémon on the list, and every one added while it's on, is shiny only.
+  // It goes off by itself as soon as one Pokémon isn't.
+  var allShiny=recall(ALLKEY,false)===true&&list.every(function(e){return e.shiny;});
 
   var nameIn=document.getElementById("tl-name"),sug=document.getElementById("tl-sug"),msg=document.getElementById("tl-msg");
   var box=document.getElementById("tl-list"),warn=document.getElementById("tl-warn"),out=document.getElementById("tl-out");
-  var sec=document.getElementById("trade-sec");
+  var sec=document.getElementById("trade-sec"),allBtn=document.getElementById("tl-all");
 
-  // "hisuian voltorb" / "voltorb hisui" -> {name:"voltorb", forms:["hisui"]}
+  // "hisuian voltorb" / "voltorb hisui" -> {name:"voltorb", forms:["hisui"]}; "shiny voltorb" adds shiny:true
   function parseOne(txt){
-    var t=norm(txt).replace(/^\+/,"");
-    var words=t.split(" "),forms=[],rest=[];
-    words.forEach(function(w){if(WORDS[w]&&forms.indexOf(WORDS[w])<0)forms.push(WORDS[w]);else if(w)rest.push(w);});
-    return {name:clean(rest.join(" ")),forms:forms};
+    var t=sparkle(txt).replace(/^\+/,"");
+    var words=t.split(" "),forms=[],rest=[],shiny=false;
+    words.forEach(function(w){if(w==="shiny")shiny=true;else if(WORDS[w]&&forms.indexOf(WORDS[w])<0)forms.push(WORDS[w]);else if(w)rest.push(w);});
+    return entry(rest.join(" "),forms,shiny);
   }
+  // People write ✨ for shiny
+  function sparkle(txt){return norm(String(txt||"").replace(/✨/g," shiny "));}
 
   // Reads whatever is pasted: a plain list ("hisuian voltorb, 151, 1-9") or a whole search string
   // ("voltorb,19&hisui,alola"). Gives back:
   //   items: Pokémon to add   unknown: words that might be misspelt names
-  //   left:  parts a trade list can't hold (shiny, 4*, !25...), so nothing is dropped without saying so
+  //   left:  parts a trade list can't hold (4*, lucky, !25...), so nothing is dropped without saying so
   //   settle(p): works out the forms for one Pokémon from the string's regions
   //   regions: that part of the string, kept so misspelt names can be fixed and read again
   var MAX_RANGE=200,NATIVE={alola:[722,807],galar:[810,898],hisui:[899,905],paldea:[906,1025]};
@@ -879,42 +889,58 @@ function offerFriend(){
   }
   function readPaste(raw){
     var left=[],groups=String(raw).split("&").map(function(part){
-      var g={raw:part.trim(),mons:[],unknown:[],regions:[]};
+      var g={raw:part.trim(),mons:[],unknown:[],regions:[],shiny:false,other:false};
       part.split(/[,;\n]+/).forEach(function(x){
-        var t=norm(x),m;if(!t)return;
-        if(t.charAt(0)==="!"){left.push(t);return;}
-        if((m=t.match(/^#?(\d*)\s*[-–]\s*#?(\d*)$/))&&(m[1]||m[2])){
+        var t=sparkle(x),m;if(!t)return;
+        if(t.charAt(0)==="!"){left.push(t);g.other=true;return;}
+        if(t==="shiny"){g.shiny=true;return;}
+        var sh=/^shiny /.test(t);
+        if((m=t.replace(/^shiny /,"").match(/^#?(\d*)\s*[-–]\s*#?(\d*)$/))&&(m[1]||m[2])){
           var a=m[1]?+m[1]:1,b=m[2]?+m[2]:ALL.length,c;if(a>b){c=a;a=b;b=c;}
           if(a<1||b>ALL.length)left.push(t+" (numbers go from 1 to "+ALL.length+")");
           else if(b-a>=MAX_RANGE)left.push(t+" (too many: try up to "+MAX_RANGE+" at a time)");
-          else for(;a<=b;a++)g.mons.push({name:ALL[a-1].key,forms:[]});
+          else for(;a<=b;a++)g.mons.push(entry(ALL[a-1].key,[],sh));
           return;
         }
         if(WORDS[t]){g.regions.push(WORDS[t]);return;}
-        var p=parseOne(t);if(!p.name)return;
+        var p=parseOne(t);if(!p.name){if(p.shiny)left.push(t);return;}
         // "151 mew" or "mew #151", if the two agree
         if(!find(p.name)&&(m=p.name.match(/^(\d+) (.+)$/)||p.name.match(/^(.+) (\d+)$/))&&find(m[1])&&find(m[1])===find(m[2]))p.name=find(m[1]).key;
         if(find(p.name))g.mons.push(p);
-        else if(isTerm(t))left.push(t);
+        else if(isTerm(t)){left.push(t);g.other=true;}
         else g.unknown.push(p);
       });
       return g;
     });
+    // The part with shiny in it, e.g. "&shiny" or "&shiny,flamigo". Pokémon named there are wanted shiny or not.
+    function named(g){return g.mons.length||g.unknown.length;}
+    var sg=null;
+    groups.forEach(function(g){if(!sg&&g.shiny&&!g.other&&!g.regions.length&&groups.some(function(o){return o!==g&&named(o);}))sg=g;});
+    groups.forEach(function(g){
+      if(g===sg)return;
+      if(g.shiny)left.push("shiny");
+      if(sg)g.mons.concat(g.unknown).forEach(function(p){
+        var d=find(p.name);
+        if(sg.mons.concat(sg.unknown).some(function(x){return d?find(x.name)===d:x.name===p.name;}))p.either=true;
+        else p.shiny=true;
+      });
+    });
     // The part with the regions in it, e.g. "&alola,hisui,flamigo". Pokémon named there are wanted in any form.
     var fg=null;
-    groups.forEach(function(g){if(!fg&&g.regions.length&&groups.some(function(o){return o!==g&&(o.mons.length||o.unknown.length);}))fg=g;});
+    groups.forEach(function(g){if(!fg&&g.regions.length&&groups.some(function(o){return o!==g&&o!==sg&&named(o);}))fg=g;});
     var items=[],unknown=[];
     groups.forEach(function(g){
-      if(g===fg)return;
+      if(g===fg||g===sg)return;
       items=items.concat(g.mons);unknown=unknown.concat(g.unknown);left=left.concat(g.regions);
     });
     function settle(p){
       if(!fg||p.forms.length)return p;
       var d=find(p.name);
-      if(!d)return {name:p.name,forms:fg.regions.slice()};
+      function as(forms){return {name:p.name,forms:forms,shiny:p.shiny,either:p.either};}
+      if(!d)return as(fg.regions.slice());
       if(fg.mons.some(function(x){return find(x.name)===d;}))return p;
       var f=d.forms.filter(function(r){return fg.regions.indexOf(r)>-1;});
-      if(f.length)return {name:p.name,forms:f};
+      if(f.length)return as(f);
       if(fg.regions.some(function(r){return d.num>=NATIVE[r][0]&&d.num<=NATIVE[r][1];}))return p; // comes from that region
       left.push(d.name+" (no "+fg.regions.map(function(r){return LABEL[r];}).join(" or ")+" form)");
       return null;
@@ -934,9 +960,21 @@ function offerFriend(){
     if(!list.length)return "";
     var g1=[],anyKeys=[];
     list.forEach(function(e){var t=termsOf(e);pushAll(g1,t);if(!e.forms.length)pushAll(anyKeys,t);});
-    var R=regionsUsed();
-    if(!R.length)return g1.join(",");
-    return g1.join(",")+"&"+R.concat(anyKeys).join(",");
+    var R=regionsUsed(),str=g1.join(",");
+    if(R.length)str+="&"+R.concat(anyKeys).join(",");
+    // "&shiny", plus the Pokémon wanted shiny or not, if any: "&shiny,flamigo"
+    var shinies=list.filter(function(e){return e.shiny;});
+    if(shinies.length){
+      var either=[];
+      list.forEach(function(e){
+        if(e.shiny)return;
+        // "porygon" here would also let through a Porygon2 that isn't shiny, so use the number if both are listed
+        var d=find(e.name),clash=d&&shinies.some(function(x){var o=find(x.name);return o&&o!==d&&o.key.indexOf(d.key)===0;});
+        pushAll(either,clash?[String(d.num)]:termsOf(e));
+      });
+      str+="&"+["shiny"].concat(either).join(",");
+    }
+    return str;
   }
 
   // spelling help: closest names by edit distance
@@ -959,20 +997,27 @@ function offerFriend(){
   var notes=[];
   function addNote(n){if(notes.indexOf(n)<0)notes.push(n);}
   function takeNote(){var n=notes.join(" ");notes=[];return n;}
+  // either: a pasted search asked for this one shiny or not, so "All shiny" can't stay on
   function addEntry(e){
     if(!e.name)return;
     var ex=null;list.forEach(function(x){if(keyOf(x)===keyOf(e))ex=x;});
     var d=find(e.name);
     var avail=formsAvail({name:e.name});
     var forms=e.forms.filter(function(f){return avail.indexOf(f)>-1;});
+    if(ex&&e.forms.length&&!forms.length)return; // asked for a form this Pokémon doesn't have
+    if(e.either)allShiny=false;
+    var shiny=allShiny||!!e.shiny;
     if(ex){
-      if(e.forms.length&&!forms.length)return; // asked for a form this Pokémon doesn't have
+      if(!ex.shiny!==!shiny){
+        delete ex.shiny;allShiny=false;
+        addNote(displayName(ex)+" is now set to shiny or not, which covers everything you asked for. Tap ✨ Shiny below to narrow it down.");
+      }
       if(!ex.forms.length!==!forms.length){
         ex.forms=[];
         addNote(displayName(ex)+" is now set to “Any form”, which covers every version you asked for. Tap a form below to narrow it down.");
       }else forms.forEach(function(f){if(ex.forms.indexOf(f)<0)ex.forms.push(f);});
     }
-    else list.push({name:d?d.key:e.name,forms:forms});
+    else list.push(entry(d?d.key:e.name,forms,shiny));
   }
   function setMsg(text,buttons){
     msg.innerHTML="";if(!text)return;
@@ -990,16 +1035,16 @@ function offerFriend(){
     if(!r.items.length&&!unknown.length&&!r.left.length){nameIn.focus();flash(document.getElementById("tl-add"),"Enter a name");return;}
     function add(p){p=r.settle(p);if(p)addEntry(p);}
     // If there's a mix-up over a name, the box keeps it, along with any regions, so it can be fixed and read again
-    function keep(){nameIn.value=unknown.length?unknown.map(function(p){return p.forms.map(function(f){return LABEL[f].toLowerCase();}).concat([p.name]).join(" ");}).join(", ")+r.regions:"";}
+    function keep(){nameIn.value=unknown.length?unknown.map(function(p){return (p.shiny?["shiny"]:[]).concat(p.forms.map(function(f){return LABEL[f].toLowerCase();})).concat([p.name]).join(" ");}).join(", ")+r.regions:"";}
     r.items.forEach(add);
     if(force){unknown.forEach(add);unknown=[];}
-    if(r.left.length)addNote("Left out: "+r.left.filter(function(x,i,a){return a.indexOf(x)===i;}).join(", ")+"."+(r.items.length||r.unknown.length?"":" A trade list only holds Pokémon and their forms."));
+    if(r.left.length)addNote("Left out: "+r.left.filter(function(x,i,a){return a.indexOf(x)===i;}).join(", ")+"."+(r.items.length||r.unknown.length?"":" A trade list only holds Pokémon, their forms and shiny."));
     hideSug();
     if(unknown.length){
       keep();
       var first=unknown[0],isNum=/^\d+$/.test(first.name),sugg=isNum?[]:closest(first.name);
       var btns=sugg.map(function(s){return {label:s.name,go:function(){
-        add({name:s.key,forms:first.forms});
+        add({name:s.key,forms:first.forms,shiny:first.shiny,either:first.either});
         unknown.shift();
         keep();
         save();if(unknown.length)addFromBox(false);else setMsg(takeNote());
@@ -1031,7 +1076,7 @@ function offerFriend(){
       b.addEventListener("click",function(){
         var segs=nameIn.value.split(/([,;\n&])/);segs.pop();
         var before=segs.join("");
-        addEntry({name:e.key,forms:p.forms});
+        addEntry({name:e.key,forms:p.forms,shiny:p.shiny});
         nameIn.value=before.replace(/[,;\n&\s]+$/,"");
         if(nameIn.value)addFromBox(false);else{save();setMsg(takeNote());}
         hideSug();nameIn.focus();
@@ -1073,6 +1118,10 @@ function offerFriend(){
       var del=document.createElement("button");del.className="del";del.type="button";del.textContent="✕";
       del.setAttribute("aria-label","Remove "+displayName(e));
       del.addEventListener("click",function(){list.splice(i,1);save();});
+      var sh=document.createElement("button");sh.type="button";sh.className="fchip"+(e.shiny?" on":"");sh.textContent="✨ Shiny";
+      sh.setAttribute("aria-pressed",e.shiny?"true":"false");sh.setAttribute("aria-label","Shiny "+displayName(e)+" only");
+      sh.addEventListener("click",function(){if(e.shiny){delete e.shiny;allShiny=false;}else e.shiny=true;save();});
+      top.appendChild(sh);
       top.appendChild(del);
       box.appendChild(row);
       // other regional forms of this Pokémon that sneak in because another entry uses that region
@@ -1085,19 +1134,20 @@ function offerFriend(){
     warn.textContent=(warnings.length?"Heads up: "+warnings.join(", ")+(warnings.length>1?" will":" will")+" also show up, because another Pokémon on the list uses that region. The game can't separate these in one search.":"")+taurosNote;
     warn.textContent=warn.textContent.trim();
     out.textContent=tradeString()||"Add a Pokémon to start.";
+    allBtn.classList.toggle("on",allShiny);allBtn.setAttribute("aria-pressed",allShiny?"true":"false");
   }
-  function save(){store(KEY,list.length?list:null);draw();}
+  function save(){store(KEY,list.length?list:null);store(ALLKEY,allShiny||null);draw();}
 
-  // share links: #t=voltorb~hisui,vulpix~alola,flamigo
-  function shareCode(){return list.map(function(e){return e.name+(e.forms.length?"~"+e.forms.join("+"):"");}).join(",");}
+  // share links: #t=voltorb~hisui,vulpix~alola+shiny,groudon~shiny,flamigo
+  function shareCode(){return list.map(function(e){var x=e.forms.concat(e.shiny?["shiny"]:[]);return e.name+(x.length?"~"+x.join("+"):"");}).join(",");}
   function loadShared(code){
     var items=String(code).split(",").slice(0,200).map(function(x){
       var bits=x.split("~");
       var t=(bits[1]||"").split("+");
-      return {name:clean(bits[0]),forms:t.filter(function(f){return ORDER.indexOf(f)>-1;})};
+      return entry(bits[0],t.filter(function(f){return ORDER.indexOf(f)>-1;}),t.indexOf("shiny")>-1);
     }).filter(function(e){return e.name;});
     if(!items.length)return;
-    list=[];items.forEach(addEntry);takeNote();save();
+    list=[];allShiny=false;items.forEach(addEntry);allShiny=list.every(function(e){return e.shiny;});takeNote();save();
     sec.open=true;
     setMsg("Loaded a shared trade list with "+list.length+" Pokémon. Tap Copy, then paste it into the game.");
     setTimeout(function(){sec.scrollIntoView({behavior:"smooth",block:"start"});},300);
@@ -1126,11 +1176,17 @@ function offerFriend(){
   document.getElementById("tl-clear").addEventListener("click",function(){
     var b=this;if(!list.length)return;
     if(b.textContent!=="Sure?"){b.textContent="Sure?";setTimeout(function(){b.textContent="Clear list";},2500);return;}
-    list=[];b.textContent="Clear list";setMsg("");save();
+    list=[];allShiny=false;b.textContent="Clear list";setMsg("");save();
+  });
+  allBtn.addEventListener("click",function(){
+    allShiny=!allShiny;
+    list.forEach(function(e){if(allShiny)e.shiny=true;else delete e.shiny;});
+    save();
   });
   document.getElementById("tl-copy").addEventListener("click",function(){
     var b=this,str=tradeString();if(!str){flash(b,"Add a Pokémon first");return;}
     track("trade-list-copy","Copied a trade list");
+    if(list.some(function(e){return e.shiny;}))track("trade-list-copy-shiny","Copied a trade list with shinies");
     if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(str).then(function(){flash(b,"Copied!");offerFriend();},function(){prompt("Copy this:",str);});
     else prompt("Copy this:",str);
   });

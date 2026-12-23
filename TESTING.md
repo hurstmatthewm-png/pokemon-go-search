@@ -71,7 +71,12 @@ Then Clear all, turn the switch off, paste `4*,shiny`, turn it on and tap "Shini
 | `151, #122, 25` | `151,122,pikachu` |
 | `1-9` | the first nine Pokémon |
 | `voltorb,vulpix,flamigo&alola,hisui,flamigo` | exactly the same search |
-| `voltorb,!25&shiny` | `voltorb`, with "Left out: !25, shiny." |
+| `voltorb,!25&shiny` | `voltorb&shiny`, with "Left out: !25." |
+| `shiny groudon, shiny alolan vulpix, flamigo` | `groudon,vulpix,flamigo&alola,groudon,flamigo&shiny,flamigo` |
+| `groudon,vulpix,flamigo&alola,groudon,flamigo&shiny,flamigo` | exactly the same search |
+| `groudon, lugia`, then tap "All shiny" | `groudon,lugia&shiny` |
+| `shiny groudon, groudon` | `groudon`, with a note saying it's set to shiny or not |
+| `shiny porygon2, porygon` | `porygon2,porygon&shiny,137` (the name would also let through Porygon2 that aren't shiny) |
 | `1500` | nothing, with a message that the list goes up to 1025 |
 
 ### Share link
@@ -121,6 +126,8 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 
 **Trade list**
 - [ ] Type "voltor": suggestions appear. Pick Voltorb, then tap Hisuian.
+- [ ] Tap ✨ Shiny on one Pokémon, copy, and paste it into the game: that one only shows shinies, the rest show both.
+- [ ] Tap "All shiny", then add another Pokémon: it's shiny too. Turn one off: "All shiny" goes off and the others stay shiny.
 - [ ] Paste a list from Notes with one Pokémon per line: each one is added.
 - [ ] Type a misspelling (e.g. "pikachoo"): it offers "Pikachu".
 - [ ] Share list opens the share sheet. The link opens the same list.
