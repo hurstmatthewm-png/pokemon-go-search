@@ -55,7 +55,7 @@ The code is split into commented blocks, in this order:
 6. **Stacking.** `useSearch()` replaces the search, or joins with `&` when "Add to my search" is on.
 7. **Ready-made searches.** Each is a `<button class="preset" data-str="…">` in the HTML. Write `&` as `&amp;` inside `data-str`.
 8. **Saved searches**, **remember last search** and **share link** (`#s=` in the web address).
-   Shared messages end with `MADE_WITH`; copied searches never do. `offerFriend()` shows the "Tell a friend" bar after a copy, once per visit, and never again once it's used or closed.
+   **Shared messages contain only the search, plus the link. Never add words to them:** Matt wants friends to be able to copy the message and paste it straight into the game. (iMessage sends the link as a separate message. Some other apps join the two.) This also goes for Share list and the raid counters page. `offerFriend()` shows the "Tell a friend" bar after a copy, once per visit, and never again once it's used or closed.
 9. **Trade list builder** (self-contained block). Uses names, but switches to the Pokédex number if a name would also match a different family (e.g. `mew` also finds Mewtwo) or has spaces or punctuation.
 10. **Battle League** (self-contained block). Reads `data/pvp.json` when the section is opened. Warns if the data is over 2 days old.
 11. Paste, Jump to, usage stats, start-up, and registering `sw.js`.
@@ -94,7 +94,7 @@ One line per Pokémon in Pokédex order: `[name, forms, family id]`. Position in
 
 - A new guide needs adding to `sitemap.xml`, the footer list in `index.html`, README.md, the "More guides" list on each guide, and the list in `scripts/update-events.mjs`.
 - On every guide except raid counters, each search appears three times on its card: shown, in `data-copy`, and encoded in the "Open in builder" link. Change all three.
-- `guides/raid-counters.html` has a type picker (`guides/raid-picker.js`). It takes this week's bosses from `data/events.json`, and its type match-ups from `guides/type-chart.js`, which `scripts/update-events.mjs` also uses. Links like `raid-counters.html#fire,flying` or `#ice,steel,max` fill it in.
+- `guides/raid-counters.html` has a type picker (`guides/raid-picker.js`). It takes this week's bosses from `data/events.json`, and its type match-ups from `guides/type-chart.js`, which `scripts/update-events.mjs` also uses. Links like `raid-counters.html#fire,flying` or `#ice,steel,max,best,sturdy` fill it in.
 - **Max Battle searches** (`maxSearch()` in `guides/type-chart.js`): the game can't search by Max move type, so Dynamax goes by fast move and Gigantamax goes by name. Matt tested this in the game in Dec 2026. The full list of other Dynamax bosses isn't in our source, so people pick the types and tick "Max Battle".
 - `guides/trading.html` states the guaranteed lucky trade rules (catch year and limit). These have changed every New Year, so check them each December, along with "Lucky trade fodder" in the ready-made searches.
 - `index.html#pvp-sec` opens the Battle League section. The guides link to it.

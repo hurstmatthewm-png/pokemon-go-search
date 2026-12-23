@@ -1,4 +1,4 @@
-// Shared by the guide pages: Copy buttons, plus GoatCounter events for copies and "Open in builder" taps.
+// Shared by the guide pages: Copy and Share buttons, plus GoatCounter events for those and "Open in builder" taps.
 (function(){
   var guide=document.body.getAttribute("data-guide");
   function track(what,name){
@@ -18,9 +18,21 @@
     var none=document.getElementById("no-events");if(none)none.hidden=any;
   }
   if(guide==="events"){events();document.addEventListener("visibilitychange",events);}
+  // The message is only the search, so a friend can copy it and paste it straight into the game.
+  // iMessage sends the link as its own separate message. Don't add any words to "text".
+  function share(b){
+    var url=b.getAttribute("data-url");
+    track("share",b.getAttribute("data-name"));
+    function byHand(){prompt("Copy this link:",url);}
+    if(navigator.share)navigator.share({text:b.getAttribute("data-share"),url:url}).catch(function(){});
+    else if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(url).then(function(){b.textContent="Link copied!";setTimeout(function(){b.textContent="Share";},1500);},byHand);
+    else byHand();
+  }
   document.addEventListener("click",function(ev){
     var b=ev.target.closest("[data-copy]"),a=ev.target.closest("[data-open]");
+    var s=ev.target.closest("[data-share]");
     if(a)track("open",a.getAttribute("data-open"));
+    if(s)share(s);
     if(!b)return;
     var str=b.getAttribute("data-copy");
     track("copy",b.getAttribute("data-name"));

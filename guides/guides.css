@@ -43,8 +43,10 @@ h4{font-size:16px;margin:0}
 .type[aria-pressed=true],.boss[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
 .result label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}
 .result input{color-scheme:light dark;width:20px;height:20px;flex:none;margin:0}
-.result .btns{margin-top:4px}
-.plain{min-width:0;padding:8px;background:transparent;color:var(--muted);font-weight:500;margin-left:auto}
+.result .btns{margin-top:4px;flex-wrap:wrap;gap:6px 10px}
+.result .btns button{min-width:76px}
+.result .btns .second{background:transparent;color:var(--link);border:1px solid var(--link)}
+.plain{float:right;min-width:44px;margin:-8px -8px 0 8px;padding:8px;background:transparent;color:var(--muted);font-weight:500}
 .plain-list{list-style:none;padding:0}
 .plain-list li{margin:0;border-bottom:1px solid var(--line)}
 .plain-list a{display:inline-block;padding:10px 0;font-weight:600}

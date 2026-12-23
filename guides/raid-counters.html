@@ -37,6 +37,7 @@
       <div id="types" class="types"></div>
       <p id="pick-empty" class="small">Your search will show here.</p>
       <div id="result" class="card result" hidden>
+        <button type="button" id="pick-clear" class="plain">Clear</button>
         <div aria-live="polite">
           <h3 id="result-title"></h3>
           <p id="result-text"></p>
@@ -45,7 +46,7 @@
         <label><input type="checkbox" id="max"> <span>Max Battle (Dynamax or Gigantamax boss)</span></label>
         <label id="best-row"><input type="checkbox" id="best"> <span>Best moves only (<span id="best-types"></span>)</span></label>
         <label><input type="checkbox" id="sturdy"> <span>Leave out Pokémon weak to the boss’s types</span></label>
-        <div class="btns"><button type="button" id="result-copy" data-copy="" data-name="">Copy</button><a id="result-open" href="../" data-open="">Open in builder</a><button type="button" id="pick-clear" class="plain">Clear</button></div>
+        <div class="btns"><button type="button" id="result-copy" data-copy="" data-name="">Copy</button><button type="button" id="result-share" class="second" data-share="" data-url="" data-name="">Share</button><a id="result-open" href="../" data-open="">Open in builder</a></div>
       </div>
       <p class="small">After pasting, sort by CP to bring your strongest to the top.</p>
     </div>
