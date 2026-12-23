@@ -278,6 +278,23 @@
    ]
   },
   {
+   "id": "froslass-super-mega-raid-day-2027",
+   "kind": "raid",
+   "name": "Froslass Super Mega Raid Day",
+   "start": "2027-01-09T14:00:00",
+   "end": "2027-01-09T17:00:00",
+   "pokemon": [
+    {
+     "name": "Mega Froslass",
+     "num": 478,
+     "types": [
+      "ice",
+      "ghost"
+     ]
+    }
+   ]
+  },
+  {
    "id": "max-mondays-2027-01-11",
    "kind": "max",
    "name": "Dynamax Slowpoke during Max Monday",
