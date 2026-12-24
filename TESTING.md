@@ -163,9 +163,14 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 - [ ] Tap Ice and Steel with "Max Battle" ticked and "Best moves only" unticked: `maxmove1-&dynamax,charizard,cinderace,centiskorch,machamp,sandaconda&@1fire,@1fighting,@1ground,gigantamax`.
 
 **Guides**
-- [ ] Each of the five guides opens from the bottom of the page.
+- [ ] Each of the guides opens from the bottom of the page.
 - [ ] On a guide, Copy says "Copied!", and "Open in builder" loads the same search.
 - [ ] From the home screen icon, the link at the top of a guide takes you back to the builder.
+
+**Search guide** (`guides/search-syntax.html`)
+- [ ] The link near the top of the main page opens it.
+- [ ] Tap a term in the glossary: it says "Copied!" and pastes into the game.
+- [ ] Type "candy" in the glossary's box: only matching terms show. Clear it and they all come back.
 
 **Other**
 - [ ] Jump to buttons scroll to each section.
