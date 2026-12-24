@@ -270,6 +270,7 @@ ${body}    <p id="no-events"${body ? " hidden" : ""}>No events to show right now
     <p>Transfers can’t be undone, so scroll through the results first. For your whole storage, see <a href="transfer-junk.html">transfer junk safely</a>.</p>
     <h2>Guides</h2>
     <ul>
+      <li><a href="battle-league.html">Battle League: what’s on now</a></li>
       <li><a href="search-syntax.html">How search works, and every search term</a></li>
       <li><a href="transfer-junk.html">Transfer junk safely</a></li>
       <li><a href="great-ultra-league-ivs.html">Great and Ultra League IVs</a></li>

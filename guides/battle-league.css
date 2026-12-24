@@ -1,0 +1,26 @@
+/* The Battle League page. Shared colours and buttons come from guides.css. */
+:root{--warn:#d63a3a}
+@media (prefers-color-scheme:dark){:root{--warn:#ff8080}}
+.pvp-status{font-size:14px;color:var(--muted);margin:0 0 10px}
+.pvp-status:empty,.pvp-note:empty,.pvp-list:empty{display:none}
+.pvp-status.warn{color:var(--warn)}
+.pvp-status button{margin-left:4px}
+.pvp-list{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+.pvp-card{padding:12px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.pvp-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-bottom:4px}
+.pvp-head h2{font-size:17px;margin:0}
+.pvp-head small{color:var(--muted);font-size:13px}
+.pvp-rules{font-size:15px;margin-bottom:4px}
+.pvp-meta{font-size:14px;color:var(--muted);margin-bottom:8px}
+.pvp-mode{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.pvp-card .fchip{min-width:0;min-height:40px;padding:6px 14px;font-size:14px;font-weight:400;border-radius:999px;background:transparent;color:var(--ink);border:1px solid var(--line)}
+.pvp-card .fchip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.pvp-range{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.pvp-range label{font-weight:600}
+.pvp-range input{width:80px;height:44px;padding:8px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.pvp-range input::placeholder{color:var(--muted);opacity:.75}
+.pvp-note{font-size:14px;color:var(--warn);margin:-2px 0 8px}
+.pvp-out{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;color:var(--link);word-break:break-all;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;margin-bottom:8px;line-height:1.45;max-height:calc(5.8em + 18px);overflow:auto}
+.pvp-btns{display:flex;gap:6px;flex-wrap:wrap}
+.pvp-btns button{min-width:0;padding:8px 14px}
+.pvp-btns .second{background:transparent;color:var(--link);border:1px solid var(--line)}
