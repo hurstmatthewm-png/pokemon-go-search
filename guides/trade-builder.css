@@ -1,0 +1,29 @@
+/* The trade list builder on the trading page. Shared colours and buttons come from guides.css. */
+#trade{--del:#d63a3a}
+@media (prefers-color-scheme:dark){#trade{--del:#ff8080}}
+#trade button{min-width:0}
+#trade input{flex:1;min-width:0;width:100%;height:44px;padding:8px 10px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.tl-row{display:flex;gap:6px;align-items:center;margin-bottom:8px;position:relative}
+.tl-sug{position:absolute;left:0;right:70px;top:100%;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.15);overflow:hidden;display:none}
+.tl-sug.show{display:block}
+#trade .tl-sug button{display:block;width:100%;text-align:left;font-weight:400;border-radius:0;border-bottom:1px solid var(--line);padding:10px 12px;background:transparent;color:var(--ink)}
+#trade .tl-sug button:last-child{border-bottom:0}
+.tl-sug small{color:var(--muted);margin-left:6px}
+.tl-msg{font-size:14px;margin:0 2px 8px;color:var(--muted)}
+.tl-msg:empty,.tl-warn:empty{display:none}
+#trade .fchip,#trade .del,#trade .tl-msg button{min-height:36px;padding:5px 12px;font-size:14px;font-weight:400;border-radius:999px;background:transparent;color:var(--ink);border:1px solid var(--line)}
+#trade .tl-msg button{margin:4px 4px 0 0}
+#trade .fchip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+#trade .del{min-width:36px;padding:5px;color:var(--del)}
+.tl-all{margin:0 0 8px}
+.tl-list{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.tl-item{display:flex;flex-direction:column;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.tl-top{display:flex;align-items:center;gap:8px}
+.tl-item .nm{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.tl-item .nm small{display:inline-block;font-weight:400;color:var(--muted);margin-left:4px}
+.tl-item .bad{display:block;font-weight:400;font-size:13px;color:var(--del)}
+.tl-forms{display:flex;gap:4px;flex-wrap:wrap}
+.tl-warn{font-size:14px;color:var(--del);margin:0 2px 8px}
+.tl-btns{display:flex;gap:6px;flex-wrap:wrap}
+#trade .tl-btns button{padding:8px 14px}
+#trade .tl-btns .second{background:transparent;color:var(--link);border:1px solid var(--line)}

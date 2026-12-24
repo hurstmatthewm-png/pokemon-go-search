@@ -59,7 +59,7 @@ Then Clear all, turn the switch off, paste `4*,shiny`, turn it on and tap "Shini
 
 `shiny&4*,shiny&!traded&!favorite&!legendary&!mythical`
 
-### Trade list builder
+### Trade list builder (`guides/trading.html`)
 
 | Type and Add | Trade list search must show |
 |---|---|
@@ -126,7 +126,12 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 - [ ] Share link, Share list, and Share on the raid counters page, sent by iMessage: one message with only the search, and a separate link. Copy the first message and paste it into the game: it works as is.
 - [ ] Open the shared raid link: the same types and tick boxes are filled in.
 
-**Trade list**
+**Trade list** (its own page: `guides/trading.html`)
+- [ ] On the main page, both "Trade list" near the top and the "Trade list builder" box open it.
+- [ ] A trade list made before the move is still there.
+- [ ] An old link (the main page address with `#t=voltorb~hisui,vulpix~alola` on the end) opens the trade page with that list.
+- [ ] Open a shared list, add a Pokémon, then refresh: the added one is still there.
+- [ ] With a search already in the main builder, "Add to my search" on the trade page joins the two. "Open in builder" replaces it.
 - [ ] Type "voltor": suggestions appear. Pick Voltorb, then tap Hisuian.
 - [ ] Tap ✨ Shiny on one Pokémon, copy, and paste it into the game: that one only shows shinies, the rest show both.
 - [ ] Make a list with one form picked and Pikachu on "any", paste it into the game and tick "Show Evolutionary Line": Pichu and Raichu show too.

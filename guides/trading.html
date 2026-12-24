@@ -3,27 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pokémon GO trade search strings: lucky trades, shinies and regional forms</title>
-<meta name="description" content="Copy Pokémon GO search strings for guaranteed lucky trades (2020 and 2021 Pokémon), shinies to trade, trade evolutions and regional forms.">
+<title>Pokémon GO trade list builder: shinies, regional forms and lucky trades</title>
+<meta name="description" content="Turn a Pokémon GO trade list into one search string: pick shinies and regional forms, then share it. Plus searches for guaranteed lucky trades and trade evolutions.">
 <link rel="canonical" href="https://hurstmatthewm-png.github.io/pokemon-go-search/guides/trading.html">
 <meta name="theme-color" content="#2563eb">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Pokémon GO Search Builder">
-<meta property="og:title" content="Pokémon GO trade search strings: lucky trades, shinies and regional forms">
-<meta property="og:description" content="Copy Pokémon GO search strings for guaranteed lucky trades (2020 and 2021 Pokémon), shinies to trade, trade evolutions and regional forms.">
+<meta property="og:title" content="Pokémon GO trade list builder: shinies, regional forms and lucky trades">
+<meta property="og:description" content="Turn a Pokémon GO trade list into one search string: pick shinies and regional forms, then share it. Plus searches for guaranteed lucky trades and trade evolutions.">
 <meta property="og:url" content="https://hurstmatthewm-png.github.io/pokemon-go-search/guides/trading.html">
 <meta property="og:image" content="https://hurstmatthewm-png.github.io/pokemon-go-search/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="guides.css">
+<link rel="stylesheet" href="trade-builder.css">
 <script data-goatcounter="https://muttchew.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="guides.js" defer></script>
+<script src="../pokemon-data.js" defer></script>
+<script src="trade-builder.js" defer></script>
 </head>
 <body data-guide="trading">
   <nav><a href="../">← Pokémon GO Search Builder</a></nav>
   <main>
-    <h1>Pokémon GO trade search strings</h1>
+    <h1>Pokémon GO trade list builder</h1>
+    <p>Add the Pokémon in a trade, pick shiny or a regional form for each, and get one search for the whole list. It works for Reddit trade posts too: paste the names in.</p>
+    <div class="card" id="trade" hidden>
+      <div class="tl-row">
+        <input id="tl-name" placeholder="Name, number, or paste a list" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="8000" aria-label="Pokémon name or number">
+        <button id="tl-add" type="button">Add</button>
+        <div class="tl-sug" id="tl-sug" role="listbox"></div>
+      </div>
+      <div class="tl-all"><button class="fchip" id="tl-all" type="button" aria-pressed="false">✨ All shiny</button></div>
+      <div class="tl-msg" id="tl-msg" aria-live="polite"></div>
+      <div class="tl-list" id="tl-list"></div>
+      <div class="tl-warn" id="tl-warn"></div>
+      <code class="str" id="tl-out"></code>
+      <div class="tl-btns"><button id="tl-copy" type="button">Copy</button><button id="tl-share" type="button" class="second">Share list</button><button id="tl-use" type="button" class="second">Open in builder</button><button id="tl-stack" type="button" class="second" hidden>Add to my search</button><button id="tl-clear" type="button" class="second">Clear list</button></div>
+    </div>
+    <noscript><p>The trade list builder needs JavaScript turned on. The searches below work without it.</p></noscript>
+    <ul class="small">
+      <li>Paste a whole list like “shiny groudon, hisuian voltorb, 973”, a range like “1-9”, or a search string.</li>
+      <li>To see evolutions too, tick “Show Evolutionary Line” in the game after pasting. That works for names, but not for the few Pokémon that use a Pokédex number, such as Mew and Mr. Mime.</li>
+      <li>Tap “Open in builder” to add extras like <code>!traded</code>.</li>
+    </ul>
+    <h2>Ready-made trade searches</h2>
     <p>These searches find Pokémon that are worth trading. Each one leaves out Pokémon that have already been traded, because a Pokémon can only be traded once.</p>
     <h2>Guaranteed lucky trades</h2>
     <p>Trading an old enough Pokémon guarantees that both Pokémon turn lucky, up to a limit for each player. Lucky Pokémon have at least 12 in every IV and cost half the Stardust to power up.</p>
@@ -59,10 +83,6 @@
       <code class="str">count2-&amp;!legendary&amp;!traded&amp;!shadow&amp;!mythical&amp;!favorite</code>
       <div class="btns"><button type="button" data-copy="count2-&amp;!legendary&amp;!traded&amp;!shadow&amp;!mythical&amp;!favorite" data-name="duplicates-to-offer">Copy</button><a href="../#s=count2-%26!legendary%26!traded%26!shadow%26!mythical%26!favorite" data-open="duplicates-to-offer">Open in builder</a></div>
     </div>
-    <h2>Regional forms</h2>
-    <p>Want Hisuian Voltorb but not the Kanto one? The trade list builder makes the search for you, and gives you a link to send to a friend.</p>
-    <p><a class="big" href="../#t=voltorb~hisui%2Cvulpix~alola" data-open="trade-list-example">Try an example trade list</a></p>
-    <p class="small">Opening the example replaces any trade list you’ve already made in the builder.</p>
     <h2>What can’t be traded</h2>
     <ul>
       <li>Pokémon that have already been traded</li>
@@ -80,6 +100,6 @@
       <li><a href="raid-counters.html">Raid counters by type</a></li>
     </ul>
   </main>
-  <footer>Fan-made tool. Not affiliated with or endorsed by Niantic, Nintendo or The Pokémon Company. Pokémon and Pokémon GO are trademarks of their respective owners. Last updated 22 December 2026.</footer>
+  <footer>Fan-made tool. Not affiliated with or endorsed by Niantic, Nintendo or The Pokémon Company. Pokémon and Pokémon GO are trademarks of their respective owners. Last updated 24 December 2026.</footer>
 </body>
 </html>
