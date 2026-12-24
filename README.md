@@ -18,12 +18,12 @@ Build Pokémon GO search strings by tapping instead of typing. Pick what you wan
 - Ready-made searches: transfer junk, duplicates, hundos, nundos, Great/Ultra League candidates, lucky trade fodder and more
 - Save your own searches with a name (stored on your device, no account)
 - Stack searches: turn on “Add to my search” at the top, and ready-made searches, saved searches, “Open in builder” and Paste add to what's already in the builder instead of replacing it (e.g. a Battle League ranking plus the Great League IV shape)
-- “Jump to” buttons for Ready-made, Saved, Battle League, Trade list and Paste
+- “Jump to” buttons for Ready-made, Saved, Battle League and Paste, plus links to the trade list and this week’s events
 - Picks up where you left off
 - Share a search, or the site itself, with a friend
 - Paste in any search string to edit it
 - Send feedback: a short form with no login, with your current search filled in
-- Trade list builder: pick shinies and regional forms (e.g. Hisuian Voltorb but not Kanto Voltorb), with name suggestions, Pokédex numbers, pasted search strings, spell-checking and shareable lists
+- [Trade list builder](https://hurstmatthewm-png.github.io/pokemon-go-search/guides/trading.html), on its own page: pick shinies and regional forms (e.g. Hisuian Voltorb but not Kanto Voltorb), with name suggestions, Pokédex numbers, pasted search strings, spell-checking and shareable lists
 - Battle League: what's on now: a ready-made search for each GO Battle League league and cup that's currently live. By default it finds everything that can enter (the CP limit plus the cup's allowed types and banned Pokémon), so you can just tap Copy. Switch to “PvPoke ranked” to use PvPoke's rankings instead: type any rank range (e.g. 1 to 100), or leave it blank for every ranked Pokémon. Updates itself every few hours
 - Works offline once you've opened it
 - Works on any phone; add it to your home screen to use it like an app
@@ -36,7 +36,7 @@ Build Pokémon GO search strings by tapping instead of typing. Pick what you wan
 - [Great and Ultra League IVs](https://hurstmatthewm-png.github.io/pokemon-go-search/guides/great-ultra-league-ivs.html)
 - [Hundos and nundos](https://hurstmatthewm-png.github.io/pokemon-go-search/guides/hundos-nundos.html)
 - [Raid counters by type](https://hurstmatthewm-png.github.io/pokemon-go-search/guides/raid-counters.html)
-- [Trading searches](https://hurstmatthewm-png.github.io/pokemon-go-search/guides/trading.html)
+- [Trade list builder and trading searches](https://hurstmatthewm-png.github.io/pokemon-go-search/guides/trading.html)
 
 ## How search strings work
 
