@@ -57,7 +57,7 @@ The code is split into commented blocks, in this order:
 6. **Stacking.** `useSearch()` replaces the search, or joins with `&` when "Add to my search" is on.
 7. **Ready-made searches.** Each is a `<button class="preset" data-str="…">` in the HTML. Write `&` as `&amp;` inside `data-str`.
 8. **Saved searches**, **remember last search** and **share link** (`#s=` in the web address).
-   **Shared messages contain only the search, plus the link. Never add words to them:** Matt wants friends to be able to copy the message and paste it straight into the game. (iMessage sends the link as a separate message. Some other apps join the two.) This also goes for Share list and the raid counters page. `offerFriend()` shows the "Tell a friend" bar after a copy, once per visit, and never again once it's used or closed.
+   **Shared messages contain only the search, plus the link. Never add words to them:** Matt wants friends to be able to copy the message and paste it straight into the game. (iMessage sends the link as a separate message. Some other apps join the two.) This also goes for Share list and the raid counters page. The friends list searches on the search guide send only the search, with no link. `offerFriend()` shows the "Tell a friend" bar after a copy, once per visit, and never again once it's used or closed.
 9. **Trade list builder**: moved to `guides/trading.html` in Dec 2026 (see Guide pages). A few lines at the top of `index.html` pass old `#t=` links on to it. Keep them.
 10. **Battle League**: moved to `guides/battle-league.html` in Dec 2026 (see Guide pages). The lines at the top of `index.html` that pass on old links cover `#pvp-sec` too.
 11. Paste, Jump to, usage stats, feedback link, start-up, and registering `sw.js`.
