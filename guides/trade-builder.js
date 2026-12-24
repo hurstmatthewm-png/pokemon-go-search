@@ -17,9 +17,13 @@
   var KNOWN="normal,fire,water,grass,electric,ice,fighting,poison,ground,flying,psychic,bug,rock,ghost,dragon,dark,steel,fairy,kanto,johto,hoenn,sinnoh,unova,kalos,alola,galar,hisui,paldea,shiny,lucky,shadow,purified,costume,dynamax,gigantamax,fusion,background,locationbackground,specialbackground,legendary,mythical,ultra beasts,evolve,evolvenew,evolvequest,item,tradeevolve,megaevolve,favorite,defender,traded,hatched,eggsonly,hypertraining,candyxl,buddy,raid,megaraid,remoteraid,exraid,research,gbl,rocket,snapshot,party,male,female,genderunknown,xxs,xs,xl,xxl,adventureeffect".split(",");
 
   var KEY="pgs-tradelist",ALLKEY="pgs-trade-allshiny",CANKEY="pgs-trade-tradable",ORDER=["alola","galar","hisui","paldea"];
-  var LABEL={alola:"Alolan",galar:"Galarian",hisui:"Hisuian",paldea:"Paldean"};
+  // "regular" is the form without a region. The game has no word for it, so it's searched for by leaving the others out.
+  var FORMS=["regular"].concat(ORDER);
+  var LABEL={regular:"Regular",alola:"Alolan",galar:"Galarian",hisui:"Hisuian",paldea:"Paldean"};
   var CODE={a:"alola",g:"galar",h:"hisui",p:"paldea"};
   var WORDS={alolan:"alola",alola:"alola",galarian:"galar",galar:"galar",hisuian:"hisui",hisui:"hisui",paldean:"paldea",paldea:"paldea"};
+  // Only read next to a name ("regular arcanine", "kanto vulpix"). On their own, kanto and the rest are search words.
+  var REGULAR=["regular","kantonian","kanto","johtonian","johto","hoennian","hoenn","unovan","unova"];
   // The "More" options. Ones in the same group are "either" (XXS or XXL); different groups must all be true.
   // Costume and background can't be narrowed to a particular one: the game has no search for that.
   var MORE=[["costume"],["background"],["gigantamax","dynamax"],["xxl","xxs"]],MORES=[].concat.apply([],MORE);
@@ -50,7 +54,9 @@
     var d=find(e.name);if(!d)return [e.name];
     return (d.safe&&!d.clashOther)?[d.key]:[String(d.num)];
   }
-  function formsAvail(e){var d=find(e.name);return d?d.forms:ORDER;}
+  function formsAvail(e){var d=find(e.name);return d?(d.forms.length?["regular"].concat(d.forms):[]):ORDER;}
+  // Every form picked is the same as "Any form"
+  function tidyForms(name,forms){var a=formsAvail({name:name});return a.length&&find(name)&&a.every(function(f){return forms.indexOf(f)>-1;})?[]:forms;}
   // By name or Pokédex number: "mew", "151" and "#151" are all Mew
   function find(n){
     var k=norm(n).replace(/^#/,"");
@@ -72,7 +78,7 @@
   // older saved lists used {name, form}
   list=list.map(function(e){
     var f=Array.isArray(e.forms)?e.forms:(e.form?[e.form]:[]);
-    return entry(e.name,f.filter(function(x){return ORDER.indexOf(x)>-1;}),e.shiny,e.more);
+    return entry(e.name,f.filter(function(x){return FORMS.indexOf(x)>-1;}),e.shiny,e.more);
   }).filter(function(e){return e.name;});
   // "All shiny": every Pokémon on the list, and every one added while it's on, is shiny only.
   // It goes off by itself as soon as one Pokémon isn't.
@@ -90,7 +96,7 @@
   function parseOne(txt){
     var t=sparkle(txt).replace(/^\+/,"");
     var words=t.split(" "),forms=[],rest=[],shiny=false,more=[];
-    words.forEach(function(w){if(w==="shiny")shiny=true;else if(moreWord(w))more.push(moreWord(w));else if(WORDS[w]&&forms.indexOf(WORDS[w])<0)forms.push(WORDS[w]);else if(w)rest.push(w);});
+    words.forEach(function(w){if(w==="shiny")shiny=true;else if(moreWord(w))more.push(moreWord(w));else if(WORDS[w]&&forms.indexOf(WORDS[w])<0)forms.push(WORDS[w]);else if(REGULAR.indexOf(w)>-1){if(forms.indexOf("regular")<0)forms.push("regular");}else if(w)rest.push(w);});
     return entry(rest.join(" "),forms,shiny,more);
   }
   // People write ✨ for shiny
@@ -115,6 +121,14 @@
       var g={raw:part.trim(),mons:[],unknown:[],regions:[],shiny:false,other:false};
       var toks=part.split(/[,;\n]+/).map(sparkle).filter(Boolean),nots=toks.filter(function(t){return t.charAt(0)==="!";});
       if(toks.length===1&&(toks[0]==="!traded"||toks[0]==="!shadow")){no[toks[0]]=1;return g;}
+      // Leaving a region out: "&!hisui" for the whole list, or "&!arcanine,!hisui" for one Pokémon
+      function notRegion(t){return t.charAt(0)==="!"?WORDS[t.slice(1)]||"":"";}
+      if(toks.length===1&&notRegion(toks[0])){g.notAll=notRegion(toks[0]);return g;}
+      if(toks.length===2&&nots.length===2&&!notRegion(toks[0])!==!notRegion(toks[1])){
+        var ri=notRegion(toks[0])?0:1;
+        g.rule={name:parseOne(toks[1-ri].slice(1)).name,ok:true,not:notRegion(toks[ri]),regions:[],shiny:false,more:[]};
+        return g;
+      }
       // What kind of condition each word is: a region, shiny, or one of the "More" groups
       function kind(t){return WORDS[t]?"region":t==="shiny"?"shiny":moreWord(t)?"more"+moreGroup(moreWord(t)):"";}
       var conds=toks.filter(kind),one=conds.length&&conds.every(function(t){return kind(t)===kind(conds[0]);});
@@ -137,7 +151,7 @@
           return;
         }
         if(WORDS[t]){g.regions.push(WORDS[t]);return;}
-        var p=parseOne(t);if(!p.name){if(p.shiny||p.more){left.push(t);g.other=true;}return;}
+        var p=parseOne(t);if(!p.name){left.push(t);g.other=true;return;}
         // "151 mew" or "mew #151", if the two agree
         if(!find(p.name)&&(m=p.name.match(/^(\d+) (.+)$/)||p.name.match(/^(.+) (\d+)$/))&&find(m[1])&&find(m[1])===find(m[2]))p.name=find(m[1]).key;
         if(find(p.name))g.mons.push(p);
@@ -165,6 +179,22 @@
       if(!groups.some(function(o){return o!==g&&o!==sg&&named(o);})){left.push(g.raw);return;}
       groups.forEach(function(o){if(o!==sg)o.mons.concat(o.unknown).forEach(function(p){addMore(p,g.whole);});});
     });
+    function isFrom(d,region){return d&&d.num>=NATIVE[region][0]&&d.num<=NATIVE[region][1];}
+    function leaveOut(p,region){
+      var d=find(p.name);
+      if(!d){p.forms=["regular"];return true;} // misspelt: keep the idea until the name is fixed
+      if(d.forms.indexOf(region)<0)return false;
+      p.forms=(p.forms.length?p.forms:["regular"].concat(d.forms)).filter(function(f){return f!==region;});
+      return true;
+    }
+    groups.forEach(function(g){
+      if(!g.notAll)return;
+      var all=[],hit=false;
+      groups.forEach(function(o){if(o!==sg)all=all.concat(o.mons,o.unknown);});
+      // "!alola" would also hide a Pokémon that comes from Alola, which a trade list can't say
+      if(!all.some(function(p){return isFrom(find(p.name),g.notAll);}))all.forEach(function(p){if(leaveOut(p,g.notAll))hit=true;});
+      if(!hit)left.push(g.raw);
+    });
     if(!no["!traded"]!==!no["!shadow"])left.push(no["!traded"]?"!traded":"!shadow");
     // Rules for one Pokémon, e.g. "&!voltorb,hisui" or "&!voltorb,shiny"
     function samePokemon(a,b){var d=find(a);return d?find(b)===d:a===b;}
@@ -174,6 +204,7 @@
       if(u.ok)groups.forEach(function(o){ // "Hisuian or shiny" can't be held
         if(o!==sg)o.mons.concat(o.unknown).forEach(function(p){
           if(!samePokemon(p.name,u.name))return;
+          if(u.not){if(leaveOut(p,u.not))hit=true;return;}
           hit=true;
           if(u.shiny)p.shiny=shinyRule=true;
           else if(u.more.length)addMore(p,u.more);
@@ -219,7 +250,8 @@
     var g1=[],rules=[];
     list.forEach(function(e){pushAll(g1,termsOf(e));});
     function same(f){return list.every(function(e){return f(e)===f(list[0]);});}
-    function formKey(e){return ORDER.filter(function(x){return e.forms.indexOf(x)>-1;}).join(",");}
+    function regular(e){return e.forms.indexOf("regular")>-1;}
+    function formKey(e){return regular(e)?"":ORDER.filter(function(x){return e.forms.indexOf(x)>-1;}).join(",");}
     // "!porygon" would also cover Porygon2, so use the number if both are listed
     function not(e){
       var d=find(e.name),clash=d&&list.some(function(x){var o=find(x.name);return o&&o!==d&&o.key.indexOf(d.key)===0;});
@@ -231,6 +263,9 @@
       else list.forEach(function(e){if(cond(e))rules.push(not(e)+","+cond(e));});
     }
     add(formKey);
+    // Regular: leave out each regional form that isn't picked too. "!arcanine,!hisui" = not an Arcanine, or not Hisuian.
+    // Tested in the game, Dec 2026, with "Show Evolutionary Line" on and off.
+    ORDER.forEach(function(f){add(function(e){var d=find(e.name);return regular(e)&&d&&d.forms.indexOf(f)>-1&&e.forms.indexOf(f)<0?"!"+f:"";});});
     add(function(e){return e.shiny?"shiny":"";});
     MORE.forEach(function(g,i){add(function(e){return moreOf(e,i).join(",");});});
     if(canTrade)rules.push("!traded","!shadow");
@@ -283,9 +318,12 @@
       if(!ex.forms.length!==!forms.length){
         ex.forms=[];
         addNote(displayName(ex)+" is now set to “Any form”, which covers every version you asked for. Tap a form below to narrow it down.");
-      }else forms.forEach(function(f){if(ex.forms.indexOf(f)<0)ex.forms.push(f);});
+      }else{
+        forms.forEach(function(f){if(ex.forms.indexOf(f)<0)ex.forms.push(f);});
+        ex.forms=tidyForms(ex.name,ex.forms);
+      }
     }
-    else list.push(entry(d?d.key:e.name,forms,shiny,e.more));
+    else list.push(entry(d?d.key:e.name,tidyForms(e.name,forms),shiny,e.more));
   }
   function setMsg(text,buttons){
     msg.innerHTML="";if(!text)return;
@@ -378,6 +416,7 @@
             if(!f)e.forms=[];
             else if(e.forms.indexOf(f)>-1)e.forms.splice(e.forms.indexOf(f),1);
             else e.forms.push(f);
+            e.forms=tidyForms(e.name,e.forms);
             save();
           });
           fw.appendChild(c);
@@ -429,7 +468,7 @@
     var items=String(code).split(",").slice(0,200).map(function(x){
       var bits=x.split("~");
       var t=(bits[1]||"").split("+");
-      return entry(bits[0],t.filter(function(f){return ORDER.indexOf(f)>-1;}),t.indexOf("shiny")>-1,t);
+      return entry(bits[0],t.filter(function(f){return FORMS.indexOf(f)>-1;}),t.indexOf("shiny")>-1,t);
     }).filter(function(e){return e.name;});
     if(!items.length)return;
     canTrade=/(^|,)~tradable(,|$)/.test(code);
@@ -476,6 +515,7 @@
     var b=this,str=tradeString();if(!str){flash(b,"Add a Pokémon first");return;}
     track("trade-list-copy","Copied a trade list");
     if(list.some(function(e){return e.shiny;}))track("trade-list-copy-shiny","Copied a trade list with shinies");
+    if(list.some(function(e){return e.forms.indexOf("regular")>-1;}))track("trade-list-copy-regular","Copied a trade list with regular forms");
     MORES.forEach(function(x){if(list.some(function(e){return (e.more||[]).indexOf(x)>-1;}))track("trade-list-copy-"+x,"Copied a trade list with "+MORE_LABEL[x]);});
     if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(str).then(function(){flash(b,"Copied!");},function(){prompt("Copy this:",str);});
     else prompt("Copy this:",str);

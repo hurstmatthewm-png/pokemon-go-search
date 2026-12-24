@@ -477,13 +477,15 @@ function plainName(n){return String(n).toLowerCase().normalize("NFD").replace(/[
 function tipFor(str){
   if(/[()]/.test(str))return "The game doesn’t use brackets. It always works out commas first, then &.";
   const parts=str.split("&"),terms=[];
+  // "!arcanine,!hisui" is fine: it means only regular Arcanine, and the trade list builder makes it
+  const isMon=t=>/^\d+$/.test(t)||DEX_LIST().some(d=>d[0].toLowerCase()===t);
   parts.forEach(p=>p.split(",").forEach(t=>{if(t)terms.push(t);}));
   const bare=terms.map(t=>t.replace(/^!/,""));let hit;
   if((hit=bare.find(t=>WRONG_WORDS.hasOwnProperty(t))))return "“"+hit+"” doesn’t work in the game. Try "+WRONG_WORDS[hit]+".";
   if(bare.some(t=>/^@[123]?count/.test(t)))return "The game can’t search for the move Counter. The closest is @1fighting.";
   if(bare.includes("@4"))return "@4 shows every Pokémon. Use @1, @2 or @3.";
   if(bare.some(t=>/^\+[@#]/.test(t)))return "+ only works in front of a Pokémon’s name.";
-  if((hit=parts.find(p=>{const g=p.split(",").filter(Boolean);return g.length>1&&g.every(t=>t.charAt(0)==="!");})))
+  if((hit=parts.find(p=>{const g=p.split(",").filter(Boolean);return g.length>1&&g.every(t=>t.charAt(0)==="!")&&!isMon(g[0].slice(1));})))
     return hit+" only hides Pokémon that match all of those. To hide each one, use "+hit.replace(/,/g,"&")+".";
   if(terms.some(t=>/^!mega[\d-]*$/.test(t)))return "Excluding a Mega level also hides every Pokémon that can’t Mega Evolve.";
   if(bare.some(t=>t==="exraid"||t==="primalraid"))return "Players report that "+bare.find(t=>t==="exraid"||t==="primalraid")+" finds nothing.";

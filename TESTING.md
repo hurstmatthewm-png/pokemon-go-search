@@ -112,6 +112,11 @@ Then Clear all, turn the switch off, paste `4*,shiny`, turn it on and tap "Shini
 | `groudon,vulpix,flamigo&!vulpix,alola&!groudon,shiny&!vulpix,shiny` | exactly the same search |
 | `groudon, lugia`, then tap "All shiny" | `groudon,lugia&shiny` |
 | `shiny groudon, groudon` | `groudon`, with a note saying it's set to shiny or not |
+| `regular arcanine` | `arcanine&!hisui` |
+| `regular arcanine, snorlax` | `arcanine,snorlax&!arcanine,!hisui` |
+| `arcanine,snorlax&!arcanine,!hisui` | exactly the same search, with Regular picked for Arcanine |
+| `regular meowth` | `meowth&!alola&!galar` |
+| `regular arcanine, hisuian arcanine` | `arcanine` (every form is the same as "Any form") |
 | `costume pikachu, snorlax` | `pikachu,snorlax&!pikachu,costume` |
 | `gmax gengar, dynamax gengar` | `gengar&gigantamax,dynamax` |
 | `shiny costume pikachu, xxl snorlax` | `pikachu,snorlax&!pikachu,shiny&!pikachu,costume&!snorlax,xxl` |
@@ -173,6 +178,7 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 - [ ] Type "voltor": suggestions appear. Pick Voltorb, then tap Hisuian.
 - [ ] Tap ✨ Shiny on one Pokémon, copy, and paste it into the game: that one only shows shinies, the rest show both.
 - [ ] Make a list with one form picked and Pikachu on "any", paste it into the game and tick "Show Evolutionary Line": Pichu and Raichu show too.
+- [ ] Add Arcanine and Snorlax, then tap Regular on Arcanine. In the game, no Hisuian Arcanine shows, and every Snorlax does.
 - [ ] Tap More on Pikachu, then Costume. Tap Less: Costume still shows. Paste the search into the game: only costumed Pikachu show.
 - [ ] Turn on "Only ones I can trade": the search ends in `&!traded&!shadow`.
 - [ ] Tap "All shiny", then add another Pokémon: it's shiny too. Turn one off: "All shiny" goes off and the others stay shiny.
