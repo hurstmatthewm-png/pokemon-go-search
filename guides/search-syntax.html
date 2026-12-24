@@ -128,6 +128,7 @@
 
     <h2 id="glossary">Glossary: every search term</h2>
     <p>Every term we know of, last checked on 25 December 2026. Tap one to copy it. Swap in your own names, numbers, types, moves and tags.</p>
+    <div><!-- keeps the find box from following you past the glossary -->
     <div id="finder" hidden>
       <input type="search" id="find" placeholder="Find a term, e.g. candy" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Find a term in the glossary">
       <p class="small" id="find-note" aria-live="polite"></p>
@@ -356,10 +357,55 @@
       </section>
     </div>
     <p class="small"><span class="doubt">may not work</span> means players say it doesn’t work, or we couldn’t confirm it.</p>
+    </div>
 
     <h2 id="friends">Friends list and Pokédex</h2>
     <h3>Friends list</h3>
-    <p>Your friends list has its own terms. <code>&amp;</code>, commas and <code>!</code> work the same way.</p>
+    <p>Your friends list has its own search, separate from your Pokémon. Copy one of these and paste it into the search bar above your friends.</p>
+    <div class="card">
+      <h3>Gifts to send today</h3>
+      <p>Friends you can send a Gift to and haven’t interacted with today.</p>
+      <code class="str">giftable&amp;interactable</code>
+      <div class="btns"><button type="button" data-copy="giftable&amp;interactable" data-name="friends-gifts-today">Copy</button></div>
+    </div>
+    <div class="card">
+      <h3>Gifts where they count most</h3>
+      <p>Friends you can send a Gift to who aren’t Best Friends yet.</p>
+      <code class="str">giftable&amp;friendlevel0-3</code>
+      <div class="btns"><button type="button" data-copy="giftable&amp;friendlevel0-3" data-name="friends-gifts-below-best">Copy</button></div>
+    </div>
+    <div class="card">
+      <h3>Close to Best Friends</h3>
+      <p>Ultra Friends you haven’t interacted with today.</p>
+      <code class="str">friendlevel3&amp;interactable</code>
+      <div class="btns"><button type="button" data-copy="friendlevel3&amp;interactable" data-name="friends-ultra-today">Copy</button></div>
+    </div>
+    <div class="card">
+      <h3>Not lucky yet</h3>
+      <p>Best Friends or higher who aren’t Lucky Friends.</p>
+      <code class="str">friendlevel4-&amp;!lucky</code>
+      <div class="btns"><button type="button" data-copy="friendlevel4-&amp;!lucky" data-name="friends-not-lucky">Copy</button></div>
+    </div>
+    <div class="card">
+      <h3>Lucky trades</h3>
+      <p>Lucky Friends to trade with.</p>
+      <code class="str">lucky</code>
+      <div class="btns"><button type="button" data-copy="lucky" data-name="friends-lucky">Copy</button></div>
+    </div>
+    <div class="card">
+      <h3>Waiting on them</h3>
+      <p>Friends you haven’t interacted with today and can’t send a Gift to. Often your last Gift is still unopened.</p>
+      <code class="str">interactable&amp;!giftable</code>
+      <div class="btns"><button type="button" data-copy="interactable&amp;!giftable" data-name="friends-waiting">Copy</button></div>
+    </div>
+    <div class="card">
+      <h3>Friends to tidy up</h3>
+      <p>Friends you’ve never interacted with. Handy when your list is full.</p>
+      <code class="str">friendlevel0</code>
+      <div class="btns"><button type="button" data-copy="friendlevel0" data-name="friends-never">Copy</button></div>
+    </div>
+    <h3>Friends list terms</h3>
+    <p>Make your own from these. <code>&amp;</code>, commas and <code>!</code> work the same way.</p>
     <section class="terms"><ul>
         <li><b>friends’ names</b><span>A friend by name or nickname. The start is enough.</span></li>
         <li><button type="button" class="term" data-term="lucky">lucky</button><span>Lucky Friends.</span></li>
