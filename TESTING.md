@@ -30,9 +30,9 @@ Undo: with `4*&shiny,lucky&!traded` built, tap Clear all. The box empties and th
 
 ### Number ranges, tag and move name
 
-Add CP 1400 to 1500, HP max 100, XL candy min 296, Pokédex 1 to 151, Age 7 to 7, Tag `#PvP` and Move `@Counter`, in that order. The search box must show:
+Add CP 1400 to 1500, HP max 100, XL candy min 296, Pokédex 1 to 151, Age 7 to 7, Tag `#PvP` and Move `@Hydro Pump`, in that order. The search box must show:
 
-`cp1400-1500&hp-100&countcandyxl296-&1-151&age7&#pvp&@counter`
+`cp1400-1500&hp-100&countcandyxl296-&1-151&age7&#pvp&@hydro pump`
 
 ### Paste to edit
 
@@ -45,6 +45,26 @@ Add CP 1400 to 1500, HP max 100, XL candy min 296, Pokédex 1 to 151, Age 7 to 7
 | `shiny&!shiny` | `shiny&!shiny` (finds nothing in the game, which is what it says) |
 | `  4* & shiny , lucky  ` (extra spaces) | `4*&shiny,lucky` |
 
+| `shiny;lucky\|fire` | `fire&shiny,lucky` (the game takes `;` as a comma and a bar as `&`) |
+| `!4attack` | `0-3attack`, with the `4attack` button red |
+| `!2hp&shiny` | `shiny&0-1hp,3-4hp`, with the `2hp` button red |
+| `buddy` | `buddy1-` |
+
+### Tips
+
+Paste each one. A blue tip must show under "Finds:". None shows for `4*&shiny,lucky&!traded`.
+
+| Paste | Tip is about |
+|---|---|
+| `event` | using `costume` |
+| `@counter` | using `@1fighting` |
+| `(shiny,lucky)&fire` | brackets |
+| `!shiny,!lucky` | using `!shiny&!lucky` |
+| `!mega1` | hiding Pokémon that can't Mega Evolve |
+| `mew` | also finding Mewtwo |
+| `mr mime` | punctuation |
+| `!4attack` | asking for the other bars |
+
 ### Ready-made searches
 
 Tap each of the 14 from a cleared builder. Each must show exactly the string printed on its button.
@@ -53,11 +73,11 @@ Tap each of the 14 from a cleared builder. Each must show exactly the string pri
 
 Paste `4*`, turn on "Add to my search", then tap "Shinies to trade". Must show:
 
-`4*&shiny&!traded&!favorite&!legendary&!mythical`
+`4*&shiny&!traded&!shadow&!favorite&!legendary&!mythical`
 
 Then Clear all, turn the switch off, paste `4*,shiny`, turn it on and tap "Shinies to trade" again. Must show:
 
-`shiny&4*,shiny&!traded&!favorite&!legendary&!mythical`
+`shiny&4*,shiny&!traded&!shadow&!favorite&!legendary&!mythical`
 
 ### Trade list builder (`guides/trading.html`)
 

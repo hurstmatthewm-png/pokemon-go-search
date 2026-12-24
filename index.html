@@ -72,6 +72,8 @@ passOnTradeLink();
   .how{margin:0 2px 12px}
   .explain{font-size:13px;color:var(--muted);margin:5px 2px 0;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .explain:empty{display:none}
+  .tip{font-size:13px;line-height:1.35;margin:5px 2px 0;padding:5px 9px;border-radius:8px;background:var(--any-bg)}
+  .tip:empty{display:none}
   .explain b{color:var(--ink);font-weight:600}
   .gnote{font-size:12px;color:var(--muted);margin:6px 2px 0}
   .fchip{padding:5px 10px;font-size:13px;border-radius:999px}
@@ -174,6 +176,7 @@ passOnTradeLink();
     <button class="primary" id="copy">Copy</button>
   </div>
   <div class="explain" id="explain" aria-live="polite"></div>
+  <div class="tip" id="tip" aria-live="polite"></div>
   <div class="row mode" id="mode">
     <button data-m="must" class="on">✓ Must have</button>
     <button data-m="any">∨ Any of</button>
@@ -206,8 +209,8 @@ passOnTradeLink();
       <button class="preset" data-str="0attack&amp;0defense&amp;0hp" data-name="Zero IVs (nundos)"><b>Zero IVs (nundos)</b><small>0 Attack, 0 Defense, 0 HP</small><code>0attack&amp;0defense&amp;0hp</code></button>
       <button class="preset" data-str="0-1attack&amp;3-4defense&amp;3-4hp&amp;cp-1500" data-name="Great League candidates"><b>Great League candidates</b><small>An IV shape for PvP (low Attack, high Defense and HP, 1500 CP or less), not a list of good Great League Pokémon. Check the species too.</small><code>0-1attack&amp;3-4defense&amp;3-4hp&amp;cp-1500</code></button>
       <button class="preset" data-str="0-1attack&amp;3-4defense&amp;3-4hp&amp;cp-2500" data-name="Ultra League candidates"><b>Ultra League candidates</b><small>An IV shape for PvP (low Attack, high Defense and HP, 2500 CP or less), not a list of good Ultra League Pokémon. Check the species too.</small><code>0-1attack&amp;3-4defense&amp;3-4hp&amp;cp-2500</code></button>
-      <button class="preset" data-str="year2016,year2017,year2018,year2019&amp;!traded&amp;!mythical&amp;!favorite" data-name="Lucky trade fodder"><b>Lucky trade fodder</b><small>Old Pokémon (2016–2019) not yet traded. Trading old Pokémon gives a much better chance of a lucky trade.</small><code>year2016,year2017,year2018,year2019&amp;!traded&amp;!mythical&amp;!favorite</code></button>
-      <button class="preset" data-str="shiny&amp;!traded&amp;!favorite&amp;!legendary&amp;!mythical" data-name="Shinies to trade"><b>Shinies to trade</b><small>Untraded shinies that aren&#x27;t favourites</small><code>shiny&amp;!traded&amp;!favorite&amp;!legendary&amp;!mythical</code></button>
+      <button class="preset" data-str="year2016,year2017,year2018,year2019&amp;!traded&amp;!shadow&amp;!mythical&amp;!favorite" data-name="Lucky trade fodder"><b>Lucky trade fodder</b><small>Old Pokémon (2016–2019) not yet traded. Trading old Pokémon gives a much better chance of a lucky trade.</small><code>year2016,year2017,year2018,year2019&amp;!traded&amp;!shadow&amp;!mythical&amp;!favorite</code></button>
+      <button class="preset" data-str="shiny&amp;!traded&amp;!shadow&amp;!favorite&amp;!legendary&amp;!mythical" data-name="Shinies to trade"><b>Shinies to trade</b><small>Untraded shinies that aren&#x27;t favourites</small><code>shiny&amp;!traded&amp;!shadow&amp;!favorite&amp;!legendary&amp;!mythical</code></button>
       <button class="preset" data-str="tradeevolve&amp;!traded" data-name="Free trade evolutions"><b>Free trade evolutions</b><small>Evolve for free after trading</small><code>tradeevolve&amp;!traded</code></button>
       <button class="preset" data-str="evolvenew" data-name="New Pokédex entries"><b>New Pokédex entries</b><small>Evolve these to fill your Pokédex</small><code>evolvenew</code></button>
       <button class="preset" data-str="age0-7" data-name="Caught this week"><b>Caught this week</b><small>Caught in the last 7 days</small><code>age0-7</code></button>
@@ -240,7 +243,7 @@ passOnTradeLink();
       <div class="brow"><label>Age (days)</label><input id="age-min" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="min"><span>to</span><input id="age-max" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="max"><button data-add="age">Add</button></div>
       <div class="brow"><label>Pokédex no.</label><input id="dex-min" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="from"><span>to</span><input id="dex-max" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="to"><button data-add="dex">Add</button></div>
       <div class="brow"><label>Tag</label><input id="tag" class="wide" placeholder="e.g. pvp"><button data-add="tag">Add</button></div>
-      <div class="brow"><label>Move name</label><input id="move" class="wide" placeholder="e.g. counter"><button data-add="move">Add</button></div>
+      <div class="brow"><label>Move name</label><input id="move" class="wide" placeholder="e.g. hydro pump"><button data-add="move">Add</button></div>
     </div>
     <div class="hint">Leave “max” empty for “this or higher”, or “min” empty for “this or lower”. Added terms use the current mode. Tap ✕ to delete one.</div>
   </details>
@@ -313,7 +316,7 @@ const GROUPS=[
    ["megaevolve","can Mega Evolve"],["mega1","Mega level 1"],["mega2","Mega level 2"],["mega3","Mega level 3"],["mega4","Mega level 4"]]},
  {name:"Status",terms:[
    ["favorite"],["defender","in a gym"],["traded"],["hatched"],["eggsonly","only from eggs"],
-   ["hypertraining","being hyper trained now"],["#","has any tag"],["buddy","any buddy level"]]},
+   ["hypertraining","being hyper trained now"],["#","has any tag"],["buddy1-","has ever been your buddy"]]},
  {name:"Where caught",terms:[
    ["raid"],["megaraid","Mega raid"],["remoteraid","remote raid"],["exraid","EX raid"],["research","research reward"],
    ["gbl","GO Battle League"],["rocket","Team GO Rocket"],["snapshot","photobomb"],["party","in a Party"]]},
@@ -354,6 +357,24 @@ function setTerm(term){
   render();
 }
 
+// The game ignores "!" on the Attack, Defense and HP bars (Matt tested !4attack, Dec 2026), so leaving some out
+// means asking for the others: 4attack -> "0-3attack", 2attack -> "0-1attack,3-4attack".
+function ivBars(t){ // "0-1attack" -> {stat:"attack",bars:[0,1]}; also reads "-1attack" and "3-attack"
+  const m=t.match(/^([0-4]?)(-?)([0-4]?)(attack|defense|hp)$/);if(!m||!(m[1]||m[3]))return null;
+  const a=m[1]===""?0:+m[1],b=m[2]?(m[3]===""?4:+m[3]):a,bars=[];
+  for(let i=a;i<=b;i++)bars.push(i);
+  return bars.length?{stat:m[4],bars:bars}:null;
+}
+function ivOthers(stat,out){
+  const parts=[];let from=null;
+  for(let i=0;i<=5;i++){
+    const keep=i<5&&!out.includes(i);
+    if(keep&&from===null)from=i;
+    if(!keep&&from!==null){parts.push((from===i-1?from:from+"-"+(i-1))+stat);from=null;}
+  }
+  return parts.join(",")||"0"+stat+"&4"+stat; // every bar left out: nothing can match
+}
+
 function build(){
   const must=[],any=[],ex=[];
   for(const t of order){const m=state.get(t);(m==="must"?must:m==="any"?any:ex).push(t);}
@@ -361,7 +382,13 @@ function build(){
   const parts=must.filter(t=>!t.includes(","));
   if(any.length)parts.push(any.join(","));
   parts.push(...must.filter(t=>t.includes(",")));
-  ex.forEach(t=>parts.push("!"+t));
+  const ivOut={};
+  ex.forEach(t=>{
+    const iv=ivBars(t);
+    if(!iv)parts.push("!"+t);
+    else ivOut[iv.stat]=(ivOut[iv.stat]||[]).concat(iv.bars);
+  });
+  Object.keys(ivOut).forEach(stat=>parts.push(ivOthers(stat,ivOut[stat])));
   return {str:parts.join("&"),n:must.length+any.length+ex.length};
 }
 
@@ -399,13 +426,17 @@ function barRange(x){
   if(!m)return x;const a=+m[1],b=m[2]!==undefined?+m[2]:a;if(a>4||b>4)return x;
   return lo[a]===hi[b]?String(lo[a]):lo[a]+"–"+hi[b];
 }
+// Terms without a button that people may paste
+const MORE={ultrabeast:"Ultra Beast",favourite:"favorite",candyxl:"powered up past level 40",languagetag:"has a language tag",
+  profilebackground:"background you can show on your profile",primalraid:"from a Primal Raid",count:"you have 2 or more"};
 function describe(t){
   let m;
   if((m=t.match(/^([0-4])\*$/)))return m[1]+"★ "+STAR_PCT[+m[1]].replace(/ \(.*/,"");
-  if((m=t.match(/^([0-4](?:-[0-4])?)(attack|defense|hp)$/)))return cap(m[2])+" IV "+barRange(m[1]);
+  if((m=ivBars(t)))return (m.stat==="hp"?"HP":cap(m.stat))+" IV "+barRange(m.bars[0]+"-"+m.bars[m.bars.length-1]);
   if((m=t.match(/^cp([\d-]+)$/)))return "CP "+rng(m[1]);
   if((m=t.match(/^hp([\d-]+)$/)))return "HP "+rng(m[1]);
   if((m=t.match(/^age([\d-]+)$/)))return "caught "+rng(m[1])+" days ago";
+  if((m=t.match(/^distance(\d+)$/)))return "within "+m[1]+" km";
   if((m=t.match(/^distance([\d-]+)$/)))return rng(m[1])+" km away";
   if((m=t.match(/^countcandyxl([\d-]+)$/)))return rng(m[1])+" XL candy";
   if((m=t.match(/^countcandy([\d-]+)$/)))return rng(m[1])+" candy";
@@ -416,6 +447,11 @@ function describe(t){
   if((m=t.match(/^@(\w+)$/))&&TYPES.includes(m[1]))return "has a "+cap(m[1])+" move";
   if((m=t.match(/^([<>])(\w+)$/))&&TYPES.includes(m[2]))return (m[1]===">"?"strong against ":"weak to ")+cap(m[2]);
   if((m=t.match(/^candykm([\d-]+)$/)))return rng(m[1])+" km per buddy candy";
+  if(/^@3mov/.test(t))return "has no second charged move";
+  if(MORE[t])return MORE[t];
+  if((m=t.match(/^(dynamax|gigantamax)([\d-]+)$/)))return cap(m[1])+" with "+rng(m[2])+" Max Moves unlocked";
+  if((m=t.match(/^max(move|guard|spirit)([\d-]+)$/))&&t!=="maxmove1-")return "Max "+cap(m[1])+" level "+rng(m[2]);
+  if((m=t.match(/^(mega|buddy)([\d-]*-[\d-]*)$/))&&!LABEL_OF[t])return (m[1]==="mega"?"Mega":"buddy")+" level "+rng(m[2]);
   if(t==="count1")return "your only one";
   if(t==="maxmove1-")return "can join Max Battles";
   if((m=t.match(/^count([\d-]+)$/)))return "you have "+rng(m[1]);
@@ -432,10 +468,47 @@ function describe(t){
 function explain(str){
   if(!str)return "";
   const parts=str.split("&").filter(Boolean).map(p=>{
-    if(p.includes(","))return "("+p.split(",").map(x=>x.charAt(0)==="!"?"not "+describe(x.slice(1)):describe(x)).join(" or ")+")";
-    return p.charAt(0)==="!"?"not "+describe(p.slice(1)):describe(p);
+    if(p.includes(","))return "("+p.split(",").map(say).join(" or ")+")";
+    return say(p);
   });
   return parts.join(", ");
+}
+function say(x){
+  if(x.charAt(0)!=="!")return describe(x);
+  return /^!@3mov/.test(x)?"has a second charged move":"not "+describe(x.slice(1));
+}
+
+// ---------- tips: a short warning when the game won't do what the search looks like it says ----------
+// One at a time, most serious first. Each was tested in the game or is in at least two sources (see guides/search-syntax.html).
+const WRONG_WORDS={event:"costume",evolvemega:"megaevolve",withitem:"item",baby:"eggsonly"};
+function plainName(n){return String(n).toLowerCase().normalize("NFD").replace(/[^a-z0-9♀♂]+/g,"");}
+function tipFor(str){
+  if(/[()]/.test(str))return "The game doesn’t use brackets. It always works out commas first, then &.";
+  const parts=str.split("&"),terms=[];
+  parts.forEach(p=>p.split(",").forEach(t=>{if(t)terms.push(t);}));
+  const bare=terms.map(t=>t.replace(/^!/,""));let hit;
+  if((hit=bare.find(t=>WRONG_WORDS.hasOwnProperty(t))))return "“"+hit+"” doesn’t work in the game. Try "+WRONG_WORDS[hit]+".";
+  if(bare.some(t=>/^@[123]?count/.test(t)))return "The game can’t search for the move Counter. The closest is @1fighting.";
+  if(bare.includes("@4"))return "@4 shows every Pokémon. Use @1, @2 or @3.";
+  if(bare.some(t=>/^\+[@#]/.test(t)))return "+ only works in front of a Pokémon’s name.";
+  if((hit=parts.find(p=>{const g=p.split(",").filter(Boolean);return g.length>1&&g.every(t=>t.charAt(0)==="!");})))
+    return hit+" only hides Pokémon that match all of those. To hide each one, use "+hit.replace(/,/g,"&")+".";
+  if(terms.some(t=>/^!mega[\d-]*$/.test(t)))return "Excluding a Mega level also hides every Pokémon that can’t Mega Evolve.";
+  if(bare.some(t=>t==="exraid"||t==="primalraid"))return "Players report that "+bare.find(t=>t==="exraid"||t==="primalraid")+" finds nothing.";
+  const dex=window.PGS_DEX||[];
+  for(const t of bare){
+    if(!/[a-z]/.test(t)||/^[@#<>+]/.test(t)||LABEL_OF.hasOwnProperty(t))continue;
+    const i=dex.findIndex(d=>d[0].toLowerCase()===t);
+    if(i>-1){
+      const other=dex.find(d=>d[2]!==dex[i][2]&&d[0].toLowerCase().indexOf(t)===0);
+      if(other)return "“"+t+"” also finds "+other[0]+". For just "+dex[i][0]+", use "+(i+1)+".";
+    }else if(/[^a-z0-9]/.test(t)||t.length>3){
+      const j=dex.findIndex(d=>/[^a-z0-9]/i.test(d[0])&&plainName(d[0])===plainName(t));
+      if(j>-1)return "Names need their dots and dashes. For "+dex[j][0]+", "+(j+1)+" is easiest.";
+    }
+  }
+  if(order.some(t=>state.get(t)==="ex"&&ivBars(t)))return "The game ignores ! on Attack, Defense and HP, so this asks for the other bars instead.";
+  return "";
 }
 
 function render(){
@@ -449,6 +522,7 @@ function render(){
   const ex=document.getElementById("explain");
   if(str){ex.innerHTML="";const b=document.createElement("b");b.textContent=n+" term"+(n==1?"":"s")+" · Finds: ";ex.appendChild(b);ex.appendChild(document.createTextNode(explain(str)));}
   else ex.textContent=undoClear?"Search cleared. Tap Undo to bring it back.":"";
+  document.getElementById("tip").textContent=str?tipFor(str):"";
 }
 
 // mode buttons
@@ -475,7 +549,10 @@ for(var i=0;i<addBtns.length;i++){(function(b){
   b.addEventListener("click",function(){
     try{
       var k=b.getAttribute("data-add"),term=null;
-      if(k==="cp"||k==="hp"||k==="distance"||k==="age")term=rangeTerm(k,digits(k+"-min"),digits(k+"-max"));
+      if(k==="cp"||k==="hp"||k==="distance"||k==="age"){
+        term=rangeTerm(k,digits(k+"-min"),digits(k+"-max"));
+        if(/^distance\d+$/.test(term))term+="-"+term.slice(8); // plain "distance5" would mean within 5 km
+      }
       else if(k==="candy"||k==="candyxl")term=rangeTerm("count"+k,digits(k+"-min"),digits(k+"-max"));
       else if(k==="dex")term=rangeTerm("",digits("dex-min"),digits("dex-max"));
       else if(k==="tag"){var t=text("tag").replace(/^#/,"");if(t)term="#"+t.toLowerCase();}
@@ -641,22 +718,33 @@ function recall(k,def){try{var v=localStorage.getItem(k);return v===null?def:JSO
 // on its own ("4*,shiny&shiny"), that group is kept whole too, and if a term is both wanted and
 // excluded ("shiny&!shiny"), the exclusion is kept as a custom term. Nothing is quietly dropped.
 function loadString(str){
-  str=String(str||"").slice(0,20000).toLowerCase().replace(/\s*([&,!])\s*/g,"$1").trim();
+  // The game also takes | for &, and ; or : for a comma
+  str=String(str||"").slice(0,20000).toLowerCase().replace(/\|/g,"&").replace(/[;:]/g,",").replace(/\s*([&,!])\s*/g,"$1").trim();
   state.clear();order.length=0;
   var anyUsed=false,parts=[],alone={};
   str.split("&").forEach(function(part){
-    part=part.trim();if(!part||parts.indexOf(part)>-1)return;
+    part=part.trim().split(",").map(function(t){return t.replace(/^(!?)buddy$/,"$1buddy1-");}).join(","); // our old button; the game finds nothing for it
+    if(part.indexOf(",")>-1)part=part.split(",").map(function(t){ // "!4attack" inside a group
+      var iv=t.charAt(0)==="!"&&ivBars(t.slice(1));return iv&&iv.bars.length<5?ivOthers(iv.stat,iv.bars):t;
+    }).join(",");
+    if(!part||parts.indexOf(part)>-1)return;
     parts.push(part);
     if(part.indexOf(",")===-1)alone[part.replace(/^!/,"")]=1;
   });
   parts.forEach(function(part){
+    // "0-3attack" is how build() writes "not 4attack", so show it as that button again
+    var iv=part.match(/^(?:[0-4](?:-[0-4])?(attack|defense|hp),?)+$/);
+    if(iv)for(var k=0;k<5;k++)if(part===ivOthers(iv[1],[k])&&!alone.hasOwnProperty(k+iv[1])){put(k+iv[1],"ex");return;}
     if(part.indexOf(",")>-1){
       if(!anyUsed&&part.indexOf("!")===-1&&!part.split(",").some(function(t){return alone.hasOwnProperty(t.trim());})){
         anyUsed=true;
         part.split(",").forEach(function(t){t=t.trim();if(t)put(t,"any");});
       }else put(part,"must");
     }else if(part.charAt(0)==="!"&&part.length>1){
-      if(parts.indexOf(part.slice(1))>-1)put(part,"must");else put(part.slice(1),"ex");
+      if(parts.indexOf(part.slice(1))>-1){
+        var own=ivBars(part.slice(1));
+        put(own&&own.bars.length<5?ivOthers(own.stat,own.bars):part,"must");
+      }else put(part.slice(1),"ex");
     }
     else put(part,"must");
   });
