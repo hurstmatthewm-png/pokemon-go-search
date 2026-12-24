@@ -82,8 +82,14 @@ passOnOldLinks();
   .fchip{padding:5px 10px;font-size:13px;border-radius:999px}
   .fchip.on{background:var(--any);border-color:var(--any);color:#fff}
   .stack-toggle.on{background:var(--any);border-color:var(--any);color:#fff}
+  /* Links to the site's other pages. "Jump to" below them only scrolls this page. */
+  .pages{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+  .pages a{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--any);font-weight:600;font-size:14px;text-decoration:none}
+  @media (prefers-color-scheme:dark){.pages a{color:#7aa5ff}}
+  .pages a::after{content:"›";font-size:18px;line-height:1}
+  .pages a:last-child:nth-child(odd){grid-column:1/-1}
+  @media (min-width:640px){.pages{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.pages a:last-child:nth-child(odd){grid-column:auto}}
   .jump{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
-  a.fchip{text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);line-height:normal}
   .jump span{font-size:13px;color:var(--muted);margin-right:2px}
   #added.collapsed .addwrap:nth-child(n+21){display:none}
   .more-added{margin-top:8px;padding:5px 12px;font-size:13px;border-radius:999px}
@@ -104,7 +110,7 @@ passOnOldLinks();
   .hidden{display:none!important}
   .builder{display:grid;grid-template-columns:1fr;gap:8px}
   .brow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-  .brow label{flex:0 0 100px;font-weight:600;font-size:14px}
+  .brow label{flex:0 0 88px;font-weight:600;font-size:14px}
   .brow input,.brow select{width:76px;padding:7px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
   .name-row{position:relative}
   .sug{position:absolute;left:0;right:0;top:100%;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.15);overflow:hidden}
@@ -115,6 +121,9 @@ passOnOldLinks();
   .name-msg{font-size:13px;color:var(--muted)}
   .name-msg:empty{display:none}
   .name-msg button{padding:5px 10px;margin:4px 4px 0 0;font-size:13px}
+  #ranges-sec .brow input:not(.wide){width:64px}
+  #ranges-sec .brow button{padding:7px 12px}
+  @media (max-width:350px){#ranges-sec .brow{gap:5px}#ranges-sec .brow label{flex-basis:62px;font-size:13px}#ranges-sec .brow input:not(.wide){width:56px;padding:7px 5px}#ranges-sec .brow input.wide{flex-basis:80px}#ranges-sec .brow button{padding:7px 9px}}
   .brow input.wide{width:auto;flex:1 1 120px}
   .addwrap{display:inline-flex;align-items:center;gap:2px}
   .del{padding:4px 8px;border-radius:999px;font-size:12px;color:var(--ex)}
@@ -134,10 +143,6 @@ passOnOldLinks();
   .guides{list-style:none;margin:-6px 0 12px;padding:0;font-size:14px}
   .guides a{display:inline-block;padding:7px 0}
   details.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
-  .trade-link{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;color:var(--ink);text-decoration:none}
-  .trade-link b{display:block;color:var(--any)}
-  .trade-link b::after{content:" →"}
-  .trade-link span{font-size:13px;color:var(--muted)}
   details.sec summary{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);cursor:pointer;list-style:none}
   details.sec summary::-webkit-details-marker{display:none}
   details.sec summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
@@ -181,16 +186,18 @@ passOnOldLinks();
 </header>
 
 <main>
-  <p class="hint how">Pick a mode at the top, then tap terms below. Tap a term again to remove it. Search words are in English; symbols and numbers (like <code>4*</code> or <code>!</code>) work in any game language. New to this? See <a href="guides/search-syntax.html">how search works</a>.</p>
-  <nav class="jump" aria-label="Jump to a section">
+  <p class="hint how">Pick a mode at the top, then tap terms below. Tap a term again to remove it. Search words are in English; symbols and numbers (like <code>4*</code> or <code>!</code>) work in any game language.</p>
+  <nav class="pages" aria-label="Pages">
+    <a href="guides/raid-counters.html">Raid counters</a>
+    <a href="guides/trading.html">Trade list builder</a>
+    <a href="guides/battle-league.html">Battle League</a>
+    <a href="guides/events.html">This week’s events</a>
+    <a href="guides/search-syntax.html">How search works</a>
+  </nav>
+  <nav class="jump" aria-label="Jump to a section of this page">
     <span>Jump to:</span>
-    <button type="button" class="fchip" data-jump="ranges-sec">Pokémon name</button>
-    <button type="button" class="fchip" data-jump="presets-sec">Ready-made</button>
-    <button type="button" class="fchip" data-jump="saved-sec">Saved</button>
-    <button type="button" class="fchip" data-jump="paste-sec">Paste</button>
-    <a class="fchip" href="guides/battle-league.html">Battle League</a>
-    <a class="fchip" href="guides/trading.html">Trade list</a>
-    <a class="fchip" href="guides/events.html">This week’s events</a>
+    <button type="button" class="fchip" data-jump="saved-sec">Saved searches</button>
+    <button type="button" class="fchip" data-jump="paste-sec">Paste a search</button>
   </nav>
   <details class="sec" id="presets-sec">
     <summary>Ready-made searches</summary>
@@ -214,16 +221,6 @@ passOnOldLinks();
     <div class="hint">Tap one to load it, then add or remove terms below to make it your own. Turn on “Add to my search” at the top to combine it with what's already in the builder, e.g. a Battle League ranking plus Great League candidates. Always check the results in the game before transferring anything.</div>
   </details>
 
-  <input id="filter" type="search" placeholder="Filter the list (e.g. shiny, buddy, fire)…">
-
-  <section id="added-sec" class="hidden">
-    <div class="sec-head"><h2 id="added-title">Your added terms</h2><button id="clear-added" type="button" class="clear-added">Clear all</button></div>
-    <div class="chips collapsed" id="added"></div>
-    <button type="button" id="added-more" class="more-added hidden"></button>
-  </section>
-
-  <div id="lists"></div>
-
   <details class="sec" id="ranges-sec" open>
     <summary>Pokémon names, numbers, tags &amp; moves</summary>
     <div class="builder">
@@ -242,16 +239,22 @@ passOnOldLinks();
     <div class="hint">Leave “max” empty for “this or higher”, or “min” empty for “this or lower”. Added terms use the current mode. Tap ✕ to delete one.</div>
   </details>
 
+  <section id="added-sec" class="hidden">
+    <div class="sec-head"><h2 id="added-title">Your added terms</h2><button id="clear-added" type="button" class="clear-added">Clear all</button></div>
+    <div class="chips collapsed" id="added"></div>
+    <button type="button" id="added-more" class="more-added hidden"></button>
+  </section>
+
+  <input id="filter" type="search" placeholder="Filter the list (e.g. shiny, buddy, fire)…">
+
+  <div id="lists"></div>
+
   <section id="saved-sec">
     <h2>Your saved searches</h2>
     <div class="saved-list" id="saved"></div>
     <div class="brow"><input id="save-name" class="wide" maxlength="40" placeholder="Name it, e.g. PvP keepers"><button id="save-btn">Save current</button></div>
     <div class="hint">Saved on this phone or computer only. No account needed.</div>
   </section>
-
-  <a class="sec trade-link" id="trade-link" href="guides/trading.html"><b>Trade list builder</b><span>Pick shinies and regional forms, then share the list. Now on its own page.</span></a>
-
-  <a class="sec trade-link" id="league-link" href="guides/battle-league.html"><b>Battle League: what’s on now</b><span>A search for each league and cup that’s on, with PvPoke’s rankings. Now on its own page.</span></a>
 
   <details class="sec" id="paste-sec">
     <summary>Paste a search string to edit it</summary>

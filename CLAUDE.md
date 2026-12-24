@@ -21,7 +21,8 @@ Test steps: see TESTING.md.
 - Free, no sign-up, no cookies, no ads. Don't add new outside scripts or services without asking. The only outside script is GoatCounter (visitor stats).
 - No AI credit on the site or in the README (commit history already shows it).
 - Keep the credits (PokéAPI, LeekDuck/ScrapedDuck, PvPoke) and the "fan-made, not affiliated" line in the footer and README.
-- Battle League: has its own page (`guides/battle-league.html`), linked from the top of the main page; shows every ranked Pokémon unless a rank range is typed; fully automatic with no manual review step.
+- Battle League: has its own page (`guides/battle-league.html`), shows every ranked Pokémon unless a rank range is typed; fully automatic with no manual review step.
+- **Main page or own page?** The main page is only for building a search. A major feature (raid counters, trade list, Battle League, events, how search works) gets its own page and a link in the `.pages` menu at the top. "Jump to" is only for sections further down the main page. Don't add the smaller guides to the menu: they're in the footer.
 - New features get GoatCounter events through `track()`, named like the existing ones (e.g. `open-…`, `copy-…`). Record what kind of thing was used, never the full search text.
 - When features change, update the Features list in README.md.
 
@@ -43,7 +44,7 @@ There is no build step. The files in the repo are the site.
 
 ### index.html, top to bottom
 
-Page sections (by id): title (scrolls away), pinned header (output box, Copy, mode buttons, Clear all, Share link, "Add to my search"), Jump to row, `presets-sec` (ready-made), `added-sec` (your added terms), `lists` (the tap-to-pick terms, drawn by code), `ranges-sec` (Pokémon name, number ranges, tag, move name; open by default), `saved-sec`, `trade-link` and `league-link` (links to those pages), `paste-sec`, footer.
+Page sections (by id): title (scrolls away), pinned header (output box, Copy, mode buttons, Clear all, Share link, "Add to my search"), `.pages` menu, Jump to row, `presets-sec` (ready-made), `ranges-sec` (Pokémon name, number ranges, tag, move name; open by default), `added-sec` (your added terms), `lists` (the tap-to-pick terms, drawn by code), `saved-sec`, `paste-sec`, footer.
 
 The code is split into commented blocks, in this order:
 
@@ -97,7 +98,7 @@ One line per Pokémon in Pokédex order: `[name, forms, family id]`. Position in
 
 ### Guide pages
 
-- A new guide needs adding to `sitemap.xml`, the footer list in `index.html`, README.md, the "More guides" list on each guide, and the list in `scripts/update-events.mjs`.
+- A new guide needs adding to (as well as the `.pages` menu, if it's a major feature) `sitemap.xml`, the footer list in `index.html`, README.md, the "More guides" list on each guide, and the list in `scripts/update-events.mjs`.
 - On every guide except raid counters, each search appears three times on its card: shown, in `data-copy`, and encoded in the "Open in builder" link. Change all three.
 - `guides/raid-counters.html` has a type picker (`guides/raid-picker.js`). It takes this week's bosses from `data/events.json`, and its type match-ups from `guides/type-chart.js`, which `scripts/update-events.mjs` also uses. Links like `raid-counters.html#fire,flying` or `#ice,steel,max,best,sturdy` fill it in.
 - **Max Battle searches** (`maxSearch()` in `guides/type-chart.js`): the game can't search by Max move type, so Dynamax goes by fast move and Gigantamax goes by name. Matt tested this in the game in Dec 2026. The full list of other Dynamax bosses isn't in our source, so people pick the types and tick "Max Battle".
