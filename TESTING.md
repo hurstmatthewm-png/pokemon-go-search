@@ -174,10 +174,11 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 - [ ] Type a misspelling (e.g. "pikachoo"): it offers "Pikachu".
 - [ ] Share list opens the share sheet. The link opens the same list.
 
-**Battle League**
-- [ ] Open the section. Each live league shows with its end time, rules and a search. There's no "out of date" warning.
+**Battle League** (its own page: `guides/battle-league.html`)
+- [ ] "Battle League" near the top of the main page opens it. An old link (the main page address with `#pvp-sec` on the end) does too.
+- [ ] Each live league shows with its end time, rules and a search. There's no "out of date" warning.
 - [ ] Type a rank range (e.g. 1 to 20): the search shortens. Copy, then paste it into the game.
-- [ ] "Open in builder" loads it at the top.
+- [ ] "Open in builder" loads it on the main page. With a search already there, "Add to my search" joins the two.
 
 **Home screen and offline**
 - [ ] Open the site from the home screen icon: it opens full screen, without Safari's bars.
@@ -217,4 +218,4 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 If `scripts/update-pvp-data.mjs` or the workflow changed:
 - [ ] GitHub > Actions > "Battle League data and site" > Run workflow. The run goes green.
 - [ ] The run's log lists the live leagues and ranking lists.
-- [ ] The site's Battle League section says "Checked less than an hour ago".
+- [ ] The Battle League page says "Checked less than an hour ago".

@@ -21,7 +21,7 @@ Test steps: see TESTING.md.
 - Free, no sign-up, no cookies, no ads. Don't add new outside scripts or services without asking. The only outside script is GoatCounter (visitor stats).
 - No AI credit on the site or in the README (commit history already shows it).
 - Keep the credits (PokéAPI, LeekDuck/ScrapedDuck, PvPoke) and the "fan-made, not affiliated" line in the footer and README.
-- Battle League: sits under the link to the trade list builder; shows every ranked Pokémon unless a rank range is typed; fully automatic with no manual review step.
+- Battle League: has its own page (`guides/battle-league.html`), linked from the top of the main page; shows every ranked Pokémon unless a rank range is typed; fully automatic with no manual review step.
 - New features get GoatCounter events through `track()`, named like the existing ones (e.g. `open-…`, `copy-…`). Record what kind of thing was used, never the full search text.
 - When features change, update the Features list in README.md.
 
@@ -37,13 +37,13 @@ There is no build step. The files in the repo are the site.
 | `scripts/update-pvp-data.mjs` | Fetches the league calendar and rankings and writes `data/pvp.json`. |
 | `.github/workflows/pvp-data.yml` | Runs the script every 6 hours **and publishes the site**. |
 | `scripts/update-events.mjs` | Makes `guides/events.html` (this week's event searches) and `data/events.json`. |
-| `guides/*.html` | Seven guide pages, mainly for people arriving from Google. Plain pages sharing `guides/guides.css` and `guides/guides.js` (Copy buttons and stats). Linked from the footer of `index.html`. |
+| `guides/*.html` | Eight guide pages, mainly for people arriving from Google. Plain pages sharing `guides/guides.css` and `guides/guides.js` (Copy buttons and stats). Linked from the footer of `index.html`. |
 | `sw.js` | Offline copy of the site ("service worker"). |
 | `manifest.webmanifest`, icons, `og-image.png`, `sitemap.xml` | Home screen install, link previews and search engines. |
 
 ### index.html, top to bottom
 
-Page sections (by id): title (scrolls away), pinned header (output box, Copy, mode buttons, Clear all, Share link, "Add to my search"), Jump to row, `presets-sec` (ready-made), `added-sec` (your added terms), `lists` (the tap-to-pick terms, drawn by code), `ranges-sec` (Pokémon name, number ranges, tag, move name; open by default), `saved-sec`, `trade-link` (link to the trade page), `pvp-sec`, `paste-sec`, footer.
+Page sections (by id): title (scrolls away), pinned header (output box, Copy, mode buttons, Clear all, Share link, "Add to my search"), Jump to row, `presets-sec` (ready-made), `added-sec` (your added terms), `lists` (the tap-to-pick terms, drawn by code), `ranges-sec` (Pokémon name, number ranges, tag, move name; open by default), `saved-sec`, `trade-link` and `league-link` (links to those pages), `paste-sec`, footer.
 
 The code is split into commented blocks, in this order:
 
@@ -58,7 +58,7 @@ The code is split into commented blocks, in this order:
 8. **Saved searches**, **remember last search** and **share link** (`#s=` in the web address).
    **Shared messages contain only the search, plus the link. Never add words to them:** Matt wants friends to be able to copy the message and paste it straight into the game. (iMessage sends the link as a separate message. Some other apps join the two.) This also goes for Share list and the raid counters page. `offerFriend()` shows the "Tell a friend" bar after a copy, once per visit, and never again once it's used or closed.
 9. **Trade list builder**: moved to `guides/trading.html` in Dec 2026 (see Guide pages). A few lines at the top of `index.html` pass old `#t=` links on to it. Keep them.
-10. **Battle League** (self-contained block). Reads `data/pvp.json` when the section is opened. Warns if the data is over 2 days old.
+10. **Battle League**: moved to `guides/battle-league.html` in Dec 2026 (see Guide pages). The lines at the top of `index.html` that pass on old links cover `#pvp-sec` too.
 11. Paste, Jump to, usage stats, feedback link, start-up, and registering `sw.js`.
 
 ### Feedback form
@@ -70,7 +70,7 @@ The footer's feedback button opens a Google Form owned by Matt, with the current
 Don't rename or change the format of these, or people lose their saved searches and old links stop working. If a format must change, read the old format too (the trade list already does this for an older layout).
 
 - Phone storage: `pgs-saved` (saved searches, up to 50), `pgs-last` (last search), `pgs-tradelist` (trade list), `pgs-trade-allshiny` ("All shiny" is on), `pgs-friend-done` (don't show "Tell a friend" again). `pgs-pvp-top` is an old setting that the page now deletes.
-- Links: `#s=<search string>` (main page), `#add=<search string>` (from the trade page: joins the search already there) and `guides/trading.html#t=voltorb~hisui,vulpix~alola,flamigo` (name, then `~` and forms joined with `+`; `shiny` goes last, as in `vulpix~alola+shiny` or `groudon~shiny`). Trade links shared before the move start at the main page instead.
+- Links: `#s=<search string>` (main page), `#add=<search string>` (from the trade and Battle League pages: joins the search already there) and `guides/trading.html#t=voltorb~hisui,vulpix~alola,flamigo` (name, then `~` and forms joined with `+`; `shiny` goes last, as in `vulpix~alola+shiny` or `groudon~shiny`). Trade links shared before the move start at the main page instead.
 
 ### pokemon-data.js
 
@@ -104,11 +104,11 @@ One line per Pokémon in Pokédex order: `[name, forms, family id]`. Position in
 - **Trade list builder** (`guides/trade-builder.js` and `guides/trade-builder.css`, at the top of `guides/trading.html`). Uses names, but switches to the Pokédex number if a name would also match a different family (e.g. `mew` also finds Mewtwo) or has spaces or punctuation. `readPaste()` reads names, numbers, ranges and whole search strings (including the ones this builder makes), and must always say what it left out. Each Pokémon can be set to shiny only, which adds `&shiny` if the whole list is shiny. When Pokémon differ, each gets its own rule: `&!vulpix,alola` or `&!groudon,shiny` ("not a Groudon, or shiny"). **Never name a Pokémon a second time without the `!`** (the old `&shiny,flamigo` style): Matt found in the game that evolutions from "Show Evolutionary Line" then go missing (Dec 2026). He also confirmed that `vulpix&!vulpix,alola` keeps regular Ninetales out. Old-style searches can still be pasted in. Costumes and backgrounds are left out on purpose, to keep it simple. Its `KNOWN` list of search words is copied from `GROUPS` in `index.html`, so add new words to both.
 - **Search guide** (`guides/search-syntax.html`, with its own `.css` and `.js`): explains the symbols and lists every known term. Matt wants it as accurate as possible, so check a change against at least two sources or in the game, and update its "last checked" date. When adding a term to `GROUPS`, add it here too. Matt confirmed in the game (Dec 2026): `!4attack` doesn't work, `!@3move` finds a second charged move, `event`, `evolvemega` and `buddy` (no number) find nothing, `@counter` acts as `count` (`@1counter` is no better: about 800 of his 1,200), `@4` finds everything, `!mega1` leaves out Pokémon that can't Mega Evolve, `remotetrade` does nothing in the friends list, and `@fire` works the same with "Show Evolutionary Line" on or off (Bulbapedia says otherwise).
 - `guides/trading.html` states the guaranteed lucky trade rules (catch year and limit). These have changed every New Year, so check them each December, along with "Lucky trade fodder" in the ready-made searches.
-- `index.html#pvp-sec` opens the Battle League section. The guides link to it.
+- **Battle League** (`guides/battle-league.html`, with its own `.css` and `.js`). Reads `data/pvp.json` when the page opens. Warns if the data is over 2 days old. "Add to my search" only shows if there's a search on the main page to add to.
 
 ## Traps and gotchas
 
-1. **Bump the offline copy's version.** `sw.js` has `const CACHE = "pgs-vN"`. Phones keep `pokemon-data.js`, icons and the manifest from the offline copy until that changes. Add 1 to it in every change that touches `index.html`, `pokemon-data.js`, `guides/guides.css`, `guides/guides.js`, `guides/type-chart.js`, `guides/raid-picker.js`, `guides/trade-builder.js`, `guides/trade-builder.css`, `guides/search-syntax.css`, `guides/search-syntax.js`, an icon or the manifest. If the page needs a new file to work offline, add it to `FILES`.
+1. **Bump the offline copy's version.** `sw.js` has `const CACHE = "pgs-vN"`. Phones keep `pokemon-data.js`, icons and the manifest from the offline copy until that changes. Add 1 to it in every change that touches `index.html`, `pokemon-data.js`, `guides/guides.css`, `guides/guides.js`, `guides/type-chart.js`, `guides/raid-picker.js`, `guides/trade-builder.js`, `guides/trade-builder.css`, `guides/search-syntax.css`, `guides/search-syntax.js`, `guides/battle-league.css`, `guides/battle-league.js`, an icon or the manifest. If the page needs a new file to work offline, add it to `FILES`.
 2. **A robot also saves to main.** The workflow commits `data/pvp.json`, `data/events.json` and `guides/events.html` whenever leagues, rankings or events change. Always start from the latest main, and fetch and rebase before pushing. Never edit `data/pvp.json` by hand: use `--add-week` or the script. The `checked` times in the repo's copy can look days old. That's normal, because the robot only commits when real data changes, while the published copy carries the fresh times.
 3. **The workflow is the publisher.** GitHub Pages is set to publish from GitHub Actions, not from the branch. If the workflow breaks (even a typo in the `.yml`), the site stops updating. The 20-second pause before publishing is there for a known GitHub fault, so leave it in. If a run says "in progress deployment", check **Settings > Pages > Source** is set to GitHub Actions: if it's on "Deploy from a branch", the site publishes twice and the two clash. Everything except `.git`, `.github`, `scripts` and `_site` gets published, including these notes.
 4. **iPhone zoom and sideways shift.** All text boxes must stay at 16px or larger (`input,textarea,select{font-size:16px!important}`), or Safari zooms in when they're tapped. Matt approved `maximum-scale=1` in the viewport tag in Nov 2026 after testing, but a later commit dropped it by accident. Check with Matt before changing the viewport tag. Don't remove the "snap back to the left edge" code (`focusout`).
