@@ -43,14 +43,14 @@ There is no build step. The files in the repo are the site.
 
 ### index.html, top to bottom
 
-Page sections (by id): title (scrolls away), pinned header (output box, Copy, mode buttons, Clear all, Share link, "Add to my search"), Jump to row, `presets-sec` (ready-made), `added-sec` (your added terms), `lists` (the tap-to-pick terms, drawn by code), `ranges-sec` (number ranges, tag, move name; open by default), `saved-sec`, `trade-link` (link to the trade page), `pvp-sec`, `paste-sec`, footer.
+Page sections (by id): title (scrolls away), pinned header (output box, Copy, mode buttons, Clear all, Share link, "Add to my search"), Jump to row, `presets-sec` (ready-made), `added-sec` (your added terms), `lists` (the tap-to-pick terms, drawn by code), `ranges-sec` (Pokémon name, number ranges, tag, move name; open by default), `saved-sec`, `trade-link` (link to the trade page), `pvp-sec`, `paste-sec`, footer.
 
 The code is split into commented blocks, in this order:
 
 1. **Builder core.** `GROUPS` lists every tappable term and its label. `state` (term → must/any/ex) and `order` hold what's picked. `build()` turns them into the string. `render()` updates the screen. After "Clear all", `undoClear` holds the old picks and the button says "Undo" until something new is picked.
    The game ignores `!` on the Attack, Defense and HP bars, so `build()` writes the other bars instead (`!4attack` becomes `0-3attack`), and `loadString()` turns that back into the red button.
 2. **Plain-English line.** `describe()` and `explain()` produce the "Finds: …" text. `tipFor()` shows one short warning under it when the game won't do what the search seems to say. Keep tips few and certain.
-3. **Ranges, tag and move.** `rangeTerm()` makes `cp1400-1500`, `cp2000-`, `cp-1500` and so on. Custom terms go to "Your added terms" via `addCustom()`.
+3. **Name box, ranges, tag and move.** The name box uses the name, or the Pokédex number when the name would also find another family or has punctuation (same rule as the trade list builder). `rangeTerm()` makes `cp1400-1500`, `cp2000-`, `cp-1500` and so on. Custom terms go to "Your added terms" via `addCustom()`.
 4. **Shared helpers.** `track()` sends a GoatCounter event. `store()` and `recall()` read and write the phone's storage.
 5. **`loadString()`.** Turns any search string back into picked terms (used by Paste, presets, saved searches, share links and "Open in builder"). Only one "any of" group fits the builder, so extra comma groups are kept whole as added terms. So is a group containing a term that's also used on its own (`4*,shiny&shiny`), and `!shiny` is kept as an added term if `shiny` is also wanted. That way joining two searches never changes what they mean.
 6. **Stacking.** `useSearch()` replaces the search, or joins with `&` when "Add to my search" is on.

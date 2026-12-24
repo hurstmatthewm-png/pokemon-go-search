@@ -12,13 +12,14 @@ Build Pokémon GO search strings by tapping instead of typing. Pick what you wan
 - Undo if you tap Clear all by mistake
 - Raid and Max Battle counters: pick one of this week's bosses, or any types, and get a search for what beats it
 - Raid helpers: find Pokémon that are strong against, or weak to, any type
+- Add a Pokémon by name, with suggestions as you type and help with spelling
 - Number ranges for CP, HP, distance, age and Pokédex number
 - Custom tags and move names
 - One-tap copy
 - Ready-made searches: transfer junk, duplicates, hundos, nundos, Great/Ultra League candidates, lucky trade fodder and more
 - Save your own searches with a name (stored on your device, no account)
 - Stack searches: turn on “Add to my search” at the top, and ready-made searches, saved searches, “Open in builder” and Paste add to what's already in the builder instead of replacing it (e.g. a Battle League ranking plus the Great League IV shape)
-- “Jump to” buttons for Ready-made, Saved, Battle League and Paste, plus links to the trade list and this week’s events
+- “Jump to” buttons for Pokémon name, Ready-made, Saved, Battle League and Paste, plus links to the trade list and this week’s events
 - Picks up where you left off
 - Share a search, or the site itself, with a friend
 - Paste in any search string to edit it
