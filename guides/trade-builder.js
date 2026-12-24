@@ -375,6 +375,9 @@
   function readHash(){
     var m=location.hash.match(/^#t=(.*)$/);if(!m)return;
     try{loadShared(decodeURIComponent(m[1]));}catch(e){}
+    // The list is saved now, so take it out of the address. Otherwise a refresh, or coming back from the
+    // main builder, would load the shared list again and lose any changes.
+    try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}
   }
 
   // One Pokémon per line: a text box drops line breaks, which would run the names together

@@ -130,6 +130,7 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 - [ ] On the main page, both "Trade list" near the top and the "Trade list builder" box open it.
 - [ ] A trade list made before the move is still there.
 - [ ] An old link (the main page address with `#t=voltorb~hisui,vulpix~alola` on the end) opens the trade page with that list.
+- [ ] Open a shared list, add a Pokémon, then refresh: the added one is still there.
 - [ ] With a search already in the main builder, "Add to my search" on the trade page joins the two. "Open in builder" replaces it.
 - [ ] Type "voltor": suggestions appear. Pick Voltorb, then tap Hisuian.
 - [ ] Tap ✨ Shiny on one Pokémon, copy, and paste it into the game: that one only shows shinies, the rest show both.
