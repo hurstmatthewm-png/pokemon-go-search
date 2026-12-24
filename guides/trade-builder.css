@@ -15,10 +15,13 @@
 #trade .tl-msg button{margin:4px 4px 0 0}
 #trade .fchip.on{background:var(--blue);border-color:var(--blue);color:#fff}
 #trade .del{min-width:36px;padding:5px;color:var(--del)}
-.tl-all{margin:0 0 8px}
+.tl-all{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
 .tl-list{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
 .tl-item{display:flex;flex-direction:column;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
-.tl-top{display:flex;align-items:center;gap:8px}
+.tl-top{display:flex;align-items:center;gap:6px}
+#trade .tl-top .fchip{flex:none;padding:5px 10px}
+#trade .more{border-style:dashed;color:var(--muted)}
+.tl-item .nm small{white-space:nowrap}
 .tl-item .nm{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}
 .tl-item .nm small{display:inline-block;font-weight:400;color:var(--muted);margin-left:4px}
 .tl-item .bad{display:block;font-weight:400;font-size:13px;color:var(--del)}
@@ -27,3 +30,4 @@
 .tl-btns{display:flex;gap:6px;flex-wrap:wrap}
 #trade .tl-btns button{padding:8px 14px}
 #trade .tl-btns .second{background:transparent;color:var(--link);border:1px solid var(--line)}
+@media (max-width:374px){#trade .tl-top{flex-wrap:wrap}#trade .tl-item .nm{flex-basis:100%}}
