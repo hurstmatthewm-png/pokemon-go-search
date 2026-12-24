@@ -27,14 +27,14 @@
   <nav><a href="../">← Pokémon GO Search Builder</a></nav>
   <main>
     <h1>Pokémon GO trade list builder</h1>
-    <p>Add the Pokémon in a trade, pick shiny or a regional form for each, and get one search for the whole list. It works for Reddit trade posts too: paste the names in.</p>
+    <p>Add the Pokémon in a trade, pick shiny or a regional form for each, and get one search for the whole list. Tap More for costumes, backgrounds, Gigantamax and size. It works for Reddit trade posts too: paste the names in.</p>
     <div class="card" id="trade" hidden>
       <div class="tl-row">
         <input id="tl-name" placeholder="Name, number, or paste a list" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="8000" aria-label="Pokémon name or number">
         <button id="tl-add" type="button">Add</button>
         <div class="tl-sug" id="tl-sug" role="listbox"></div>
       </div>
-      <div class="tl-all"><button class="fchip" id="tl-all" type="button" aria-pressed="false">✨ All shiny</button></div>
+      <div class="tl-all"><button class="fchip" id="tl-all" type="button" aria-pressed="false">✨ All shiny</button><button class="fchip" id="tl-can" type="button" aria-pressed="false">Only ones I can trade</button></div>
       <div class="tl-msg" id="tl-msg" aria-live="polite"></div>
       <div class="tl-list" id="tl-list"></div>
       <div class="tl-warn" id="tl-warn"></div>
@@ -43,9 +43,11 @@
     </div>
     <noscript><p>The trade list builder needs JavaScript turned on. The searches below work without it.</p></noscript>
     <ul class="small">
-      <li>Paste a whole list like “shiny groudon, hisuian voltorb, 973”, a range like “1-9”, or a search string.</li>
+      <li>Paste a whole list like “shiny groudon, costume pikachu, 973”, a range like “1-9”, or a search string.</li>
       <li>To see evolutions too, tick “Show Evolutionary Line” in the game after pasting. That works for names, but not for the few Pokémon that use a Pokédex number, such as Mew and Mr. Mime.</li>
-      <li>Tap “Open in builder” to add extras like <code>!traded</code>.</li>
+      <li>“Only ones I can trade” leaves out Shadow Pokémon and any that have been traded before.</li>
+      <li>The game can’t search for one particular costume or background, so check those by eye.</li>
+      <li>Tap “Open in builder” to add anything else.</li>
     </ul>
     <h2>Ready-made trade searches</h2>
     <p>These searches find Pokémon that are worth trading. Each one leaves out Pokémon that have already been traded, because a Pokémon can only be traded once.</p>
