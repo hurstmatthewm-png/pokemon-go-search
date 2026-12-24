@@ -93,7 +93,6 @@
     <ul>
       <li><b>Name each Pokémon once.</b> If you repeat a name in a second box, as in <code>snorlax,pikachu&amp;shiny,pikachu</code>, its evolutions can go missing. The trick above avoids that.</li>
       <li><b>Rules cover the whole family.</b> With the box ticked, <code>vulpix&amp;!vulpix,alola</code> finds Alolan Vulpix and Alolan Ninetales, and leaves out the regular ones.</li>
-      <li><b>Untick it for move searches.</b> Players report that searches with <code>@</code> find nothing while it’s on.</li>
     </ul>
 
     <h2 id="traps">Common mistakes</h2>
@@ -114,12 +113,12 @@
     <h3>Moves that clash with something else</h3>
     <ul>
       <li><code>@psychic</code> finds every Psychic-type move. For the move called Psychic, use <code>@psychi&amp;!@psychic fangs</code>.</li>
-      <li>Players report that <code>@counter</code> doesn’t work, because the game reads it as <code>count</code>.</li>
+      <li><code>@counter</code> doesn’t find the move Counter. The game reads it as <code>count</code>, and shows every Pokémon you have two or more of.</li>
     </ul>
     <h3>Search words in another language</h3>
     <p>The words on this page are for the game in English. Symbols and numbers work in every language.</p>
     <h3>Words that don’t work</h3>
-    <p>You may see these on other sites: <code>event</code> (use <code>costume</code>), <code>evolvemega</code> (use <code>megaevolve</code>), <code>baby</code> (now <code>eggsonly</code>) and <code>withitem</code> (now <code>item</code>). There’s also no word for wild catches. The closest is to leave out everything else:</p>
+    <p>You may see these on other sites: <code>event</code> (use <code>costume</code>), <code>evolvemega</code> (use <code>megaevolve</code>), <code>baby</code> (now <code>eggsonly</code>), <code>withitem</code> (now <code>item</code>), <code>buddy</code> with no number (use <code>buddy1-</code>) and <code>@4</code> (it shows everything). There’s also no word for wild catches. The closest is to leave out everything else:</p>
     <div class="card">
       <h3>Caught in the wild</h3>
       <p>For Pokémon caught since late October 2020.</p>
@@ -128,7 +127,7 @@
     </div>
 
     <h2 id="glossary">Glossary: every search term</h2>
-    <p>Every term we know of, last checked on 24 December 2026. Tap one to copy it. Swap in your own names, numbers, types, moves and tags.</p>
+    <p>Every term we know of, last checked on 25 December 2026. Tap one to copy it. Swap in your own names, numbers, types, moves and tags.</p>
     <div id="finder" hidden>
       <input type="search" id="find" placeholder="Find a term, e.g. candy" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Find a term in the glossary">
       <p class="small" id="find-note" aria-live="polite"></p>
@@ -310,7 +309,7 @@
       </section>
       <section class="terms" id="mega">
         <h3>Mega Evolution</h3>
-        <p class="small">Players report that <code>!mega1</code> only looks at Pokémon that can Mega Evolve, not everything else.</p>
+        <p class="small"><b>Take care with <code>!</code> here.</b> <code>!mega1</code> only shows Pokémon that can Mega Evolve, so everything else goes missing too.</p>
         <ul>
         <li><button type="button" class="term" data-term="megaevolve">megaevolve</button><span>Can Mega Evolve now: you have enough Mega or Primal Energy.</span></li>
         <li><button type="button" class="term" data-term="mega0">mega0</button><span>Can Mega Evolve, but hasn’t yet.</span></li>
@@ -345,7 +344,6 @@
         <li><button type="button" class="term" data-term="@weather">@weather</button><span>Knows a move boosted by your weather right now.</span></li>
         <li><button type="button" class="term" data-term="!@3move">!@3move</button><span>Has a second charged move unlocked.</span></li>
         <li><button type="button" class="term" data-term="@3move">@3move</button><span>Doesn’t have a second charged move yet.</span></li>
-        <li><button type="button" class="term" data-term="@4">@4</button><span>Listed by some players for a Mega’s extra charged move. In one test it found every Pokémon. <span class="doubt">may not work</span></span></li>
         <li><button type="button" class="term" data-term="adventureeffect">adventureeffect</button><span>Has a move with an Adventure Effect. No <code>@</code> on this one.</span></li>
         </ul>
       </section>
@@ -368,7 +366,7 @@
         <li><button type="button" class="term" data-term="giftable">giftable</button><span>Friends you can send a Gift to now.</span></li>
         <li><button type="button" class="term" data-term="interactable">interactable</button><span>Friends you haven’t interacted with today.</span></li>
         <li><button type="button" class="term" data-term="friendlevel4">friendlevel4</button><span>Friendship level: 0 none yet, 1 Good, 2 Great, 3 Ultra, 4 Best, 5 Forever. Ranges such as <code>friendlevel2-3</code> work.</span></li>
-        <li><button type="button" class="term" data-term="remotetrade">remotetrade</button><span>Friends you have a Remote Trade available with. Only one of our sources lists it. <span class="doubt">may not work</span></span></li>
+        <li><button type="button" class="term" data-term="remotetrade">remotetrade</button><span>Friends you have a Remote Trade available with. Only one of our sources lists it, and it did nothing when we tried it. <span class="doubt">may not work</span></span></li>
     </ul></section>
     <h3>Pokédex</h3>
     <p>Pokédex search is much simpler. You can use one thing at a time: a name, a number or a type.</p>
@@ -394,6 +392,6 @@
     <h2>Where this comes from</h2>
     <p class="small">Checked against the <a href="https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/">official help page</a>, <a href="https://leidwesen.github.io/SearchPhrases">Leidwesen’s search phrases</a>, <a href="https://db.pokemongohub.net/tools/search-strings">Pokémon GO Hub</a>, <a href="https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Box_(GO)">Bulbapedia</a>, <a href="https://www.serebii.net/pokemongo/pokemonsearch.shtml">Serebii</a> and <a href="https://github.com/spence-com-au/pogo-utils/issues/1606">pogo-utils’ in-game tests</a>, plus our own tests in the game. The game changes now and then. Spotted something wrong? <a href="https://docs.google.com/forms/d/e/1FAIpQLSdbSjPO5dfHYTytftULUOI_P3jv6bTXr6JgxvUE7cU_bfreqQ/viewform">Tell us</a>.</p>
   </main>
-  <footer>Fan-made tool. Not affiliated with or endorsed by Niantic, Nintendo or The Pokémon Company. Pokémon and Pokémon GO are trademarks of their respective owners. Last updated 24 December 2026.</footer>
+  <footer>Fan-made tool. Not affiliated with or endorsed by Niantic, Nintendo or The Pokémon Company. Pokémon and Pokémon GO are trademarks of their respective owners. Last updated 25 December 2026.</footer>
 </body>
 </html>
