@@ -124,6 +124,15 @@ passOnTradeLink();
   .brow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
   .brow label{flex:0 0 100px;font-weight:600;font-size:14px}
   .brow input,.brow select{width:76px;padding:7px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+  .name-row{position:relative}
+  .sug{position:absolute;left:0;right:0;top:100%;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.15);overflow:hidden}
+  .sug:empty{display:none}
+  .sug button{display:block;width:100%;text-align:left;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:11px 12px;background:transparent}
+  .sug button:last-child{border-bottom:0}
+  .sug small{color:var(--muted);margin-left:6px}
+  .name-msg{font-size:13px;color:var(--muted)}
+  .name-msg:empty{display:none}
+  .name-msg button{padding:5px 10px;margin:4px 4px 0 0;font-size:13px}
   .brow input.wide{width:auto;flex:1 1 120px}
   .addwrap{display:inline-flex;align-items:center;gap:2px}
   .del{padding:4px 8px;border-radius:999px;font-size:12px;color:var(--ex)}
@@ -193,6 +202,7 @@ passOnTradeLink();
   <p class="hint how">Pick a mode at the top, then tap terms below. Tap a term again to remove it. Search words are in English; symbols and numbers (like <code>4*</code> or <code>!</code>) work in any game language. New to this? See <a href="guides/search-syntax.html">how search works</a>.</p>
   <nav class="jump" aria-label="Jump to a section">
     <span>Jump to:</span>
+    <button type="button" class="fchip" data-jump="ranges-sec">Pokémon name</button>
     <button type="button" class="fchip" data-jump="presets-sec">Ready-made</button>
     <button type="button" class="fchip" data-jump="saved-sec">Saved</button>
     <button type="button" class="fchip" data-jump="pvp-sec">Battle League</button>
@@ -233,8 +243,10 @@ passOnTradeLink();
   <div id="lists"></div>
 
   <details class="sec" id="ranges-sec" open>
-    <summary>Number ranges, tags &amp; move names</summary>
+    <summary>Pokémon names, numbers, tags &amp; moves</summary>
     <div class="builder">
+      <div class="brow name-row"><label for="name">Pokémon</label><input id="name" class="wide" placeholder="e.g. pikachu" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60"><button id="name-add" type="button">Add</button><div class="sug" id="name-sug" role="listbox"></div></div>
+      <div class="name-msg" id="name-msg" aria-live="polite"></div>
       <div class="brow"><label>CP</label><input id="cp-min" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="min"><span>to</span><input id="cp-max" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="max"><button data-add="cp">Add</button></div>
       <div class="brow"><label>HP</label><input id="hp-min" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="min"><span>to</span><input id="hp-max" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="max"><button data-add="hp">Add</button></div>
       <div class="brow"><label>Distance (km)</label><input id="distance-min" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="min"><span>to</span><input id="distance-max" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="max"><button data-add="distance">Add</button></div>
@@ -307,7 +319,7 @@ const GROUPS=[
  {name:"Region",terms:["kanto","johto","hoenn","sinnoh","unova","kalos","alola","galar","hisui","paldea"].map(t=>[t])},
  {name:"Special forms & variants",terms:[
    ["shiny"],["lucky"],["shadow"],["purified"],["costume","event costumes"],
-   ["dynamax"],["gigantamax"],["fusion","can fuse / fused"],
+   ["dynamax"],["gigantamax"],["maxmove1-","can join Max Battles"],["fusion","can fuse / fused"],
    ["background","any special background"],["locationbackground","location background"],["specialbackground","special background"]]},
  {name:"Rarity",terms:[["legendary"],["mythical"],["ultra beasts"]]},
  {name:"Evolution",terms:[
@@ -316,7 +328,7 @@ const GROUPS=[
    ["megaevolve","can Mega Evolve"],["mega1","Mega level 1"],["mega2","Mega level 2"],["mega3","Mega level 3"],["mega4","Mega level 4"]]},
  {name:"Status",terms:[
    ["favorite"],["defender","in a gym"],["traded"],["hatched"],["eggsonly","only from eggs"],
-   ["hypertraining","being hyper trained now"],["#","has any tag"],["buddy1-","has ever been your buddy"]]},
+   ["hypertraining","being hyper trained now"],["candyxl","powered up past level 40"],["#","has any tag"],["buddy1-","has ever been your buddy"]]},
  {name:"Where caught",terms:[
    ["raid"],["megaraid","Mega raid"],["remoteraid","remote raid"],["exraid","EX raid"],["research","research reward"],
    ["gbl","GO Battle League"],["rocket","Team GO Rocket"],["snapshot","photobomb"],["party","in a Party"]]},
@@ -333,7 +345,8 @@ const GROUPS=[
  {name:"Buddy level",terms:r(0,5).map(n=>["buddy"+n,["never your buddy","was your buddy, no level yet","Good","Great","Ultra","Best"][n]])},
  {name:"Buddy distance per candy",terms:[1,3,5,20].map(n=>["candykm"+n,n+" km"])},
  {name:"Year caught",terms:r(2016,new Date().getFullYear()).map(y=>["year"+y])},
- {name:"Moves – special",terms:[["@weather","weather-boosted move"],["@special","legacy / exclusive move"],["adventureeffect","has an Adventure Effect"]]},
+ {name:"Moves – special",terms:[["@weather","weather-boosted move"],["@special","legacy / exclusive move"],["adventureeffect","has an Adventure Effect"],["@3move","no second charged move yet"]],
+  note:"Exclude @3move to find Pokémon that do have a second charged move."},
  {name:"Moves – any move of type",terms:TYPES.map(t=>["@"+t])},
  {name:"Moves – fast move type",terms:TYPES.map(t=>["@1"+t])},
  {name:"Moves – charged move type",terms:TYPES.map(t=>["@2"+t])},
@@ -429,6 +442,7 @@ function barRange(x){
 // Terms without a button that people may paste
 const MORE={ultrabeast:"Ultra Beast",favourite:"favorite",candyxl:"powered up past level 40",languagetag:"has a language tag",
   profilebackground:"background you can show on your profile",primalraid:"from a Primal Raid",count:"you have 2 or more"};
+function DEX_LIST(){return window.PGS_DEX||[];}
 function describe(t){
   let m;
   if((m=t.match(/^([0-4])\*$/)))return m[1]+"★ "+STAR_PCT[+m[1]].replace(/ \(.*/,"");
@@ -442,6 +456,7 @@ function describe(t){
   if((m=t.match(/^countcandy([\d-]+)$/)))return rng(m[1])+" candy";
   if((m=t.match(/^year(\d{4})$/)))return "caught in "+m[1];
   if((m=t.match(/^year([\d-]+)$/)))return "caught in "+rng(m[1]);
+  if(/^\d+$/.test(t)&&DEX_LIST()[t-1])return DEX_LIST()[t-1][0]+" (#"+t+")";
   if((m=t.match(/^[\d-]+$/)))return "Pokédex #"+rng(t);
   if((m=t.match(/^@([123])(\w+)$/))&&TYPES.includes(m[2]))return ["","fast","charged","second charged"][+m[1]]+" move is "+cap(m[2]);
   if((m=t.match(/^@(\w+)$/))&&TYPES.includes(m[1]))return "has a "+cap(m[1])+" move";
@@ -495,7 +510,15 @@ function tipFor(str){
     return hit+" only hides Pokémon that match all of those. To hide each one, use "+hit.replace(/,/g,"&")+".";
   if(terms.some(t=>/^!mega[\d-]*$/.test(t)))return "Excluding a Mega level also hides every Pokémon that can’t Mega Evolve.";
   if(bare.some(t=>t==="exraid"||t==="primalraid"))return "Players report that "+bare.find(t=>t==="exraid"||t==="primalraid")+" finds nothing.";
-  const dex=window.PGS_DEX||[];
+  const dex=DEX_LIST();
+  // Two different Pokémon that both have to match, e.g. pikachu&eevee
+  const mons=[];
+  parts.forEach(p=>{const i=/^\d+$/.test(p)?+p-1:dex.findIndex(d=>d[0].toLowerCase()===p);if(dex[i]&&!mons.includes(i))mons.push(i);});
+  for(const a of mons)for(const b of mons){
+    if(a>=b)continue;
+    const x=dex[a][0].toLowerCase(),y=dex[b][0].toLowerCase();
+    if(x.indexOf(y)!==0&&y.indexOf(x)!==0)return "No Pokémon is both "+dex[a][0]+" and "+dex[b][0]+". Add them with “Any of” to find either one.";
+  }
   for(const t of bare){
     if(!/[a-z]/.test(t)||/^[@#<>+]/.test(t)||LABEL_OF.hasOwnProperty(t))continue;
     const i=dex.findIndex(d=>d[0].toLowerCase()===t);
@@ -539,6 +562,82 @@ function rangeTerm(prefix,min,max){
   if(min!==""&&max!=="")return min===max?prefix+min:prefix+min+"-"+max;
   return min!==""?prefix+min+"-":prefix+"-"+max;
 }
+// Pokémon name box. Uses the name, or the Pokédex number if the name would also find a different family
+// (mew finds Mewtwo) or has spaces or punctuation. The trade list builder follows the same rule.
+(function(){
+  var inp=document.getElementById("name"),sug=document.getElementById("name-sug"),msg=document.getElementById("name-msg"),btn=document.getElementById("name-add");
+  function low(n){return String(n).toLowerCase();}
+  function termOf(i){
+    var d=DEX_LIST()[i],k=low(d[0]);
+    var clash=DEX_LIST().some(function(o){return o[2]!==d[2]&&low(o[0]).indexOf(k)===0;});
+    return /^[a-z0-9-]+$/.test(k)&&!clash?k:String(i+1);
+  }
+  function exact(q){
+    if(/^#?\d+$/.test(q)){var n=+q.replace("#","");return DEX_LIST()[n-1]?n-1:-1;}
+    var i=DEX_LIST().findIndex(function(d){return low(d[0])===q;});
+    return i>-1?i:DEX_LIST().findIndex(function(d){return plainName(d[0])===plainName(q);});
+  }
+  function add(term){
+    addCustom(term);
+    if(state.get(term)!==mode)setTerm(term);
+    inp.value="";sug.innerHTML="";msg.textContent="";
+    track("add-name","Added a Pokémon name");
+  }
+  function value(){return inp.value.trim().toLowerCase().replace(/[’‘`]/g,"'").replace(/\s+/g," ");}
+  function suggest(){
+    var q=value().replace(/^\+/,""),starts=[],inside=[];
+    sug.innerHTML="";msg.textContent="";
+    if(!q||/[,&!|;:@#<>]/.test(q)||/^\d+$/.test(q))return 0;
+    DEX_LIST().forEach(function(d,i){
+      var at=low(d[0]).indexOf(q);if(at<0&&plainName(q)&&plainName(d[0]).indexOf(plainName(q))===0)at=0;
+      if(at===0)starts.push(i);else if(at>0&&q.length>2)inside.push(i);
+    });
+    var hits=starts.concat(inside).slice(0,6);
+    hits.forEach(function(i){
+      var b=document.createElement("button"),s=document.createElement("small");
+      b.type="button";b.setAttribute("role","option");b.textContent=DEX_LIST()[i][0];s.textContent="#"+(i+1);b.appendChild(s);
+      b.addEventListener("pointerdown",function(ev){ev.preventDefault();});
+      b.addEventListener("click",function(){add(termOf(i));});
+      sug.appendChild(b);
+    });
+    return hits.length;
+  }
+  function far(a,b){ // how many letters differ
+    var prev=[],cur,i,j;for(j=0;j<=b.length;j++)prev[j]=j;
+    for(i=1;i<=a.length;i++){cur=[i];for(j=1;j<=b.length;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur;}
+    return prev[b.length];
+  }
+  function say(text,choices){
+    msg.textContent=text+" ";
+    choices.forEach(function(c){
+      var b=document.createElement("button");b.type="button";b.textContent=c[0];
+      b.addEventListener("click",function(){add(c[1]);});msg.appendChild(b);
+    });
+  }
+  function go(){
+    var q=value(),family=q.charAt(0)==="+";if(family)q=q.slice(1).trim();
+    if(!q){inp.focus();flash(btn,"Enter a name");return;}
+    if(/[,&!|;:@#<>]/.test(q)&&!/^#\d+$/.test(q)&&exact(q)<0){
+      sug.innerHTML="";msg.textContent="One Pokémon at a time here. ";
+      var a=document.createElement("a");a.href="guides/trading.html";a.textContent="Use the trade list builder for a whole list.";a.style.color="var(--any)";msg.appendChild(a);
+      return;
+    }
+    var i=exact(q);
+    if(i>-1){var t=termOf(i);add(family&&!/^\d/.test(t)?"+"+t:t);return;}
+    sug.innerHTML="";
+    if(/^#?\d+$/.test(q)){say("There’s no Pokémon number "+q.replace("#","")+" on our list, which goes up to "+DEX_LIST().length+".",[]);return;}
+    // Part of a name, a misspelling, a nickname, or a Pokémon too new for our list
+    var near=DEX_LIST().map(function(d,n){return {n:n,d:low(d[0]).indexOf(q)===0?0:far(q,low(d[0]))};})
+      .filter(function(x){return x.d<=Math.max(1,Math.floor(q.length/3));}).sort(function(a,b){return a.d-b.d;}).slice(0,3);
+    say("“"+q+"” isn’t a Pokémon on our list."+(near.length?" Did you mean:":""),
+      near.map(function(x){return [DEX_LIST()[x.n][0],termOf(x.n)];}).concat([["Add “"+q+"” anyway",q]]));
+  }
+  inp.addEventListener("input",suggest);
+  inp.addEventListener("focus",suggest);
+  inp.addEventListener("blur",function(){setTimeout(function(){sug.innerHTML="";},150);});
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();go();}else if(e.key==="Escape")sug.innerHTML="";});
+  btn.addEventListener("click",go);
+})();
 function chipExists(term){
   var all=document.querySelectorAll(".chip");
   for(var i=0;i<all.length;i++){if(all[i].getAttribute("data-term")===term)return true;}
@@ -569,7 +668,7 @@ function addCustom(term){
   if(chipExists(term))return;
   added.push(term);
   var wrap=document.createElement("span");wrap.className="addwrap";
-  var c=chip(term,"");
+  var c=chip(term,/^\d+$/.test(term)&&DEX_LIST()[term-1]?DEX_LIST()[term-1][0]:"");
   var del=document.createElement("button");del.className="del";del.type="button";del.textContent="✕";
   del.setAttribute("aria-label","Delete "+term);
   del.addEventListener("click",function(){removeAdded(term,wrap);});

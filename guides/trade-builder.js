@@ -14,7 +14,7 @@
   function flash(b,msg){var o=b.getAttribute("data-label")||b.textContent;b.setAttribute("data-label",o);b.textContent=msg;setTimeout(function(){b.textContent=o;},1200);}
   // Search words that aren't Pokémon names, so they're reported as left out instead of misspelt.
   // Copied from GROUPS in index.html: add new search words here too.
-  var KNOWN="normal,fire,water,grass,electric,ice,fighting,poison,ground,flying,psychic,bug,rock,ghost,dragon,dark,steel,fairy,kanto,johto,hoenn,sinnoh,unova,kalos,alola,galar,hisui,paldea,shiny,lucky,shadow,purified,costume,dynamax,gigantamax,fusion,background,locationbackground,specialbackground,legendary,mythical,ultra beasts,evolve,evolvenew,evolvequest,item,tradeevolve,megaevolve,favorite,defender,traded,hatched,eggsonly,hypertraining,buddy,raid,megaraid,remoteraid,exraid,research,gbl,rocket,snapshot,party,male,female,genderunknown,xxs,xs,xl,xxl,adventureeffect".split(",");
+  var KNOWN="normal,fire,water,grass,electric,ice,fighting,poison,ground,flying,psychic,bug,rock,ghost,dragon,dark,steel,fairy,kanto,johto,hoenn,sinnoh,unova,kalos,alola,galar,hisui,paldea,shiny,lucky,shadow,purified,costume,dynamax,gigantamax,fusion,background,locationbackground,specialbackground,legendary,mythical,ultra beasts,evolve,evolvenew,evolvequest,item,tradeevolve,megaevolve,favorite,defender,traded,hatched,eggsonly,hypertraining,candyxl,buddy,raid,megaraid,remoteraid,exraid,research,gbl,rocket,snapshot,party,male,female,genderunknown,xxs,xs,xl,xxl,adventureeffect".split(",");
 
   var KEY="pgs-tradelist",ALLKEY="pgs-trade-allshiny",ORDER=["alola","galar","hisui","paldea"];
   var LABEL={alola:"Alolan",galar:"Galarian",hisui:"Hisuian",paldea:"Paldean"};

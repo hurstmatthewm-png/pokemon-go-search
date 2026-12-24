@@ -28,6 +28,20 @@ Undo: with `4*&shiny,lucky&!traded` built, tap Clear all. The box empties and th
 | `count2-` | `Finds: you have 2 or more` |
 | `candykm20` | `Finds: 20 km per buddy candy` |
 
+### Pokémon name box
+
+From a cleared builder each time, in Must have mode:
+
+| Type and Add | Search box must show |
+|---|---|
+| `Pikachu` | `pikachu` |
+| `mew` | `151`, and the line under it reads "Mew (#151)" |
+| `mr mime` | `122` |
+| `25` | `pikachu` |
+| `pikachoo` | nothing yet: it asks "Did you mean" and offers Pikachu |
+| `pikachu`, then `eevee` | `pikachu&eevee`, with a tip to use "Any of" |
+| `pikachu, eevee` | nothing: it points to the trade list builder |
+
 ### Number ranges, tag and move name
 
 Add CP 1400 to 1500, HP max 100, XL candy min 296, Pokédex 1 to 151, Age 7 to 7, Tag `#PvP` and Move `@Hydro Pump`, in that order. The search box must show:
