@@ -211,6 +211,7 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 **Search guide** (`guides/search-syntax.html`)
 - [ ] "How search works" at the top of the main page opens it.
 - [ ] Tap a term in the glossary: it says "Copied!" and pastes into the game.
+- [ ] "Friends list and Pokédex" near the top jumps to the friends list searches. Copy one and paste it into your friends list.
 - [ ] Type "candy" in the glossary's box: only matching terms show. Clear it and they all come back.
 
 **Other**
