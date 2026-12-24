@@ -20,12 +20,13 @@
   if(guide==="events"){events();document.addEventListener("visibilitychange",events);}
   // The message is only the search, so a friend can copy it and paste it straight into the game.
   // iMessage sends the link as its own separate message. Don't add any words to "text".
+  // Without data-url (the friends list searches), only the search is sent, with no link at all.
   function share(b){
-    var url=b.getAttribute("data-url");
+    var url=b.getAttribute("data-url"),str=b.getAttribute("data-share");
     track("share",b.getAttribute("data-name"));
-    function byHand(){prompt("Copy this link:",url);}
-    if(navigator.share)navigator.share({text:b.getAttribute("data-share"),url:url}).catch(function(){});
-    else if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(url).then(function(){b.textContent="Link copied!";setTimeout(function(){b.textContent="Share";},1500);},byHand);
+    function byHand(){prompt(url?"Copy this link:":"Copy this:",url||str);}
+    if(navigator.share)navigator.share(url?{text:str,url:url}:{text:str}).catch(function(){});
+    else if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(url||str).then(function(){b.textContent=url?"Link copied!":"Copied!";setTimeout(function(){b.textContent="Share";},1500);},byHand);
     else byHand();
   }
   document.addEventListener("click",function(ev){
