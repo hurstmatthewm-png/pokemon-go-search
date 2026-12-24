@@ -63,20 +63,22 @@ Then Clear all, turn the switch off, paste `4*,shiny`, turn it on and tap "Shini
 
 | Type and Add | Trade list search must show |
 |---|---|
-| `hisuian voltorb, alolan vulpix, flamigo` | `voltorb,vulpix,flamigo&alola,hisui,flamigo` |
+| `hisuian voltorb, alolan vulpix, flamigo` | `voltorb,vulpix,flamigo&!voltorb,hisui&!vulpix,alola` |
+| `alolan vulpix, alolan sandshrew` | `vulpix,sandshrew&alola` |
 | `mew` | `151` (the name would also find Mewtwo) |
 | `mr. mime` | `122` (name has punctuation) |
 | `pikachu` | `pikachu` |
 | `galarian ponyta, ponyta` | `ponyta`, with Ponyta set to "Any form" and a note saying so (same if added the other way round) |
 | `151, #122, 25` | `151,122,pikachu` |
 | `1-9` | the first nine Pokémon |
-| `voltorb,vulpix,flamigo&alola,hisui,flamigo` | exactly the same search |
+| `voltorb,vulpix,flamigo&!voltorb,hisui&!vulpix,alola` | exactly the same search |
+| `voltorb,vulpix,flamigo&alola,hisui,flamigo` (old style) | `voltorb,vulpix,flamigo&!voltorb,hisui&!vulpix,alola` |
 | `voltorb,!25&shiny` | `voltorb&shiny`, with "Left out: !25." |
-| `shiny groudon, shiny alolan vulpix, flamigo` | `groudon,vulpix,flamigo&alola,groudon,flamigo&shiny,flamigo` |
-| `groudon,vulpix,flamigo&alola,groudon,flamigo&shiny,flamigo` | exactly the same search |
+| `shiny groudon, shiny alolan vulpix, flamigo` | `groudon,vulpix,flamigo&!vulpix,alola&!groudon,shiny&!vulpix,shiny` |
+| `groudon,vulpix,flamigo&!vulpix,alola&!groudon,shiny&!vulpix,shiny` | exactly the same search |
 | `groudon, lugia`, then tap "All shiny" | `groudon,lugia&shiny` |
 | `shiny groudon, groudon` | `groudon`, with a note saying it's set to shiny or not |
-| `shiny porygon2, porygon` | `porygon2,porygon&shiny,137` (the name would also let through Porygon2 that aren't shiny) |
+| `shiny porygon2, porygon` | `porygon2,porygon&!porygon2,shiny` |
 | `1500` | nothing, with a message that the list goes up to 1025 |
 
 ### Share link
@@ -127,6 +129,7 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 **Trade list**
 - [ ] Type "voltor": suggestions appear. Pick Voltorb, then tap Hisuian.
 - [ ] Tap ✨ Shiny on one Pokémon, copy, and paste it into the game: that one only shows shinies, the rest show both.
+- [ ] Make a list with one form picked and Pikachu on "any", paste it into the game and tick "Show Evolutionary Line": Pichu and Raichu show too.
 - [ ] Tap "All shiny", then add another Pokémon: it's shiny too. Turn one off: "All shiny" goes off and the others stay shiny.
 - [ ] Paste a list from Notes with one Pokémon per line: each one is added.
 - [ ] Type a misspelling (e.g. "pikachoo"): it offers "Pikachu".

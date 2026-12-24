@@ -880,6 +880,8 @@ function offerFriend(){
   // ("voltorb,19&hisui,alola"). Gives back:
   //   items: Pokémon to add   unknown: words that might be misspelt names
   //   left:  parts a trade list can't hold (4*, lucky, !25...), so nothing is dropped without saying so
+  //   Two styles of search are understood: a rule per Pokémon ("&!voltorb,hisui"), which this builder makes, and
+  //   the older "&hisui,flamigo" and "&shiny,flamigo", which it made until Dec 2026.
   //   settle(p): works out the forms for one Pokémon from the string's regions
   //   regions: that part of the string, kept so misspelt names can be fixed and read again
   var MAX_RANGE=200,NATIVE={alola:[722,807],galar:[810,898],hisui:[899,905],paldea:[906,1025]};
@@ -890,6 +892,13 @@ function offerFriend(){
   function readPaste(raw){
     var left=[],groups=String(raw).split("&").map(function(part){
       var g={raw:part.trim(),mons:[],unknown:[],regions:[],shiny:false,other:false};
+      var toks=part.split(/[,;\n]+/).map(sparkle).filter(Boolean),nots=toks.filter(function(t){return t.charAt(0)==="!";});
+      var conds=toks.filter(function(t){return WORDS[t]||t==="shiny";});
+      if(nots.length===1&&conds.length&&conds.length===toks.length-1){
+        var regs=conds.filter(function(t){return WORDS[t];}).map(function(t){return WORDS[t];});
+        g.rule={name:parseOne(nots[0].slice(1)).name,regions:regs,shiny:regs.length<conds.length};
+        return g;
+      }
       part.split(/[,;\n]+/).forEach(function(x){
         var t=sparkle(x),m;if(!t)return;
         if(t.charAt(0)==="!"){left.push(t);g.other=true;return;}
@@ -925,6 +934,23 @@ function offerFriend(){
         else p.shiny=true;
       });
     });
+    // Rules for one Pokémon, e.g. "&!voltorb,hisui" or "&!voltorb,shiny"
+    function samePokemon(a,b){var d=find(a);return d?find(b)===d:a===b;}
+    var shinyRule=false;
+    groups.forEach(function(g){
+      var u=g.rule,hit=false;if(!u)return;
+      if(!(u.regions.length&&u.shiny))groups.forEach(function(o){ // "Hisuian or shiny" can't be held
+        if(o!==sg)o.mons.concat(o.unknown).forEach(function(p){
+          if(!samePokemon(p.name,u.name))return;
+          hit=true;
+          if(u.shiny)p.shiny=shinyRule=true;
+          else if(find(p.name))p.regions=u.regions;
+          else p.forms=u.regions.slice();
+        });
+      });
+      if(!hit)left.push(g.raw);
+    });
+    if(shinyRule)groups.forEach(function(g){g.mons.concat(g.unknown).forEach(function(p){if(!p.shiny)p.either=true;});});
     // The part with the regions in it, e.g. "&alola,hisui,flamigo". Pokémon named there are wanted in any form.
     var fg=null;
     groups.forEach(function(g){if(!fg&&g.regions.length&&groups.some(function(o){return o!==g&&o!==sg&&named(o);}))fg=g;});
@@ -934,15 +960,15 @@ function offerFriend(){
       items=items.concat(g.mons);unknown=unknown.concat(g.unknown);left=left.concat(g.regions);
     });
     function settle(p){
-      if(!fg||p.forms.length)return p;
-      var d=find(p.name);
+      var d=find(p.name),regions=p.regions||(fg?fg.regions:null);
+      if(!regions||p.forms.length)return p;
       function as(forms){return {name:p.name,forms:forms,shiny:p.shiny,either:p.either};}
-      if(!d)return as(fg.regions.slice());
-      if(fg.mons.some(function(x){return find(x.name)===d;}))return p;
-      var f=d.forms.filter(function(r){return fg.regions.indexOf(r)>-1;});
+      if(!d)return as(regions.slice());
+      if(!p.regions&&fg.mons.some(function(x){return find(x.name)===d;}))return p;
+      var f=d.forms.filter(function(r){return regions.indexOf(r)>-1;});
       if(f.length)return as(f);
-      if(fg.regions.some(function(r){return d.num>=NATIVE[r][0]&&d.num<=NATIVE[r][1];}))return p; // comes from that region
-      left.push(d.name+" (no "+fg.regions.map(function(r){return LABEL[r];}).join(" or ")+" form)");
+      if(regions.some(function(r){return d.num>=NATIVE[r][0]&&d.num<=NATIVE[r][1];}))return p; // comes from that region
+      left.push(d.name+" (no "+regions.map(function(r){return LABEL[r];}).join(" or ")+" form)");
       return null;
     }
     return {items:items,unknown:unknown,left:left,settle:settle,regions:fg?"&"+fg.raw:""};
@@ -952,29 +978,28 @@ function offerFriend(){
   function pushAll(arr,items){items.forEach(function(x){if(arr.indexOf(x)<0)arr.push(x);});}
   function displayName(e){var d=find(e.name);return d?d.name:e.name;}
 
-  function regionsUsed(){
-    var r=[];list.forEach(function(e){e.forms.forEach(function(f){if(r.indexOf(f)<0)r.push(f);});});
-    return ORDER.filter(function(f){return r.indexOf(f)>-1;});
-  }
+  // Each Pokémon with a condition gets its own rule: "!moltres,galar" = not a Moltres, or Galarian.
+  // Never name a Pokémon a second time without the "!" (e.g. "&galar,snorlax,pikachu"): the game then leaves
+  // out the evolutions found by "Show Evolutionary Line", such as Pichu. Tested in the game, Dec 2026.
   function tradeString(){
     if(!list.length)return "";
-    var g1=[],anyKeys=[];
-    list.forEach(function(e){var t=termsOf(e);pushAll(g1,t);if(!e.forms.length)pushAll(anyKeys,t);});
-    var R=regionsUsed(),str=g1.join(",");
-    if(R.length)str+="&"+R.concat(anyKeys).join(",");
-    // "&shiny", plus the Pokémon wanted shiny or not, if any: "&shiny,flamigo"
-    var shinies=list.filter(function(e){return e.shiny;});
-    if(shinies.length){
-      var either=[];
-      list.forEach(function(e){
-        if(e.shiny)return;
-        // "porygon" here would also let through a Porygon2 that isn't shiny, so use the number if both are listed
-        var d=find(e.name),clash=d&&shinies.some(function(x){var o=find(x.name);return o&&o!==d&&o.key.indexOf(d.key)===0;});
-        pushAll(either,clash?[String(d.num)]:termsOf(e));
-      });
-      str+="&"+["shiny"].concat(either).join(",");
+    var g1=[],rules=[];
+    list.forEach(function(e){pushAll(g1,termsOf(e));});
+    function same(f){return list.every(function(e){return f(e)===f(list[0]);});}
+    function formKey(e){return ORDER.filter(function(x){return e.forms.indexOf(x)>-1;}).join(",");}
+    // "!porygon" would also cover Porygon2, so use the number if both are listed
+    function not(e){
+      var d=find(e.name),clash=d&&list.some(function(x){var o=find(x.name);return o&&o!==d&&o.key.indexOf(d.key)===0;});
+      return "!"+(clash?d.num:termsOf(e)[0]);
     }
-    return str;
+    // One condition for the whole list if everything shares it ("&alola"), otherwise a rule each
+    function add(cond){
+      if(same(cond)){if(cond(list[0]))rules.push(cond(list[0]));}
+      else list.forEach(function(e){if(cond(e))rules.push(not(e)+","+cond(e));});
+    }
+    add(formKey);
+    add(function(e){return e.shiny?"shiny":"";});
+    return [g1.join(",")].concat(rules).join("&");
   }
 
   // spelling help: closest names by edit distance
@@ -1088,7 +1113,6 @@ function offerFriend(){
 
   function draw(){
     box.innerHTML="";
-    var R=regionsUsed(),warnings=[];
     list.forEach(function(e,i){
       var d=find(e.name);
       var row=document.createElement("div");row.className="tl-item";
@@ -1124,15 +1148,10 @@ function offerFriend(){
       top.appendChild(sh);
       top.appendChild(del);
       box.appendChild(row);
-      // other regional forms of this Pokémon that sneak in because another entry uses that region
-      if(d&&e.forms.length){
-        d.forms.forEach(function(f){if(e.forms.indexOf(f)<0&&R.indexOf(f)>-1)warnings.push(LABEL[f]+" "+d.name);});
-      }
     });
     var tauros=list.some(function(e){var d=find(e.name);return d&&d.key==="tauros"&&e.forms.indexOf("paldea")>-1;});
-    var taurosNote=tauros?" Note: Paldean Tauros has three breeds (Combat, Blaze and Aqua), and the search can't tell them apart.":"";
-    warn.textContent=(warnings.length?"Heads up: "+warnings.join(", ")+(warnings.length>1?" will":" will")+" also show up, because another Pokémon on the list uses that region. The game can't separate these in one search.":"")+taurosNote;
-    warn.textContent=warn.textContent.trim();
+    var taurosNote=tauros?"Note: Paldean Tauros has three breeds (Combat, Blaze and Aqua), and the search can't tell them apart.":"";
+    warn.textContent=taurosNote;
     out.textContent=tradeString()||"Add a Pokémon to start.";
     allBtn.classList.toggle("on",allShiny);allBtn.setAttribute("aria-pressed",allShiny?"true":"false");
   }
