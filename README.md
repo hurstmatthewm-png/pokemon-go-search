@@ -31,6 +31,7 @@ Build Pokémon GO search strings by tapping instead of typing. Pick what you wan
 
 ## Guides
 
+- [How search works, and every search term](https://hurstmatthewm-png.github.io/pokemon-go-search/guides/search-syntax.html)
 - [This week’s event searches](https://hurstmatthewm-png.github.io/pokemon-go-search/guides/events.html) (updates by itself)
 - [Transfer junk safely](https://hurstmatthewm-png.github.io/pokemon-go-search/guides/transfer-junk.html)
 - [Great and Ultra League IVs](https://hurstmatthewm-png.github.io/pokemon-go-search/guides/great-ultra-league-ivs.html)

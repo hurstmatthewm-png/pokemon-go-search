@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokémon GO search explained: symbols, rules and every search term</title>
+<meta name="description" content="How Pokémon GO search strings work, in plain English: and, or, not, ranges and common mistakes, plus a glossary of every known search term.">
+<link rel="canonical" href="https://hurstmatthewm-png.github.io/pokemon-go-search/guides/search-syntax.html">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pokémon GO Search Builder">
+<meta property="og:title" content="Pokémon GO search explained: symbols, rules and every search term">
+<meta property="og:description" content="How Pokémon GO search strings work, in plain English: and, or, not, ranges and common mistakes, plus a glossary of every known search term.">
+<meta property="og:url" content="https://hurstmatthewm-png.github.io/pokemon-go-search/guides/search-syntax.html">
+<meta property="og:image" content="https://hurstmatthewm-png.github.io/pokemon-go-search/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="guides.css">
+<link rel="stylesheet" href="search-syntax.css">
+<script data-goatcounter="https://muttchew.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="guides.js" defer></script>
+<script src="search-syntax.js" defer></script>
+</head>
+<body data-guide="search-syntax">
+  <nav><a href="../">← Pokémon GO Search Builder</a></nav>
+  <main>
+    <h1>How Pokémon GO search works</h1>
+    <p>You can type much more than a name into the search bar above your Pokémon. A few symbols let you join words together, so one search can find exactly what you want.</p>
+    <ul>
+      <li><a href="#symbols">The symbols</a></li>
+      <li><a href="#order">How the game reads a search</a></li>
+      <li><a href="#build">Build one step by step</a></li>
+      <li><a href="#if">The “if it’s this, it must be that” trick</a></li>
+      <li><a href="#line">Show Evolutionary Line</a></li>
+      <li><a href="#traps">Common mistakes</a></li>
+      <li><a href="#glossary">Glossary: every search term</a></li>
+      <li><a href="#friends">Friends list and Pokédex</a></li>
+    </ul>
+
+    <h2 id="symbols">The symbols</h2>
+    <table>
+      <tr><th>Symbol</th><th>Means</th><th>Example</th></tr>
+      <tr><td><code>&amp;</code></td><td>And: both must be true</td><td><code>shiny&amp;fire</code><br>shiny Fire types</td></tr>
+      <tr><td><code>,</code></td><td>Or: either can be true</td><td><code>shiny,lucky</code><br>shiny, lucky or both</td></tr>
+      <tr><td><code>!</code></td><td>Not: leave these out</td><td><code>!traded</code><br>never traded</td></tr>
+      <tr><td><code>-</code></td><td>A range of numbers</td><td><code>cp1400-1500</code><br>CP 1,400 to 1,500</td></tr>
+      <tr><td><code>+</code></td><td>The evolution family</td><td><code>+pikachu</code><br>Pichu, Pikachu, Raichu</td></tr>
+      <tr><td><code>@</code></td><td>Moves</td><td><code>@fire</code><br>knows a Fire move</td></tr>
+      <tr><td><code>#</code></td><td>Your tags</td><td><code>#trade</code><br>tagged “trade”</td></tr>
+      <tr><td><code>&lt;</code> <code>&gt;</code></td><td>Weak to, strong against</td><td><code>&gt;water</code><br>beats Water types</td></tr>
+    </table>
+    <p><code>|</code> does the same as <code>&amp;</code>, and <code>;</code> and <code>:</code> do the same as a comma. Capital letters don’t matter.</p>
+    <h3>Ranges</h3>
+    <p>Put the dash before a number for “or less”, after it for “or more”, and between two numbers for “from this to that”. Both ends count.</p>
+    <ul>
+      <li><code>cp-1500</code>: 1,500 or less</li>
+      <li><code>cp1500-</code>: 1,500 or more</li>
+      <li><code>cp1400-1500</code>: 1,400 to 1,500</li>
+    </ul>
+
+    <h2 id="order">How the game reads a search</h2>
+    <p>This one rule explains most searches that go wrong: <b>commas are worked out first, then <code>&amp;</code>.</b></p>
+    <p>Think of each <code>&amp;</code> as a wall that splits your search into boxes. A Pokémon has to pass every box. Inside a box, commas give it a choice of ways to pass.</p>
+    <div class="card">
+      <code class="str">fire&amp;shiny,lucky&amp;!traded</code>
+      <ol class="boxes"><li>Is it a Fire type?</li><li>Is it shiny or lucky?</li><li>Has it never been traded?</li></ol>
+      <p>It only shows if all three answers are yes.</p>
+    </div>
+    <p>There are no brackets in Pokémon GO search, so you can’t change the order.</p>
+
+    <h2 id="build">Build one step by step</h2>
+    <p>Say you want good Pokémon to offer in a trade: shiny or perfect, not traded before, and not one of your favourites.</p>
+    <ol>
+      <li>Start with the choice: <code>shiny,4*</code></li>
+      <li>Leave out anything already traded: <code>shiny,4*&amp;!traded</code></li>
+      <li>Leave out favourites: <code>shiny,4*&amp;!traded&amp;!favorite</code></li>
+    </ol>
+    <p>Each new <code>&amp;</code> adds another box to pass, so the list gets shorter. Each comma adds another way to pass a box, so the list gets longer.</p>
+
+    <h2 id="if">The “if it’s this, it must be that” trick</h2>
+    <p>Sometimes you want a rule for just one Pokémon. Say you want any Snorlax, but only Galarian Moltres. This does it:</p>
+    <div class="card">
+      <h3>Any Snorlax, but only Galarian Moltres</h3>
+      <p>The last part reads as “not a Moltres, or Galarian”. Snorlax isn’t a Moltres, so it passes. A Moltres only passes if it’s Galarian.</p>
+      <code class="str">snorlax,moltres&amp;!moltres,galar</code>
+      <div class="btns"><button type="button" data-copy="snorlax,moltres&amp;!moltres,galar" data-name="one-rule">Copy</button><a href="../#s=snorlax,moltres%26!moltres,galar" data-open="one-rule">Open in builder</a></div>
+    </div>
+    <p>The pattern is <code>!this,that</code>. It works with other terms too: <code>!shadow,4*</code> means “if it’s a Shadow Pokémon, it must be perfect”. The <a href="trading.html">trade list builder</a> writes these for you.</p>
+
+    <h2 id="line">Show Evolutionary Line</h2>
+    <p>This tick box appears in the game when you search. It works like putting <code>+</code> in front of every name, so <code>pikachu</code> also finds Pichu and Raichu.</p>
+    <ul>
+      <li><b>Name each Pokémon once.</b> If you repeat a name in a second box, as in <code>snorlax,pikachu&amp;shiny,pikachu</code>, its evolutions can go missing. The trick above avoids that.</li>
+      <li><b>Rules cover the whole family.</b> With the box ticked, <code>vulpix&amp;!vulpix,alola</code> finds Alolan Vulpix and Alolan Ninetales, and leaves out the regular ones.</li>
+      <li><b>Untick it for move searches.</b> Players report that searches with <code>@</code> find nothing while it’s on.</li>
+    </ul>
+
+    <h2 id="traps">Common mistakes</h2>
+    <h3>Mixing up “and” groups</h3>
+    <p>To find perfect Fire types or 3★ Water types, you might type <code>fire&amp;4*,water&amp;3*</code>. The game splits it at each <code>&amp;</code>, so it looks for something that is Fire, <i>and</i> either perfect or Water, <i>and</i> 3★. Do two separate searches instead.</p>
+    <h3>Leaving out two things with a comma</h3>
+    <p><code>!shiny,!lucky</code> only leaves out Pokémon that are <i>both</i>, because being just one of them still passes. Use <code>!shiny&amp;!lucky</code> to leave out all shinies and all luckies.</p>
+    <h3>A space after the !</h3>
+    <p>Keep <code>!</code> tight against its word: <code>!shiny</code>, not <code>! shiny</code>.</p>
+    <h3>Using ! with Attack, Defense or HP</h3>
+    <p>The game ignores it, so <code>!4attack</code> doesn’t work. Ask for the ones you want instead: <code>0-3attack</code>.</p>
+    <h3>Names that match too much</h3>
+    <p>A name matches anything that starts the same way, so <code>mew</code> finds Mewtwo as well. Use the Pokédex number, <code>151</code>, for an exact match.</p>
+    <h3>Names with dots and spaces</h3>
+    <p>Type the punctuation. <code>mr. mime</code> works, but <code>mr mime</code> finds nothing.</p>
+    <h3>Tags named after search words</h3>
+    <p>If you name a tag “shiny”, searching <code>shiny</code> stops working properly. Pick tag names that aren’t in the glossary, and search for them with <code>#</code>.</p>
+    <h3>Moves that clash with something else</h3>
+    <ul>
+      <li><code>@psychic</code> finds every Psychic-type move. For the move called Psychic, use <code>@psychi&amp;!@psychic fangs</code>.</li>
+      <li>Players report that <code>@counter</code> doesn’t work, because the game reads it as <code>count</code>.</li>
+    </ul>
+    <h3>Search words in another language</h3>
+    <p>The words on this page are for the game in English. Symbols and numbers work in every language.</p>
+    <h3>Words that don’t work</h3>
+    <p>You may see these on other sites: <code>event</code> (use <code>costume</code>), <code>evolvemega</code> (use <code>megaevolve</code>), <code>baby</code> (now <code>eggsonly</code>) and <code>withitem</code> (now <code>item</code>). There’s also no word for wild catches. The closest is to leave out everything else:</p>
+    <div class="card">
+      <h3>Caught in the wild</h3>
+      <p>For Pokémon caught since late October 2020.</p>
+      <code class="str">!raid&amp;!hatched&amp;!research&amp;!gbl&amp;!rocket&amp;!snapshot&amp;!traded</code>
+      <div class="btns"><button type="button" data-copy="!raid&amp;!hatched&amp;!research&amp;!gbl&amp;!rocket&amp;!snapshot&amp;!traded" data-name="wild">Copy</button><a href="../#s=!raid%26!hatched%26!research%26!gbl%26!rocket%26!snapshot%26!traded" data-open="wild">Open in builder</a></div>
+    </div>
+
+    <h2 id="glossary">Glossary: every search term</h2>
+    <p>Every term we know of, last checked on 24 December 2026. Tap one to copy it. Swap in your own names, numbers, types, moves and tags.</p>
+    <div id="finder" hidden>
+      <input type="search" id="find" placeholder="Find a term, e.g. candy" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Find a term in the glossary">
+      <p class="small" id="find-note" aria-live="polite"></p>
+    </div>
+    <div id="terms">
+      <section class="terms" id="names">
+        <h3>Names and numbers</h3>
+        <ul>
+        <li><button type="button" class="term" data-term="pikachu">pikachu</button><span>A Pokémon by name. It matches the start of the name or nickname, so <code>pik</code> works too, and <code>mew</code> also finds Mewtwo.</span></li>
+        <li><button type="button" class="term" data-term="+pikachu">+pikachu</button><span>The whole evolution family: Pichu, Pikachu and Raichu. You need to have caught one of the family. Don’t put <code>+</code> in front of a move or tag.</span></li>
+        <li><button type="button" class="term" data-term="25">25</button><span>A Pokédex number. Exact, so <code>151</code> finds Mew and not Mewtwo.</span></li>
+        <li><button type="button" class="term" data-term="1-151">1-151</button><span>A range of Pokédex numbers.</span></li>
+        </ul>
+      </section>
+      <section class="terms" id="types">
+        <h3>Types and regions</h3>
+        <ul>
+        <li><button type="button" class="term" data-term="normal">normal</button><span>Normal-type Pokémon.</span></li>
+        <li><button type="button" class="term" data-term="fire">fire</button><span>Fire-type Pokémon.</span></li>
+        <li><button type="button" class="term" data-term="water">water</button><span>Water-type Pokémon.</span></li>
+        <li><button type="button" class="term" data-term="grass">grass</button><span>Grass-type Pokémon.</span></li>
+        <li><button type="button" class="term" data-term="electric">electric</button><span>Electric-type Pokémon.</span></li>
+        <li><button type="button" class="term" data-term="ice">ice</button><span>Ice-type Pokémon.</span></li>
+        <li><button type="button" class="term" data-term="fighting">fighting</button><span>Fighting-type Pokémon.</span></li>
+        <li><button type="button" class="term" data-term="poison">poison</button><span>Poison-type Pokémon.</span></li>
+        <li><button type="button" class="term" data-term="ground">ground</button><span>Ground-type Pokémon.</span></li>
+        <li><button type="button" class="term" data-term="flying">flying</button><span>Flying-type Pokémon.</span></li>
+        <li><button type="button" class="term" data-term="psychic">psychic</button><span>Psychic-type Pokémon.</span></li>
+        <li><button type="button" class="term" data-term="bug">bug</button><span>Bug-type Pokémon.</span></li>
+        <li><button type="button" class="term" data-term="rock">rock</button><span>Rock-type Pokémon.</span></li>
+        <li><button type="button" class="term" data-term="ghost">ghost</button><span>Ghost-type Pokémon.</span></li>
+        <li><button type="button" class="term" data-term="dragon">dragon</button><span>Dragon-type Pokémon.</span></li>
+        <li><button type="button" class="term" data-term="dark">dark</button><span>Dark-type Pokémon.</span></li>
+        <li><button type="button" class="term" data-term="steel">steel</button><span>Steel-type Pokémon.</span></li>
+        <li><button type="button" class="term" data-term="fairy">fairy</button><span>Fairy-type Pokémon.</span></li>
+        <li><button type="button" class="term" data-term="kanto">kanto</button><span>Pokémon first found in Kanto.</span></li>
+        <li><button type="button" class="term" data-term="johto">johto</button><span>Pokémon first found in Johto.</span></li>
+        <li><button type="button" class="term" data-term="hoenn">hoenn</button><span>Pokémon first found in Hoenn.</span></li>
+        <li><button type="button" class="term" data-term="sinnoh">sinnoh</button><span>Pokémon first found in Sinnoh.</span></li>
+        <li><button type="button" class="term" data-term="unova">unova</button><span>Pokémon first found in Unova.</span></li>
+        <li><button type="button" class="term" data-term="kalos">kalos</button><span>Pokémon first found in Kalos.</span></li>
+        <li><button type="button" class="term" data-term="alola">alola</button><span>Pokémon first found in Alola. Also finds Alolan forms.</span></li>
+        <li><button type="button" class="term" data-term="galar">galar</button><span>Pokémon first found in Galar. Also finds Galarian forms.</span></li>
+        <li><button type="button" class="term" data-term="hisui">hisui</button><span>Pokémon first found in Hisui. Also finds Hisuian forms.</span></li>
+        <li><button type="button" class="term" data-term="paldea">paldea</button><span>Pokémon first found in Paldea. Also finds Paldean forms.</span></li>
+        </ul>
+      </section>
+      <section class="terms" id="kinds">
+        <h3>Special kinds</h3>
+        <ul>
+        <li><button type="button" class="term" data-term="shiny">shiny</button><span>Shiny Pokémon.</span></li>
+        <li><button type="button" class="term" data-term="lucky">lucky</button><span>Lucky Pokémon.</span></li>
+        <li><button type="button" class="term" data-term="shadow">shadow</button><span>Shadow Pokémon.</span></li>
+        <li><button type="button" class="term" data-term="purified">purified</button><span>Purified Pokémon. Use <code>shadow,purified</code> for both.</span></li>
+        <li><button type="button" class="term" data-term="legendary">legendary</button><span>Legendary Pokémon.</span></li>
+        <li><button type="button" class="term" data-term="mythical">mythical</button><span>Mythical Pokémon.</span></li>
+        <li><button type="button" class="term" data-term="ultrabeast">ultrabeast</button><span>Ultra Beasts. <code>ultra beasts</code> works too.</span></li>
+        <li><button type="button" class="term" data-term="costume">costume</button><span>Pokémon in event costumes. It also picks up a few special event forms that don’t look like costumes.</span></li>
+        <li><button type="button" class="term" data-term="background">background</button><span>Pokémon with any special background.</span></li>
+        <li><button type="button" class="term" data-term="locationbackground">locationbackground</button><span>Backgrounds from in-person events and places.</span></li>
+        <li><button type="button" class="term" data-term="specialbackground">specialbackground</button><span>Backgrounds from worldwide events.</span></li>
+        <li><button type="button" class="term" data-term="profilebackground">profilebackground</button><span>Backgrounds you can also show on your trainer profile.</span></li>
+        <li><button type="button" class="term" data-term="eggsonly">eggsonly</button><span>Baby Pokémon that normally only come from Eggs.</span></li>
+        <li><button type="button" class="term" data-term="fusion">fusion</button><span>Pokémon that can fuse, or already have: Necrozma and Kyurem.</span></li>
+        <li><button type="button" class="term" data-term="languagetag">languagetag</button><span>Pokémon with a language tag, from the Duolingo research.</span></li>
+        </ul>
+      </section>
+      <section class="terms" id="status">
+        <h3>Your notes and their status</h3>
+        <ul>
+        <li><button type="button" class="term" data-term="favorite">favorite</button><span>Pokémon you’ve starred. <code>favourite</code> works too.</span></li>
+        <li><button type="button" class="term" data-term="defender">defender</button><span>In a Gym right now. Doesn’t include Power Spots.</span></li>
+        <li><button type="button" class="term" data-term="hypertraining">hypertraining</button><span>In Hyper Training right now. Finished ones don’t count.</span></li>
+        <li><button type="button" class="term" data-term="candyxl">candyxl</button><span>Powered up past level 40. The Best Buddy boost doesn’t count.</span></li>
+        <li><button type="button" class="term" data-term="#">#</button><span>Has any tag. <code>!#</code> finds everything with no tag.</span></li>
+        <li><button type="button" class="term" data-term="#trade">#trade</button><span>Has a tag starting with “trade”. Swap in your own tag name.</span></li>
+        </ul>
+      </section>
+      <section class="terms" id="origin">
+        <h3>How you got it</h3>
+        <p class="small">Apart from <code>traded</code>, <code>hatched</code> and <code>party</code>, these only cover Pokémon caught since late October 2020, when the game began recording it.</p>
+        <ul>
+        <li><button type="button" class="term" data-term="traded">traded</button><span>From a trade. It still shows under how it was first caught as well.</span></li>
+        <li><button type="button" class="term" data-term="hatched">hatched</button><span>From an Egg. Older hatches are missing: the game only has records from about July 2017.</span></li>
+        <li><button type="button" class="term" data-term="raid">raid</button><span>From any kind of raid.</span></li>
+        <li><button type="button" class="term" data-term="remoteraid">remoteraid</button><span>From a raid you joined remotely.</span></li>
+        <li><button type="button" class="term" data-term="megaraid">megaraid</button><span>From a Mega Raid.</span></li>
+        <li><button type="button" class="term" data-term="primalraid">primalraid</button><span>From a Primal Raid. Players report that it finds nothing. <span class="doubt">may not work</span></span></li>
+        <li><button type="button" class="term" data-term="exraid">exraid</button><span>From an EX Raid. These ended before the game started keeping raid records, so expect nothing. <span class="doubt">may not work</span></span></li>
+        <li><button type="button" class="term" data-term="research">research</button><span>From research of any kind.</span></li>
+        <li><button type="button" class="term" data-term="gbl">gbl</button><span>From GO Battle League rewards.</span></li>
+        <li><button type="button" class="term" data-term="rocket">rocket</button><span>From beating Team GO Rocket. Leaves out Shadow Pokémon from raids and research, so use <code>shadow,purified</code> to get those.</span></li>
+        <li><button type="button" class="term" data-term="snapshot">snapshot</button><span>Photobombed your GO Snapshot.</span></li>
+        <li><button type="button" class="term" data-term="party">party</button><span>Caught while you were in a Party, since November 2023.</span></li>
+        </ul>
+      </section>
+      <section class="terms" id="when">
+        <h3>When and where</h3>
+        <ul>
+        <li><button type="button" class="term" data-term="age0">age0</button><span>Caught in the last 24 hours. <code>age1</code> is the 24 hours before that.</span></li>
+        <li><button type="button" class="term" data-term="age0-7">age0-7</button><span>Caught in about the last week.</span></li>
+        <li><button type="button" class="term" data-term="age365-">age365-</button><span>Caught a year ago or more. Traded Pokémon keep their original catch date.</span></li>
+        <li><button type="button" class="term" data-term="year2016">year2016</button><span>Caught in that year. <code>year16</code> works too.</span></li>
+        <li><button type="button" class="term" data-term="year2016-2019">year2016-2019</button><span>Caught in any of those years.</span></li>
+        <li><button type="button" class="term" data-term="distance100">distance100</button><span>Caught within 100 km of where you are now. Without a dash, it means “up to”.</span></li>
+        <li><button type="button" class="term" data-term="distance100-">distance100-</button><span>Caught 100 km away or more.</span></li>
+        </ul>
+      </section>
+      <section class="terms" id="stats">
+        <h3>CP, HP, size and gender</h3>
+        <ul>
+        <li><button type="button" class="term" data-term="cp1500">cp1500</button><span>CP of exactly 1,500.</span></li>
+        <li><button type="button" class="term" data-term="cp-1500">cp-1500</button><span>CP of 1,500 or less.</span></li>
+        <li><button type="button" class="term" data-term="cp2500-">cp2500-</button><span>CP of 2,500 or more.</span></li>
+        <li><button type="button" class="term" data-term="cp1400-1500">cp1400-1500</button><span>CP from 1,400 to 1,500.</span></li>
+        <li><button type="button" class="term" data-term="hp150-">hp150-</button><span>HP of 150 or more. Goes by full HP, even if the Pokémon is hurt.</span></li>
+        <li><button type="button" class="term" data-term="xxs">xxs</button><span>Extra extra small.</span></li>
+        <li><button type="button" class="term" data-term="xs">xs</button><span>Extra small.</span></li>
+        <li><button type="button" class="term" data-term="xl">xl</button><span>Extra large.</span></li>
+        <li><button type="button" class="term" data-term="xxl">xxl</button><span>Extra extra large.</span></li>
+        <li><button type="button" class="term" data-term="male">male</button><span>Male.</span></li>
+        <li><button type="button" class="term" data-term="female">female</button><span>Female.</span></li>
+        <li><button type="button" class="term" data-term="genderunknown">genderunknown</button><span>Pokémon with no gender.</span></li>
+        </ul>
+      </section>
+      <section class="terms" id="ivs">
+        <h3>IVs and appraisal</h3>
+        <p class="small"><b><code>!</code> doesn’t work on Attack, Defense and HP.</b> Instead of <code>!4attack</code>, ask for the ones you do want: <code>0-3attack</code>.</p>
+        <ul>
+        <li><button type="button" class="term" data-term="4*">4*</button><span>Perfect: 15 in Attack, Defense and HP (a “hundo”).</span></li>
+        <li><button type="button" class="term" data-term="3*">3*</button><span>IVs adding up to 37–44 out of 45.</span></li>
+        <li><button type="button" class="term" data-term="2*">2*</button><span>IVs adding up to 30–36.</span></li>
+        <li><button type="button" class="term" data-term="1*">1*</button><span>IVs adding up to 23–29.</span></li>
+        <li><button type="button" class="term" data-term="0*">0*</button><span>IVs adding up to 0–22.</span></li>
+        <li><button type="button" class="term" data-term="0attack">0attack</button><span>Attack IV of 0.</span></li>
+        <li><button type="button" class="term" data-term="1attack">1attack</button><span>Attack IV of 1–5.</span></li>
+        <li><button type="button" class="term" data-term="2attack">2attack</button><span>Attack IV of 6–10.</span></li>
+        <li><button type="button" class="term" data-term="3attack">3attack</button><span>Attack IV of 11–14.</span></li>
+        <li><button type="button" class="term" data-term="4attack">4attack</button><span>Attack IV of 15.</span></li>
+        <li><button type="button" class="term" data-term="0-1attack">0-1attack</button><span>Attack IV of 0–5. Any range from 0 to 4 works.</span></li>
+        <li><button type="button" class="term" data-term="4defense">4defense</button><span>Defense IV of 15. Same 0–4 scale as Attack.</span></li>
+        <li><button type="button" class="term" data-term="4hp">4hp</button><span>HP IV of 15. Same 0–4 scale. (<code>hp4</code> is different: that’s 4 actual HP.)</span></li>
+        </ul>
+      </section>
+      <section class="terms" id="count">
+        <h3>How many, and Candy</h3>
+        <ul>
+        <li><button type="button" class="term" data-term="count2-">count2-</button><span>You have two or more. Counts by Pokédex number, so every form counts together. <code>count</code> on its own means the same.</span></li>
+        <li><button type="button" class="term" data-term="count1">count1</button><span>Your only one.</span></li>
+        <li><button type="button" class="term" data-term="countcandy100-">countcandy100-</button><span>You have 100 or more of its Candy.</span></li>
+        <li><button type="button" class="term" data-term="countcandyxl296-">countcandyxl296-</button><span>You have 296 or more of its Candy XL.</span></li>
+        <li><button type="button" class="term" data-term="candykm1">candykm1</button><span>Earns buddy Candy every 1 km.</span></li>
+        <li><button type="button" class="term" data-term="candykm3">candykm3</button><span>Every 3 km.</span></li>
+        <li><button type="button" class="term" data-term="candykm5">candykm5</button><span>Every 5 km.</span></li>
+        <li><button type="button" class="term" data-term="candykm20">candykm20</button><span>Every 20 km.</span></li>
+        </ul>
+      </section>
+      <section class="terms" id="buddy">
+        <h3>Buddies</h3>
+        <ul>
+        <li><button type="button" class="term" data-term="buddy0">buddy0</button><span>Never been your buddy.</span></li>
+        <li><button type="button" class="term" data-term="buddy1">buddy1</button><span>Has been your buddy, but isn’t a Good Buddy yet.</span></li>
+        <li><button type="button" class="term" data-term="buddy2">buddy2</button><span>Good Buddy.</span></li>
+        <li><button type="button" class="term" data-term="buddy3">buddy3</button><span>Great Buddy.</span></li>
+        <li><button type="button" class="term" data-term="buddy4">buddy4</button><span>Ultra Buddy.</span></li>
+        <li><button type="button" class="term" data-term="buddy5">buddy5</button><span>Best Buddy.</span></li>
+        <li><button type="button" class="term" data-term="buddy1-">buddy1-</button><span>Has ever been your buddy.</span></li>
+        </ul>
+      </section>
+      <section class="terms" id="evolve">
+        <h3>Evolving</h3>
+        <ul>
+        <li><button type="button" class="term" data-term="evolve">evolve</button><span>Can evolve now: checks Candy, items and gender.</span></li>
+        <li><button type="button" class="term" data-term="evolvenew">evolvenew</button><span>Would give you a new Pokédex entry, even if it can’t evolve yet. <code>evolve&amp;evolvenew</code> finds the ones you can do now.</span></li>
+        <li><button type="button" class="term" data-term="evolvequest">evolvequest</button><span>Needs a buddy task to evolve.</span></li>
+        <li><button type="button" class="term" data-term="item">item</button><span>Evolves with an item. Only shows when you have enough Candy for it too.</span></li>
+        <li><button type="button" class="term" data-term="tradeevolve">tradeevolve</button><span>Evolves free after a trade. Leaves out ones that have already been traded, and earlier stages such as Machop.</span></li>
+        </ul>
+      </section>
+      <section class="terms" id="mega">
+        <h3>Mega Evolution</h3>
+        <p class="small">Players report that <code>!mega1</code> only looks at Pokémon that can Mega Evolve, not everything else.</p>
+        <ul>
+        <li><button type="button" class="term" data-term="megaevolve">megaevolve</button><span>Can Mega Evolve now: you have enough Mega or Primal Energy.</span></li>
+        <li><button type="button" class="term" data-term="mega0">mega0</button><span>Can Mega Evolve, but hasn’t yet.</span></li>
+        <li><button type="button" class="term" data-term="mega1">mega1</button><span>Base Level.</span></li>
+        <li><button type="button" class="term" data-term="mega2">mega2</button><span>High Level.</span></li>
+        <li><button type="button" class="term" data-term="mega3">mega3</button><span>Max Level.</span></li>
+        <li><button type="button" class="term" data-term="mega4">mega4</button><span>Super Max Level.</span></li>
+        <li><button type="button" class="term" data-term="mega1-">mega1-</button><span>Has Mega Evolved at least once.</span></li>
+        </ul>
+      </section>
+      <section class="terms" id="max">
+        <h3>Max Battles</h3>
+        <ul>
+        <li><button type="button" class="term" data-term="dynamax">dynamax</button><span>Can Dynamax.</span></li>
+        <li><button type="button" class="term" data-term="gigantamax">gigantamax</button><span>Can Gigantamax.</span></li>
+        <li><button type="button" class="term" data-term="maxmove1-">maxmove1-</button><span>Can join Max Battles. Includes Crowned Zacian, Crowned Zamazenta and Eternatus, which the two above miss.</span></li>
+        <li><button type="button" class="term" data-term="dynamax2-">dynamax2-</button><span>Dynamax Pokémon with two or more kinds of Max Move unlocked, out of three. <code>gigantamax2-</code> works the same way.</span></li>
+        <li><button type="button" class="term" data-term="maxmove3">maxmove3</button><span>Max attack at level 3.</span></li>
+        <li><button type="button" class="term" data-term="maxguard1-">maxguard1-</button><span>Max Guard unlocked.</span></li>
+        <li><button type="button" class="term" data-term="maxspirit1-">maxspirit1-</button><span>Max Spirit unlocked.</span></li>
+        </ul>
+      </section>
+      <section class="terms" id="moves">
+        <h3>Moves</h3>
+        <ul>
+        <li><button type="button" class="term" data-term="@fire">@fire</button><span>Knows any Fire move. Works for every type.</span></li>
+        <li><button type="button" class="term" data-term="@1fire">@1fire</button><span>Its fast move is Fire.</span></li>
+        <li><button type="button" class="term" data-term="@2fire">@2fire</button><span>Its first charged move is Fire.</span></li>
+        <li><button type="button" class="term" data-term="@3fire">@3fire</button><span>Its second charged move is Fire.</span></li>
+        <li><button type="button" class="term" data-term="@hydro pump">@hydro pump</button><span>Knows that move. Keep the spaces. The start of the name is enough, and <code>@1</code>, <code>@2</code> and <code>@3</code> work here too.</span></li>
+        <li><button type="button" class="term" data-term="@special">@special</button><span>Knows a move you can’t get from a normal TM, such as an event move, Frustration or Return.</span></li>
+        <li><button type="button" class="term" data-term="@weather">@weather</button><span>Knows a move boosted by your weather right now.</span></li>
+        <li><button type="button" class="term" data-term="!@3move">!@3move</button><span>Has a second charged move unlocked.</span></li>
+        <li><button type="button" class="term" data-term="@3move">@3move</button><span>Doesn’t have a second charged move yet.</span></li>
+        <li><button type="button" class="term" data-term="@4">@4</button><span>Listed by some players for a Mega’s extra charged move. In one test it found every Pokémon. <span class="doubt">may not work</span></span></li>
+        <li><button type="button" class="term" data-term="adventureeffect">adventureeffect</button><span>Has a move with an Adventure Effect. No <code>@</code> on this one.</span></li>
+        </ul>
+      </section>
+      <section class="terms" id="match">
+        <h3>Strong against and weak to</h3>
+        <ul>
+        <li><button type="button" class="term" data-term="&gt;water">&gt;water</button><span>Knows a move that’s strong against Water. Works for every type. Only checks the fast move and first charged move.</span></li>
+        <li><button type="button" class="term" data-term="&lt;water">&lt;water</button><span>Takes extra damage from Water moves. Works for every type.</span></li>
+        </ul>
+      </section>
+    </div>
+    <p class="small"><span class="doubt">may not work</span> means players say it doesn’t work, or we couldn’t confirm it.</p>
+
+    <h2 id="friends">Friends list and Pokédex</h2>
+    <h3>Friends list</h3>
+    <p>Your friends list has its own terms. <code>&amp;</code>, commas and <code>!</code> work the same way.</p>
+    <section class="terms"><ul>
+        <li><b>friends’ names</b><span>A friend by name or nickname. The start is enough.</span></li>
+        <li><button type="button" class="term" data-term="lucky">lucky</button><span>Lucky Friends.</span></li>
+        <li><button type="button" class="term" data-term="giftable">giftable</button><span>Friends you can send a Gift to now.</span></li>
+        <li><button type="button" class="term" data-term="interactable">interactable</button><span>Friends you haven’t interacted with today.</span></li>
+        <li><button type="button" class="term" data-term="friendlevel4">friendlevel4</button><span>Friendship level: 0 none yet, 1 Good, 2 Great, 3 Ultra, 4 Best, 5 Forever. Ranges such as <code>friendlevel2-3</code> work.</span></li>
+        <li><button type="button" class="term" data-term="remotetrade">remotetrade</button><span>Friends you have a Remote Trade available with. Only one of our sources lists it. <span class="doubt">may not work</span></span></li>
+    </ul></section>
+    <h3>Pokédex</h3>
+    <p>Pokédex search is much simpler. You can use one thing at a time: a name, a number or a type.</p>
+    <ul>
+      <li>Symbols don’t work, and neither do ranges.</li>
+      <li>Names match anywhere, so <code>pix</code> finds Vulpix.</li>
+      <li>Types go by the regular form only. <code>dark</code> won’t find Meowth, even though Alolan Meowth is a Dark type.</li>
+    </ul>
+
+    <h2>Save a search in the game</h2>
+    <p>Tap “See more” under the search bar to see your recent searches. Hold one down to save it, and hold down a saved one to rename or delete it.</p>
+    <h2>Make your own</h2>
+    <p>Want to skip the typing? The <a href="../">search builder</a> puts these together as you tap. It’s free, with no sign-up.</p>
+    <h2>More guides</h2>
+    <ul>
+      <li><a href="events.html">This week’s event searches</a></li>
+      <li><a href="transfer-junk.html">Transfer junk safely</a></li>
+      <li><a href="great-ultra-league-ivs.html">Great and Ultra League IVs</a></li>
+      <li><a href="hundos-nundos.html">Hundos and nundos</a></li>
+      <li><a href="raid-counters.html">Raid counters by type</a></li>
+      <li><a href="trading.html">Trading searches</a></li>
+    </ul>
+    <h2>Where this comes from</h2>
+    <p class="small">Checked against the <a href="https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/">official help page</a>, <a href="https://leidwesen.github.io/SearchPhrases">Leidwesen’s search phrases</a>, <a href="https://db.pokemongohub.net/tools/search-strings">Pokémon GO Hub</a>, <a href="https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Box_(GO)">Bulbapedia</a>, <a href="https://www.serebii.net/pokemongo/pokemonsearch.shtml">Serebii</a> and <a href="https://github.com/spence-com-au/pogo-utils/issues/1606">pogo-utils’ in-game tests</a>, plus our own tests in the game. The game changes now and then. Spotted something wrong? <a href="https://docs.google.com/forms/d/e/1FAIpQLSdbSjPO5dfHYTytftULUOI_P3jv6bTXr6JgxvUE7cU_bfreqQ/viewform">Tell us</a>.</p>
+  </main>
+  <footer>Fan-made tool. Not affiliated with or endorsed by Niantic, Nintendo or The Pokémon Company. Pokémon and Pokémon GO are trademarks of their respective owners. Last updated 24 December 2026.</footer>
+</body>
+</html>

@@ -1,7 +1,7 @@
 // Lets the site open with no signal once it has been visited.
 // The page itself is fetched fresh when online (so updates show up straight away)
 // and falls back to the saved copy when offline.
-const CACHE = "pgs-v18";
+const CACHE = "pgs-v19";
 const FILES = [
   "./",
   "./index.html",
@@ -17,7 +17,10 @@ const FILES = [
   "./guides/raid-picker.js",
   "./guides/trading.html",
   "./guides/trade-builder.css",
-  "./guides/trade-builder.js"
+  "./guides/trade-builder.js",
+  "./guides/search-syntax.html",
+  "./guides/search-syntax.css",
+  "./guides/search-syntax.js"
 ];
 
 self.addEventListener("install", e => {
