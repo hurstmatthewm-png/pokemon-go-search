@@ -161,7 +161,7 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 - [ ] Open the shared raid link: the same types and tick boxes are filled in.
 
 **Trade list** (its own page: `guides/trading.html`)
-- [ ] On the main page, both "Trade list" near the top and the "Trade list builder" box open it.
+- [ ] "Trade list builder" at the top of the main page opens it.
 - [ ] A trade list made before the move is still there.
 - [ ] An old link (the main page address with `#t=voltorb~hisui,vulpix~alola` on the end) opens the trade page with that list.
 - [ ] Open a shared list, add a Pokémon, then refresh: the added one is still there.
@@ -175,7 +175,7 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 - [ ] Share list opens the share sheet. The link opens the same list.
 
 **Battle League** (its own page: `guides/battle-league.html`)
-- [ ] "Battle League" near the top of the main page opens it. An old link (the main page address with `#pvp-sec` on the end) does too.
+- [ ] "Battle League" at the top of the main page opens it. An old link (the main page address with `#pvp-sec` on the end) does too.
 - [ ] Each live league shows with its end time, rules and a search. There's no "out of date" warning.
 - [ ] Type a rank range (e.g. 1 to 20): the search shortens. Copy, then paste it into the game.
 - [ ] "Open in builder" loads it on the main page. With a search already there, "Add to my search" joins the two.
@@ -185,7 +185,7 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 - [ ] Turn on flight mode and reopen it from the home screen: it still loads and builds searches.
 
 **This week's events**
-- [ ] "This week's events" in the Jump to row opens the page. Anything on right now says "On now".
+- [ ] "This week's events" at the top of the main page opens it. Anything on right now says "On now".
 - [ ] No finished events are showing (Community Days and Spotlight Hours stay for a day afterwards, marked "Just finished").
 - [ ] Copy a raid search into the game: it finds Pokémon with the right move types.
 
@@ -203,12 +203,13 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 - [ ] From the home screen icon, the link at the top of a guide takes you back to the builder.
 
 **Search guide** (`guides/search-syntax.html`)
-- [ ] The link near the top of the main page opens it.
+- [ ] "How search works" at the top of the main page opens it.
 - [ ] Tap a term in the glossary: it says "Copied!" and pastes into the game.
 - [ ] Type "candy" in the glossary's box: only matching terms show. Clear it and they all come back.
 
 **Other**
-- [ ] Jump to buttons scroll to each section.
+- [ ] The five page links at the top of the main page each open the right page.
+- [ ] The two Jump to buttons scroll to their sections.
 - [ ] The Buy me a coffee button opens the coffee page.
 - [ ] Build a search, then tap "Send feedback or an idea" at the bottom: the form opens without asking you to sign in, and your search is already in the search string box.
 - [ ] A day later, GoatCounter shows events for anything new you added.

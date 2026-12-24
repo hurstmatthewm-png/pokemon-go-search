@@ -19,7 +19,7 @@ Build Pokémon GO search strings by tapping instead of typing. Pick what you wan
 - Ready-made searches: transfer junk, duplicates, hundos, nundos, Great/Ultra League candidates, lucky trade fodder and more
 - Save your own searches with a name (stored on your device, no account)
 - Stack searches: turn on “Add to my search” at the top, and ready-made searches, saved searches, “Open in builder” and Paste add to what's already in the builder instead of replacing it (e.g. a Battle League ranking plus the Great League IV shape)
-- “Jump to” buttons for Pokémon name, Ready-made, Saved and Paste, plus links to Battle League, the trade list and this week’s events
+- Links at the top to each page: raid counters, trade list builder, Battle League, this week’s events and how search works
 - Picks up where you left off
 - Share a search, or the site itself, with a friend
 - Paste in any search string to edit it
