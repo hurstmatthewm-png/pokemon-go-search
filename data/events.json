@@ -72,19 +72,6 @@
    ]
   },
   {
-   "id": "pokemonspotlighthour2026-12-24",
-   "kind": "spotlight",
-   "name": "Delibird Spotlight Hour",
-   "start": "2026-12-24T18:00:00",
-   "end": "2026-12-24T19:00:00",
-   "pokemon": [
-    {
-     "name": "Delibird",
-     "num": 225
-    }
-   ]
-  },
-  {
    "id": "max-mondays-2026-12-28",
    "kind": "max",
    "name": "Dynamax Magikarp during Max Monday",
@@ -626,5 +613,6 @@
     "dragon"
    ]
   }
- ]
+ ],
+ "brokenSince": "2026-12-26T13:18:51.416Z"
 }

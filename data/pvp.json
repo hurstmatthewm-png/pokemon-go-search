@@ -2,10 +2,12 @@
  "version": 1,
  "about": "Made by scripts/update-pvp-data.mjs. League calendar: LeekDuck via ScrapedDuck. Rankings: PvPoke (MIT licence).",
  "checked": {
-  "leagues": "2026-12-24T21:53:40.225Z",
+  "leagues": "2026-12-26T13:18:28.562Z",
   "rankings": "2026-12-24T21:53:40.225Z"
  },
- "errors": [],
+ "errors": [
+  "PvPoke rankings mega-10000: HTTP 503 for https://raw.githubusercontent.com/pvpoke/pvpoke/master/src/data/rankings/mega/overall/rankings-10000.json"
+ ],
  "warnings": [],
  "seasons": [
   {
