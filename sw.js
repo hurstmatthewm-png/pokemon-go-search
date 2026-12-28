@@ -1,7 +1,7 @@
 // Lets the site open with no signal once it has been visited.
 // The page itself is fetched fresh when online (so updates show up straight away)
 // and falls back to the saved copy when offline.
-const CACHE = "pgs-v29";
+const CACHE = "pgs-v30";
 const FILES = [
   "./",
   "./index.html",
@@ -12,6 +12,7 @@ const FILES = [
   "./icon-512.png",
   "./pokemon-data.js",
   "./search-words.js",
+  "./qrcode.js",
   "./guides/guides.css",
   "./guides/guides.js",
   "./guides/type-chart.js",
