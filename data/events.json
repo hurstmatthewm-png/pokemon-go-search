@@ -20,25 +20,6 @@
    ]
   },
   {
-   "id": "max-mondays-2026-12-21",
-   "kind": "max",
-   "name": "Dynamax Alolan Sandshrew during Max Monday",
-   "start": "2026-12-21T06:00:00",
-   "end": "2026-12-27T23:59:00",
-   "weekly": true,
-   "pokemon": [
-    {
-     "name": "Dynamax Alolan Sandshrew",
-     "num": 27,
-     "region": "alola",
-     "types": [
-      "ice",
-      "steel"
-     ]
-    }
-   ]
-  },
-  {
    "id": "lugia-in-5-star-raid-battles-december-2026",
    "kind": "raid",
    "name": "Lugia in 5-star Raid Battles",
