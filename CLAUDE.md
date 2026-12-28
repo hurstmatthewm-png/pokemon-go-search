@@ -34,7 +34,7 @@ There is no build step. The files in the repo are the site.
 |---|---|
 | `index.html` | The main page: styles, page layout and nearly all its code. About 900 lines. |
 | `search-words.js` | Every tappable term (`GROUPS`) and the code for the "Finds: …" line. Used by `index.html`. |
-| `qrcode.js` | Draws the QR code in the Share link panel. Someone else's code (qrcode-generator 2.0.4 by Kazuhiko Arase, MIT licence), copied in unchanged. Only fetched when Share link is tapped. Don't edit it, and keep its licence note. |
+| `qrcode.js` | Draws the QR code for the QR button. Someone else's code (qrcode-generator 2.0.4 by Kazuhiko Arase, MIT licence), copied in unchanged. Only fetched when QR is tapped. Don't edit it, and keep its licence note. |
 | `pokemon-data.js` | List of every Pokémon (`window.PGS_DEX`). |
 | `data/pvp.json` | Battle League leagues and PvPoke rankings. Written only by the update script. |
 | `scripts/update-pvp-data.mjs` | Fetches the league calendar and rankings and writes `data/pvp.json`. |
@@ -46,7 +46,7 @@ There is no build step. The files in the repo are the site.
 
 ### index.html, top to bottom
 
-Page sections (by id): title (scrolls away), pinned header (output box, Copy, mode buttons, Clear all, Share link, "Add to my search"), `.pages` menu, Jump to row, `presets-sec` (ready-made), `ranges-sec` (Pokémon name, number ranges, tag, move name; open by default), `added-sec` (your added terms), `lists` (the tap-to-pick terms, drawn by code), `saved-sec`, `paste-sec`, footer.
+Page sections (by id): title (scrolls away), pinned header (output box, Copy, mode buttons, Clear all, Share link, QR, "Add to my search"), `.pages` menu, Jump to row, `presets-sec` (ready-made), `ranges-sec` (Pokémon name, number ranges, tag, move name; open by default), `added-sec` (your added terms), `lists` (the tap-to-pick terms, drawn by code), `saved-sec`, `paste-sec`, footer.
 
 The code is split into commented blocks, in this order:
 
@@ -60,7 +60,7 @@ The code is split into commented blocks, in this order:
 7. **Ready-made searches.** Each is a `<button class="preset" data-str="…">` in the HTML. Write `&` as `&amp;` inside `data-str`.
 8. **Saved searches**, **remember last search** and **share link** (`#s=` in the web address).
    **Shared messages contain only the search, plus the link. Never add words to them:** Matt wants friends to be able to copy the message and paste it straight into the game. (iMessage sends the link as a separate message. Some other apps join the two.) This also goes for Share list and the raid counters page. The friends list searches on the search guide send only the search, with no link. `offerFriend()` shows the "Tell a friend" bar after a copy, once per visit, and never again once it's used or closed.
-   **Share link** opens one panel with every way to share (Matt wanted a single button, Dec 2026): a QR code, Message (only the search), AirDrop or Quick Share, and More options (the usual share sheet: the search plus a link). The QR code and AirDrop are the exception to the rule above: they give only the link, because sending text as well makes AirDrop messy. A website can't open AirDrop directly, so that button opens the share sheet too. Links open in the builder: a separate page with just a Copy button was tried in Dec 2026, and Matt preferred the builder. Phones only allow copying after a tap, so a link can't copy the search by itself. Searches too long to scan well get no code (`QR_MAX`). The QR link codes a symbol at the very end, because some cameras drop it.
+   **Share link** goes straight to the phone's own share options (the search plus a link). **QR**, beside it, shows a code with only the link, because a website can't add a QR code to those options. Matt tried one panel holding the code plus separate Message, AirDrop and More options buttons in Dec 2026, and preferred this. Links open in the builder: a separate page with just a Copy button was tried in Dec 2026, and Matt preferred the builder. Phones only allow copying after a tap, so a link can't copy the search by itself. Searches too long to scan well get no code (`QR_MAX`). The QR link codes a symbol at the very end, because some cameras drop it.
 9. **Trade list builder**: moved to `guides/trading.html` in Dec 2026 (see Guide pages). A few lines at the top of `index.html` pass old `#t=` links on to it. Keep them.
 10. **Battle League**: moved to `guides/battle-league.html` in Dec 2026 (see Guide pages). The lines at the top of `index.html` that pass on old links cover `#pvp-sec` too.
 11. Paste, Jump to, usage stats, feedback link, start-up, and registering `sw.js`.
