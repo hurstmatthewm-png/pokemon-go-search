@@ -140,6 +140,14 @@ passOnOldLinks();
   #friend span{flex:1}
   #friend-go{min-height:44px;white-space:nowrap}
   #friend-close{min-height:44px;min-width:44px;padding:0;border:0;background:transparent;color:var(--muted)}
+  /* Send nearby panel. The code stays black on white in dark mode, so cameras can read it */
+  #near{width:min(360px,calc(100vw - 28px));padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink)}
+  #near::backdrop{background:rgba(0,0,0,.55)}
+  .near-in{display:flex;flex-direction:column;gap:10px;padding:14px}
+  .near-in h2,.near-in p{margin:0;text-align:center}
+  .near-in p{font-size:15px;line-height:1.4}
+  .near-in button{min-height:46px}
+  #near-qr{width:100%;border-radius:10px;background:#fff}
   .guides{list-style:none;margin:-6px 0 12px;padding:0;font-size:14px}
   .guides a{display:inline-block;padding:7px 0}
   details.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
@@ -181,7 +189,7 @@ passOnOldLinks();
   <div class="row acts">
     <button id="clear">Clear all</button>
     <button id="share">Share link</button>
-    <button id="nearby" type="button" title="Send just a link, by AirDrop or Quick Share. It opens a page with one big Copy button">Send nearby</button>
+    <button id="nearby" type="button" title="Show a QR code to scan, or send a link by AirDrop or Quick Share">Send nearby</button>
     <button id="stack" type="button" class="stack-toggle" aria-pressed="false" title="When on, ready-made searches, saved searches, Open in builder and Paste add to your search instead of replacing it">＋ Add to my search</button>
   </div>
 </header>
@@ -284,6 +292,16 @@ passOnOldLinks();
   <button type="button" id="friend-go" class="primary">Tell a friend</button>
   <button type="button" id="friend-close" aria-label="Close">✕</button>
 </div>
+
+<dialog id="near" aria-labelledby="near-title">
+  <div class="near-in">
+    <h2 id="near-title">Send nearby</h2>
+    <canvas id="near-qr" role="img" aria-label="QR code that opens this search on another phone" hidden></canvas>
+    <p id="near-msg" role="status"></p>
+    <button type="button" id="near-go" class="primary">AirDrop instead</button>
+    <button type="button" id="near-close">Close</button>
+  </div>
+</dialog>
 
 <script src="pokemon-data.js"></script>
 <script src="search-words.js"></script>
@@ -811,17 +829,63 @@ document.getElementById("share").addEventListener("click",function(){
   }else prompt("Copy this link:",url);
 });
 
-// "Send nearby" is for AirDrop and Quick Share. It sends only a link, because sending the text as well makes AirDrop messy.
+// "Send nearby" opens a small panel: a QR code to scan, and a button for AirDrop or Quick Share.
+// Both give only a link, because sending the text as well makes AirDrop messy.
 // The link opens guides/copy.html: one big Copy button, and nothing that touches the friend's own searches.
-document.getElementById("nearby").addEventListener("click",function(){
-  var b=this,str=build().str;
-  if(!str){flash(b,"Pick terms first");return;}
-  var url=new URL("guides/copy.html",location.origin+location.pathname).href+"#s="+encodeURIComponent(str);
-  track("send-nearby","Tapped Send nearby");
-  if(navigator.share)navigator.share({url:url}).catch(function(){});
-  else if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(url).then(function(){flash(b,"Link copied!");},function(){prompt("Copy this link:",url);});
-  else prompt("Copy this link:",url);
-});
+(function(){
+  var panel=document.getElementById("near"),canvas=document.getElementById("near-qr"),msg=document.getElementById("near-msg"),go=document.getElementById("near-go");
+  var QR_MAX=15; // the busiest code allowed (QR sizes run from 1 to 40): anything denser is hard to scan off a phone screen
+  var url="",asked=0;
+  var apple=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+  go.textContent=!navigator.share?"Copy link":apple?"AirDrop instead":"Share instead";
+  // The same link, a little shorter: "&" and "," don't need coding here. A symbol at the very end does (as in 4*),
+  // or some cameras leave it off the link.
+  function qrLink(str){
+    var s=encodeURIComponent(str).replace(/%26/g,"&").replace(/%2C/g,",");
+    return url.split("#")[0]+"#s="+s.replace(/[^a-z0-9]$/i,function(c){return "%"+c.charCodeAt(0).toString(16).toUpperCase();});
+  }
+  function send(){
+    track("send-nearby-link","Sent a link from Send nearby");
+    if(navigator.share)navigator.share({url:url}).catch(function(){});
+    else if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(url).then(function(){flash(go,"Link copied!");},function(){prompt("Copy this link:",url);});
+    else prompt("Copy this link:",url);
+  }
+  // qrcode.js is only fetched the first time someone needs it
+  function withQr(done,failed){
+    if(window.qrcode)return done();
+    var s=document.createElement("script");s.src="qrcode.js";s.onload=done;s.onerror=function(){s.remove();failed();};
+    document.head.appendChild(s);
+  }
+  function draw(link){
+    var q=qrcode(0,"L");q.addData(link);
+    try{q.make();}catch(e){return false;} // far too long for any QR code
+    var n=q.getModuleCount(),edge=4,px=8,size=(n+edge*2)*px,c=canvas.getContext("2d");
+    if((n-17)/4>QR_MAX)return false;
+    canvas.width=canvas.height=size;
+    c.fillStyle="#fff";c.fillRect(0,0,size,size);c.fillStyle="#000";
+    for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(q.isDark(y,x))c.fillRect((x+edge)*px,(y+edge)*px,px,px);
+    return true;
+  }
+  document.getElementById("nearby").addEventListener("click",function(){
+    var b=this,str=build().str,turn=++asked;
+    if(!str){flash(b,"Pick terms first");return;}
+    url=new URL("guides/copy.html",location.origin+location.pathname).href+"#s="+encodeURIComponent(str);
+    track("send-nearby","Tapped Send nearby");
+    if(!panel.showModal){send();return;} // older phones can't show the panel
+    canvas.hidden=true;msg.textContent="";
+    panel.showModal();
+    withQr(function(){
+      if(turn!==asked)return;
+      var ok=draw(qrLink(str));
+      canvas.hidden=!ok;
+      msg.textContent=ok?"Scan with the phone’s camera, open the link, then tap Copy.":"This search is too long for a QR code to scan well. "+(navigator.share?"Send it with the button below.":"Copy the link instead.");
+      if(!ok)track("send-nearby-too-long","Search too long for a QR code");
+    },function(){if(turn===asked)msg.textContent="The QR code couldn’t load. You can still send the link.";});
+  });
+  go.addEventListener("click",send);
+  document.getElementById("near-close").addEventListener("click",function(){panel.close();});
+  panel.addEventListener("click",function(e){if(e.target===panel)panel.close();}); // a tap outside the panel
+})();
 
 // ---------- "Tell a friend": a small bar after copying a search ----------
 // Shown once per visit. It goes away after 10 seconds on screen (time spent in the game doesn't count),

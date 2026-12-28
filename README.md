@@ -22,7 +22,7 @@ Build Pokémon GO search strings by tapping instead of typing. Pick what you wan
 - Links at the top to each page: raid counters, trade list builder, Battle League, this week’s events and how search works
 - Picks up where you left off
 - Share a search, or the site itself, with a friend
-- Send nearby: AirDrop or Quick Share a link that opens a page with one big Copy button, without touching your friend's own searches
+- Send nearby: show a QR code for a friend to scan, or AirDrop or Quick Share a link. Either one opens a page with one big Copy button, without touching your friend's own searches
 - Paste in any search string to edit it
 - Send feedback: a short form with no login, with your current search filled in
 - [Trade list builder](https://hurstmatthewm-png.github.io/pokemon-go-search/guides/trading.html), on its own page: pick shinies, regular or regional forms (e.g. Hisuian Voltorb but not Kanto Voltorb, or the other way round), costumes, backgrounds, Gigantamax, Dynamax and size, or only Pokémon you can still trade, with name suggestions, Pokédex numbers, pasted search strings, spell-checking and shareable lists
@@ -52,6 +52,8 @@ If it saves you time, you can [buy me a coffee](https://buymeacoffee.com/muttche
 Pokémon names and regional form data from [PokéAPI](https://github.com/PokeAPI/pokeapi) (BSD-3-Clause).
 
 Battle League schedule from [LeekDuck](https://leekduck.com/events/) via [ScrapedDuck](https://github.com/bigfoott/ScrapedDuck). PvP rankings from [PvPoke](https://github.com/pvpoke/pvpoke) (MIT licence).
+
+QR codes drawn with [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase (MIT licence).
 
 ## How the Battle League page and event searches stay up to date
 
