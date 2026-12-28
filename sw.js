@@ -25,9 +25,7 @@ const FILES = [
   "./guides/search-syntax.js",
   "./guides/battle-league.html",
   "./guides/battle-league.css",
-  "./guides/battle-league.js",
-  "./guides/copy.html",
-  "./guides/copy.js"
+  "./guides/battle-league.js"
 ];
 
 self.addEventListener("install", e => {

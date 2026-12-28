@@ -1,6 +1,5 @@
 // Every search word the builder offers, and the code that turns a search into plain English ("Finds: ...").
-// Shared by index.html and guides/copy.html, so both always describe a search the same way.
-// Load it after pokemon-data.js and before the page's own code.
+// Used by index.html. Load it after pokemon-data.js and before the page's own code.
 
 const TYPES=["normal","fire","water","grass","electric","ice","fighting","poison","ground","flying","psychic","bug","rock","ghost","dragon","dark","steel","fairy"];
 const r=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);

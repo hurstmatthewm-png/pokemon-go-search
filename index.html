@@ -825,14 +825,13 @@ render=function(){
 };
 
 // "Share link" opens a panel with every way to share: a QR code, Message, AirDrop (or Quick Share) and More options.
-// The QR code and AirDrop give only a link to guides/copy.html: one big Copy button, and nothing that touches the
-// friend's own searches. Sending text as well makes AirDrop messy.
+// The QR code and AirDrop give only the link. Sending text as well makes AirDrop messy.
 // Message sends only the search. More options sends the search, plus a link to this page.
 (function(){
   function el(id){return document.getElementById(id);}
   var panel=el("sharing"),canvas=el("share-qr"),msg=el("share-msg"),text=el("share-text"),near=el("share-near"),more=el("share-more"),copy=el("share-copy");
   var QR_MAX=15; // the busiest code allowed (QR sizes run from 1 to 40): anything denser is hard to scan off a phone screen
-  var search="",pageUrl="",copyUrl="",asked=0;
+  var search="",pageUrl="",asked=0;
   var apple=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent),android=/Android/.test(navigator.userAgent),canShare=!!navigator.share;
   // Only show what this phone or computer can do
   text.hidden=!(apple||android);
@@ -844,7 +843,7 @@ render=function(){
   // or some cameras leave it off the link.
   function qrLink(){
     var s=encodeURIComponent(search).replace(/%26/g,"&").replace(/%2C/g,",");
-    return copyUrl.split("#")[0]+"#s="+s.replace(/[^a-z0-9]$/i,function(c){return "%"+c.charCodeAt(0).toString(16).toUpperCase();});
+    return pageUrl.split("#")[0]+"#s="+s.replace(/[^a-z0-9]$/i,function(c){return "%"+c.charCodeAt(0).toString(16).toUpperCase();});
   }
   // qrcode.js is only fetched the first time someone needs it
   function withQr(done,failed){
@@ -878,7 +877,6 @@ render=function(){
     search=build().str;
     if(!search){flash(b,"Pick some terms first");return;}
     pageUrl=location.origin+location.pathname+"#s="+encodeURIComponent(search);
-    copyUrl=new URL("guides/copy.html",location.origin+location.pathname).href+"#s="+encodeURIComponent(search);
     track("share-link","Tapped Share link");
     if(!panel.showModal){if(canShare)shareMore();else copyLink(b);return;} // older phones can't show the panel
     // "?&body=" is the version that both iPhone and Android understand. Only the search goes in the message.
@@ -896,7 +894,7 @@ render=function(){
   text.addEventListener("click",function(){track("share-message","Shared by Message");});
   near.addEventListener("click",function(){
     track("share-nearby","Shared by "+near.textContent);
-    navigator.share({url:copyUrl}).catch(function(){});
+    navigator.share({url:pageUrl}).catch(function(){});
   });
   more.addEventListener("click",shareMore);
   copy.addEventListener("click",function(){copyLink(copy);});
