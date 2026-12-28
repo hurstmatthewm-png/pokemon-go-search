@@ -1,12 +1,11 @@
-/* Shared look for the guide pages. Colours match index.html. */
-:root{--bg:#f4f6fb;--card:#fff;--ink:#1d2333;--muted:#5f6779;--line:#dde2ec;--blue:#2563eb;--link:#2563eb}
-@media (prefers-color-scheme:dark){:root{--bg:#12151d;--card:#1b1f2a;--ink:#e9ecf3;--muted:#98a0b3;--line:#2c3242;--link:#7aa5ff}}
+/* Shared look for the guide pages. Colours come from themes.css. Don't set any here, or they won't change with the theme. */
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:16px;line-height:1.5;background:var(--bg);color:var(--ink)}
-nav{background:var(--card);border-bottom:1px solid var(--line)}
+nav{background:var(--top);border-bottom:1px solid var(--bar-line)}
 nav a{display:block;max-width:720px;margin:0 auto;padding:12px 16px;font-weight:600;text-decoration:none}
 main{max-width:720px;margin:0 auto;padding:8px 16px 24px}
 a{color:var(--link)}
+nav a{color:var(--top-link)}
 h1{font-size:25px;line-height:1.25;margin:16px 0 8px}
 h2{font-size:19px;margin:28px 0 8px}
 h3{font-size:16px;margin:0}
@@ -18,7 +17,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;overflow-
 .card p{margin:2px 0 0;font-size:15px;color:var(--muted)}
 .str{display:block;word-break:break-all;margin:8px 0;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;color:var(--link)}
 .btns{display:flex;gap:16px;align-items:center}
-button{font:inherit;font-weight:600;min-height:44px;min-width:92px;padding:8px 16px;border:0;border-radius:10px;background:var(--blue);color:#fff;cursor:pointer}
+button{font:inherit;font-weight:600;min-height:44px;min-width:92px;padding:8px 16px;border:0;border-radius:10px;background:var(--accent);color:var(--on-accent);cursor:pointer}
 .btns a,.big{display:inline-block;padding:10px 0}
 table{width:100%;border-collapse:collapse;margin:0 0 12px;background:var(--card);border:1px solid var(--line)}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-size:15px}
@@ -40,9 +39,9 @@ h4{font-size:16px;margin:0}
 .bosses{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
 .bosses span{font-size:14px;color:var(--muted);margin-right:2px}
 .boss{padding:6px 14px;border-radius:999px}
-.type[aria-pressed=true],.boss[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.type[aria-pressed=true],.boss[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
 .result label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}
-.result input{color-scheme:light dark;width:20px;height:20px;flex:none;margin:0}
+.result input{accent-color:var(--tick);width:20px;height:20px;flex:none;margin:0}
 .result .btns{margin-top:4px;flex-wrap:wrap;gap:6px 10px}
 .result .btns button{min-width:76px}
 .result .btns .second{background:transparent;color:var(--link);border:1px solid var(--link)}

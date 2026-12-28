@@ -1,10 +1,12 @@
 // Lets the site open with no signal once it has been visited.
 // The page itself is fetched fresh when online (so updates show up straight away)
 // and falls back to the saved copy when offline.
-const CACHE = "pgs-v32";
+const CACHE = "pgs-v33";
 const FILES = [
   "./",
   "./index.html",
+  "./themes.css",
+  "./themes.js",
   "./manifest.webmanifest",
   "./favicon-32.png",
   "./apple-touch-icon.png",

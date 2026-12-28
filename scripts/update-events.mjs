@@ -256,6 +256,8 @@ ${searches(e, dex).map(c => `        <div class="card">
 <meta property="og:url" content="${SITE}guides/events.html">
 <meta property="og:image" content="${SITE}og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<script src="../themes.js"></script>
+<link rel="stylesheet" href="../themes.css">
 <link rel="stylesheet" href="guides.css">
 <script data-goatcounter="https://muttchew.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="guides.js" defer></script>

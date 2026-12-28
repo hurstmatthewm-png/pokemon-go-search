@@ -136,6 +136,14 @@ Share link shares the search as text, plus that link. Where the browser can't sh
 - Scanning the QR code gives a link that shows the same search. Check `4*` on its own too: the `*` must not go missing.
 - A search too long to scan well (such as `1,2,3` and so on up to 400) shows no code and says to use Share link instead.
 
+### Themes
+
+- `node scripts/check-themes.mjs` must end with "All good."
+- With nothing chosen, every page follows the phone's light or dark setting, and changes with it while open.
+- Tap Dark on a phone set to light, then open each page: all nine are dark, with no flash of light first. Light on a phone set to dark works the same way.
+- Tap Automatic: `pgs-theme` is removed from the phone's storage.
+- An unknown saved theme (such as `"ocean"`) counts as Automatic.
+
 ### Battle League data script
 
 These come from `scripts/update-pvp-data.mjs` (run with Node):
@@ -181,6 +189,13 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 - [ ] Share link, then AirDrop, to another iPhone: after Accept, the search opens in the builder.
 - [ ] Tap Share link, then QR, with nothing picked: Share link says "Pick some terms first".
 - [ ] Open the shared raid link: the same types and tick boxes are filled in.
+
+**Appearance** (near the bottom of every page)
+- [ ] Automatic is picked to start with, and the site matches the phone.
+- [ ] Tap Dark, then Light: the page changes straight away. Tap into a box, and open the QR panel: both match.
+- [ ] Pick the opposite of your phone's setting, then open a few other pages: they all match. Close the tab and come back: it's remembered.
+- [ ] Tap Automatic, then change the phone between light and dark: the site follows.
+- [ ] Do the same from the home screen icon. It remembers its own choice, separate from Safari.
 
 **Trade list** (its own page: `guides/trading.html`)
 - [ ] "Trade list builder" at the top of the main page opens it.
