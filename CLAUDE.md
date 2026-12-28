@@ -23,6 +23,7 @@ Test steps: see TESTING.md.
 - Keep the credits (PokéAPI, LeekDuck/ScrapedDuck, PvPoke) and the "fan-made, not affiliated" line in the footer and README.
 - Battle League: has its own page (`guides/battle-league.html`), shows every ranked Pokémon unless a rank range is typed; fully automatic with no manual review step.
 - **Main page or own page?** The main page is only for building a search. A major feature (raid counters, trade list, Battle League, events, how search works) gets its own page and a link in the `.pages` menu at the top. "Jump to" is only for sections further down the main page. Don't add the smaller guides to the menu: they're in the footer.
+- Appearance: Automatic, Light and Dark, near the bottom of every page (Matt chose the bottom over the title bar, Dec 2026). He tried themes based on a dive watch, but they didn't come across well enough to be a feature. More themes may come later, so the site is built for them: see "Themes" below.
 - New features get GoatCounter events through `track()`, named like the existing ones (e.g. `open-…`, `copy-…`). Record what kind of thing was used, never the full search text.
 - When features change, update the Features list in README.md.
 
@@ -33,6 +34,9 @@ There is no build step. The files in the repo are the site.
 | File | What it is |
 |---|---|
 | `index.html` | The main page: styles, page layout and nearly all its code. About 900 lines. |
+| `themes.css` | Every colour on the site, one block per theme. Also the look of the Appearance buttons. |
+| `themes.js` | Works out which theme to use, remembers the choice and adds the Appearance buttons. |
+| `scripts/check-themes.mjs` | Checks that every theme can be read and reaches every page. Run it by hand after changing a colour. |
 | `search-words.js` | Every tappable term (`GROUPS`) and the code for the "Finds: …" line. Used by `index.html`. |
 | `qrcode.js` | Draws the QR code for the QR button. Someone else's code (qrcode-generator 2.0.4 by Kazuhiko Arase, MIT licence), copied in unchanged. Only fetched when QR is tapped. Don't edit it, and keep its licence note. |
 | `pokemon-data.js` | List of every Pokémon (`window.PGS_DEX`). |
@@ -46,7 +50,7 @@ There is no build step. The files in the repo are the site.
 
 ### index.html, top to bottom
 
-Page sections (by id): title (scrolls away), pinned header (output box, Copy, mode buttons, Clear all, Share link, QR, "Add to my search"), `.pages` menu, Jump to row, `presets-sec` (ready-made), `ranges-sec` (Pokémon name, number ranges, tag, move name; open by default), `added-sec` (your added terms), `lists` (the tap-to-pick terms, drawn by code), `saved-sec`, `paste-sec`, footer.
+Page sections (by id): title (scrolls away), pinned header (output box, Copy, mode buttons, Clear all, Share link, QR, "Add to my search"), `.pages` menu, Jump to row, `presets-sec` (ready-made), `ranges-sec` (Pokémon name, number ranges, tag, move name; open by default), `added-sec` (your added terms), `lists` (the tap-to-pick terms, drawn by code), `saved-sec`, `paste-sec`, footer (starting with the Appearance buttons, which `themes.js` adds).
 
 The code is split into commented blocks, in this order:
 
@@ -65,6 +69,23 @@ The code is split into commented blocks, in this order:
 10. **Battle League**: moved to `guides/battle-league.html` in Dec 2026 (see Guide pages). The lines at the top of `index.html` that pass on old links cover `#pvp-sec` too.
 11. Paste, Jump to, usage stats, feedback link, start-up, and registering `sw.js`.
 
+### Themes
+
+- Every page loads `themes.js`, then `themes.css`, before its own styles. The script runs before anything is drawn, so a page never flashes the wrong colours. It marks the page with the theme (`data-look`) and whether that's based on light or dark (`data-base`), and `themes.css` does the rest.
+- Automatic is the default. It follows the phone and saves nothing.
+- **Never set a colour on a page or in another style file.** Use a name from the Light list in `themes.css`, such as `var(--accent)`. The few that never change (coffee button, badges, QR code) are listed in the checker. Never check for dark mode anywhere else either, or that part will ignore what people picked.
+- Use the name that matches the job, even where two share a colour today. Copy is `--accent`, Any of is `--any` and links are `--link`, so a theme can change one without the others.
+- Keep Must have green, Any of blue and Exclude red in every theme.
+
+**To add a theme** (tried out in Dec 2026 with an orange and blue one: these two edits reached every part of all nine pages):
+
+1. Show Matt a mock-up first. He likes to see a look before deciding.
+2. In `themes.js`, add a line to `THEMES`, such as `{id:"ocean",name:"Ocean",base:"dark"}`. `base` is the theme it starts from.
+3. In `themes.css`, add `:root[data-look="ocean"]{…}` below Dark, with only the colours that are different.
+4. Run `node scripts/check-themes.mjs` and fix what it lists. Then bump `sw.js` (trap 1).
+
+Don't change an `id` once it's live, or people lose their choice. If a theme is removed, anyone using it goes back to Automatic.
+
 ### Feedback form
 
 The footer's feedback button opens a Google Form owned by Matt, with the current search filled in. Answers go to his private Google Sheet. Never put answers or contact details in this repo: it's public. The link and the question's number (`entry.1035991933`) are in `index.html`. If Matt remakes the form or that question, update them.
@@ -73,7 +94,7 @@ The footer's feedback button opens a Google Form owned by Matt, with the current
 
 Don't rename or change the format of these, or people lose their saved searches and old links stop working. If a format must change, read the old format too (the trade list already does this for an older layout).
 
-- Phone storage: `pgs-saved` (saved searches, up to 50), `pgs-last` (last search), `pgs-tradelist` (trade list), `pgs-trade-allshiny` ("All shiny" is on), `pgs-trade-tradable` ("Only ones I can trade" is on), `pgs-friend-done` (don't show "Tell a friend" again). `pgs-pvp-top` is an old setting that the page now deletes.
+- Phone storage: `pgs-saved` (saved searches, up to 50), `pgs-last` (last search), `pgs-tradelist` (trade list), `pgs-trade-allshiny` ("All shiny" is on), `pgs-trade-tradable` ("Only ones I can trade" is on), `pgs-friend-done` (don't show "Tell a friend" again), `pgs-theme` (the theme's id, such as `"dark"`, or missing for Automatic). `pgs-pvp-top` is an old setting that the page now deletes.
 - Links: `#s=<search string>` (main page), `#add=<search string>` (from the trade and Battle League pages: joins the search already there) and `guides/trading.html#t=voltorb~hisui,vulpix~alola,flamigo` (name, then `~` and forms, `regular` included, joined with `+`; then `shiny`, then any "More" options, as in `vulpix~alola+shiny` or `pikachu~shiny+costume`; a last `~tradable` means "Only ones I can trade" is on). Trade links shared before the move start at the main page instead.
 
 ### pokemon-data.js
@@ -101,7 +122,7 @@ One line per Pokémon in Pokédex order: `[name, forms, family id]`. Position in
 
 ### Guide pages
 
-- A new guide needs adding to (as well as the `.pages` menu, if it's a major feature) `sitemap.xml`, the footer list in `index.html`, README.md, the "More guides" list on each guide, and the list in `scripts/update-events.mjs`.
+- A new guide needs the same two theme lines at the top as the others (`themes.js`, then `themes.css`, before `guides.css`). It also needs adding to (as well as the `.pages` menu, if it's a major feature) `sitemap.xml`, the footer list in `index.html`, README.md, the "More guides" list on each guide, and the list in `scripts/update-events.mjs`.
 - On every guide except raid counters (and the friends list searches on the search guide, which have no "Open in builder" because the builder only makes Pokémon searches), each search appears three times on its card: shown, in `data-copy`, and encoded in the "Open in builder" link. Change all three.
 - `guides/raid-counters.html` has a type picker (`guides/raid-picker.js`). It takes this week's bosses from `data/events.json`, and its type match-ups from `guides/type-chart.js`, which `scripts/update-events.mjs` also uses. Links like `raid-counters.html#fire,flying` or `#ice,steel,max,best,sturdy` fill it in.
 - **Max Battle searches** (`maxSearch()` in `guides/type-chart.js`): the game can't search by Max move type, so Dynamax goes by fast move and Gigantamax goes by name. Matt tested this in the game in Dec 2026. The full list of other Dynamax bosses isn't in our source, so people pick the types and tick "Max Battle".
@@ -112,11 +133,11 @@ One line per Pokémon in Pokédex order: `[name, forms, family id]`. Position in
 
 ## Traps and gotchas
 
-1. **Bump the offline copy's version.** `sw.js` has `const CACHE = "pgs-vN"`. Phones keep `pokemon-data.js`, icons and the manifest from the offline copy until that changes. Add 1 to it in every change that touches `index.html`, `pokemon-data.js`, `search-words.js`, `qrcode.js`, `guides/guides.css`, `guides/guides.js`, `guides/type-chart.js`, `guides/raid-picker.js`, `guides/trade-builder.js`, `guides/trade-builder.css`, `guides/search-syntax.css`, `guides/search-syntax.js`, `guides/battle-league.css`, `guides/battle-league.js`, an icon or the manifest. If the page needs a new file to work offline, add it to `FILES`.
+1. **Bump the offline copy's version.** `sw.js` has `const CACHE = "pgs-vN"`. Phones keep `pokemon-data.js`, icons and the manifest from the offline copy until that changes. Add 1 to it in every change that touches `index.html`, `themes.css`, `themes.js`, `pokemon-data.js`, `search-words.js`, `qrcode.js`, `guides/guides.css`, `guides/guides.js`, `guides/type-chart.js`, `guides/raid-picker.js`, `guides/trade-builder.js`, `guides/trade-builder.css`, `guides/search-syntax.css`, `guides/search-syntax.js`, `guides/battle-league.css`, `guides/battle-league.js`, an icon or the manifest. If the page needs a new file to work offline, add it to `FILES`.
 2. **A robot also saves to main.** The workflow commits `data/pvp.json`, `data/events.json` and `guides/events.html` whenever leagues, rankings or events change. Always start from the latest main, and fetch and rebase before pushing. Never edit `data/pvp.json` by hand: use `--add-week` or the script. The `checked` times in the repo's copy can look days old. That's normal, because the robot only commits when real data changes, while the published copy carries the fresh times.
 3. **The workflow is the publisher.** GitHub Pages is set to publish from GitHub Actions, not from the branch. If the workflow breaks (even a typo in the `.yml`), the site stops updating. The 20-second pause before publishing is there for a known GitHub fault, so leave it in. If a run says "in progress deployment", check **Settings > Pages > Source** is set to GitHub Actions: if it's on "Deploy from a branch", the site publishes twice and the two clash. Everything except `.git`, `.github`, `scripts` and `_site` gets published, including these notes.
 4. **iPhone zoom and sideways shift.** All text boxes must stay at 16px or larger (`input,textarea,select{font-size:16px!important}`), or Safari zooms in when they're tapped. Matt approved `maximum-scale=1` in the viewport tag in Nov 2026 after testing, but a later commit dropped it by accident. Check with Matt before changing the viewport tag. Don't remove the "snap back to the left edge" code (`focusout`).
 5. **How the game reads a string.** `&` = AND, `,` = OR, `!` = NOT, and commas group before ampersands (`a&b,c&!d` = a AND (b OR c) AND NOT d). `build()` always puts plain must-haves first, then the any-of group, then any extra pasted OR groups, then excludes. Names match from the start (`mew` finds Mewtwo). Search words are English only.
 6. **Pushing from Claude's workspace.** Clone shallow (`--depth 1`) and push with `git -c push.negotiate=true push -u origin <branch>`. If a push is refused as too large, fetch main with a depth and rebase onto it.
-7. **You can't see the live site.** Requests from Claude's workspace to github.io are usually blocked. To check the page, load `index.html` in a headless browser (e.g. jsdom) with `pokemon-data.js` and `search-words.js` inlined, and leave the final check to Matt on his phone.
+7. **You can't see the live site.** Requests from Claude's workspace to github.io are usually blocked. To check the page, load `index.html` in a headless browser (e.g. jsdom) with `themes.css`, `themes.js`, `pokemon-data.js` and `search-words.js` inlined, and leave the final check to Matt on his phone.
 8. **Keep the Google tag.** The `google-site-verification` line near the top of `index.html` proves to Google Search Console that Matt owns the site. Removing it cuts off his Google search stats.
