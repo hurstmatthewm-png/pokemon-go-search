@@ -21,8 +21,8 @@ Build Pokémon GO search strings by tapping instead of typing. Pick what you wan
 - Stack searches: turn on “Add to my search” at the top, and ready-made searches, saved searches, “Open in builder” and Paste add to what's already in the builder instead of replacing it (e.g. a Battle League ranking plus the Great League IV shape)
 - Links at the top to each page: raid counters, trade list builder, Battle League, this week’s events and how search works
 - Picks up where you left off
-- Share a search, or the site itself, with a friend
-- Send nearby: show a QR code for a friend to scan, or AirDrop or Quick Share a link. Either one opens a page with one big Copy button, without touching your friend's own searches
+- Share a search with a friend: a QR code to scan, Message, AirDrop or Quick Share, or any other app. The QR code and AirDrop open the search in the builder, ready to copy or change
+- Tell a friend about the site
 - Paste in any search string to edit it
 - Send feedback: a short form with no login, with your current search filled in
 - [Trade list builder](https://hurstmatthewm-png.github.io/pokemon-go-search/guides/trading.html), on its own page: pick shinies, regular or regional forms (e.g. Hisuian Voltorb but not Kanto Voltorb, or the other way round), costumes, backgrounds, Gigantamax, Dynamax and size, or only Pokémon you can still trade, with name suggestions, Pokédex numbers, pasted search strings, spell-checking and shareable lists

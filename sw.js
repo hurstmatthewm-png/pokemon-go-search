@@ -1,7 +1,7 @@
 // Lets the site open with no signal once it has been visited.
 // The page itself is fetched fresh when online (so updates show up straight away)
 // and falls back to the saved copy when offline.
-const CACHE = "pgs-v30";
+const CACHE = "pgs-v31";
 const FILES = [
   "./",
   "./index.html",
@@ -25,9 +25,7 @@ const FILES = [
   "./guides/search-syntax.js",
   "./guides/battle-league.html",
   "./guides/battle-league.css",
-  "./guides/battle-league.js",
-  "./guides/copy.html",
-  "./guides/copy.js"
+  "./guides/battle-league.js"
 ];
 
 self.addEventListener("install", e => {

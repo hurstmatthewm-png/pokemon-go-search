@@ -128,14 +128,15 @@ Then Clear all, turn the switch off, paste `4*,shiny`, turn it on and tap "Shini
 
 After building `4*&shiny,lucky&!traded`, the web address must end in `#s=4*%26shiny%2Clucky%26!traded`. Opening that link in a new tab must load the same search.
 
-### Send nearby
+### Share panel
 
-- With `4*&shiny,lucky&!traded` in the builder, Send nearby opens a panel with a QR code. The button under the code must share only a link, with no text. It ends in `guides/copy.html#s=4*%26shiny%2Clucky%26!traded`.
+- With `4*&shiny,lucky&!traded` in the builder, Share link opens a panel with a QR code and three buttons:
+  - Message opens a text with only the search filled in, and no link.
+  - AirDrop (Quick Share on Android) shares only a link, with no text. It's the main page's address, ending in `#s=4*%26shiny%2Clucky%26!traded`.
+  - More options shares the search, plus a link to the main page ending in `#s=4*%26shiny%2Clucky%26!traded`.
+- Where the browser can't share, More options and AirDrop are replaced by Copy link.
 - Scanning the QR code gives a link that shows the same search. Check `4*` on its own too: the `*` must not go missing.
-- A search too long to scan well (such as `1,2,3` and so on up to 400) shows no code, says so, and still offers the button.
-- Opening it shows "Finds: 4★ 100%, (shiny or lucky), not traded". Copy gives exactly the same search back.
-- Opening it must not change `pgs-last` (the friend's own last search).
-- `guides/copy.html` with nothing after it, or a broken link such as `#s=%E0%A4%A`, says there's no search in the link.
+- A search too long to scan well (such as `1,2,3` and so on up to 400) shows no code, says so, and still offers the buttons.
 
 ### Battle League data script
 
@@ -167,7 +168,8 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 - [ ] Ready-made searches is closed when the page opens. Open it, and tap two of them.
 - [ ] Save a search with a name, reload the page, and it's still in "Your saved searches". Delete it (tap ✕ twice).
 - [ ] Reload the page: your last search comes back.
-- [ ] Share link opens the share sheet. The link opens the same search.
+- [ ] Share link opens a panel with a QR code, Message, AirDrop and More options. Clear all, Share link and Add to my search all fit on one row.
+- [ ] More options opens the usual share sheet. The link opens the same search.
 - [ ] Paste a string and tap Load: terms light up.
 - [ ] Turn on "Add to my search", then tap a ready-made search: it adds to the search instead of replacing it.
 
@@ -175,12 +177,12 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 - [ ] Copy a search: a "Tell a friend" bar appears at the bottom, and goes away after about 10 seconds.
 - [ ] Copy another in the same visit: the bar doesn't come back.
 - [ ] Reload, copy again, and tap ✕ on the bar. Reload and copy once more: it stays away for good.
-- [ ] Share link, Share list, and Share on the raid counters page, sent by iMessage: one message with only the search, and a separate link. Copy the first message and paste it into the game: it works as is.
-- [ ] Pick only `4*`, tap Send nearby, and scan the code with another phone's camera: the Copy page opens and shows `4*`. Try a long one too, such as Transfer junk.
-- [ ] Close the panel with Close, and by tapping outside it.
-- [ ] Send nearby, then "AirDrop instead", to another iPhone: after Accept, a page opens with one big Copy button and nothing else arrives. Tap Copy and paste into the game.
-- [ ] On that other iPhone, open the main page: its own last search is still there.
-- [ ] Tap Send nearby with nothing picked: it says "Pick terms first".
+- [ ] Message: a new text opens with only the search in it. Send it, copy it, and paste it into the game.
+- [ ] More options (under Share link), Share list, and Share on the raid counters page, sent by iMessage: one message with only the search, and a separate link. Copy the first message and paste it into the game: it works as is.
+- [ ] Pick only `4*`, tap Share link, and scan the code with another phone's camera: the builder opens with `4*` filled in. Try a long one too, such as Transfer junk.
+- [ ] Close the panel with ✕, and by tapping outside it.
+- [ ] Share link, then AirDrop, to another iPhone: after Accept, the builder opens with the search filled in, and nothing else arrives.
+- [ ] Tap Share link with nothing picked: it says "Pick some terms first".
 - [ ] Open the shared raid link: the same types and tick boxes are filled in.
 
 **Trade list** (its own page: `guides/trading.html`)
