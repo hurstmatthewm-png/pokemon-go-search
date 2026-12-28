@@ -1,4 +1,4 @@
-// The page a "Send nearby" link opens: shows the search from the web address (#s=...) with one big Copy button.
+// The page that a shared QR code or AirDrop link opens: shows the search from the web address (#s=...) with one big Copy button.
 // It never reads or changes anything saved on the phone, so a friend's own searches are safe.
 // Phones only allow copying after a tap, so it can't copy by itself when the page opens.
 (function(){

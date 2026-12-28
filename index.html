@@ -140,14 +140,19 @@ passOnOldLinks();
   #friend span{flex:1}
   #friend-go{min-height:44px;white-space:nowrap}
   #friend-close{min-height:44px;min-width:44px;padding:0;border:0;background:transparent;color:var(--muted)}
-  /* Send nearby panel. The code stays black on white in dark mode, so cameras can read it */
-  #near{width:min(360px,calc(100vw - 28px));padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink)}
-  #near::backdrop{background:rgba(0,0,0,.55)}
-  .near-in{display:flex;flex-direction:column;gap:10px;padding:14px}
-  .near-in h2,.near-in p{margin:0;text-align:center}
-  .near-in p{font-size:15px;line-height:1.4}
-  .near-in button{min-height:46px}
-  #near-qr{width:100%;border-radius:10px;background:#fff}
+  /* Share panel. The code stays black on white in dark mode, so cameras can read it */
+  #sharing{width:min(360px,calc(100vw - 28px));padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink)}
+  #sharing::backdrop{background:rgba(0,0,0,.55)}
+  .sh{display:flex;flex-direction:column;gap:10px;padding:6px 14px 14px}
+  .sh-top{display:flex;align-items:center;justify-content:space-between}
+  .sh-top h2{margin:0}
+  #share-close{min-height:44px;min-width:44px;margin-right:-12px;padding:0;border:0;background:transparent;color:var(--muted)}
+  #share-qr{width:100%;border-radius:10px;background:#fff}
+  #share-msg{margin:0;text-align:center;font-size:15px;line-height:1.4}
+  .sh-pair{display:flex;gap:10px}
+  .sh-btn{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:600;text-decoration:none}
+  .sh-pair .sh-btn{background:var(--any);border-color:var(--any);color:#fff}
+  .sh [hidden],.sh-pair:not(:has(>:not([hidden]))){display:none}
   .guides{list-style:none;margin:-6px 0 12px;padding:0;font-size:14px}
   .guides a{display:inline-block;padding:7px 0}
   details.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
@@ -189,7 +194,6 @@ passOnOldLinks();
   <div class="row acts">
     <button id="clear">Clear all</button>
     <button id="share">Share link</button>
-    <button id="nearby" type="button" title="Show a QR code to scan, or send a link by AirDrop or Quick Share">Send nearby</button>
     <button id="stack" type="button" class="stack-toggle" aria-pressed="false" title="When on, ready-made searches, saved searches, Open in builder and Paste add to your search instead of replacing it">＋ Add to my search</button>
   </div>
 </header>
@@ -293,13 +297,17 @@ passOnOldLinks();
   <button type="button" id="friend-close" aria-label="Close">✕</button>
 </div>
 
-<dialog id="near" aria-labelledby="near-title">
-  <div class="near-in">
-    <h2 id="near-title">Send nearby</h2>
-    <canvas id="near-qr" role="img" aria-label="QR code that opens this search on another phone" hidden></canvas>
-    <p id="near-msg" role="status"></p>
-    <button type="button" id="near-go" class="primary">AirDrop instead</button>
-    <button type="button" id="near-close">Close</button>
+<dialog id="sharing" aria-labelledby="share-title">
+  <div class="sh">
+    <div class="sh-top"><h2 id="share-title">Share this search</h2><button type="button" id="share-close" aria-label="Close">✕</button></div>
+    <canvas id="share-qr" role="img" aria-label="QR code that opens this search on another phone" hidden></canvas>
+    <p id="share-msg" role="status"></p>
+    <div class="sh-pair">
+      <a id="share-text" class="sh-btn" href="sms:">Message</a>
+      <button type="button" id="share-near" class="sh-btn">AirDrop</button>
+    </div>
+    <button type="button" id="share-more" class="sh-btn">More options</button>
+    <button type="button" id="share-copy" class="sh-btn">Copy link</button>
   </div>
 </dialog>
 
@@ -815,40 +823,28 @@ render=function(){
   store(LAST_KEY,str||null);
   try{history.replaceState(null,"",str?"#s="+encodeURIComponent(str):location.pathname+location.search);}catch(e){}
 };
-document.getElementById("share").addEventListener("click",function(){
-  var b=this,str=build().str;
-  if(!str){flash(b,"Pick some terms first");return;}
-  var url=location.origin+location.pathname+"#s="+encodeURIComponent(str);
-  track("share-link","Shared a link");
-  if(navigator.share){
-    // The message is only the search, so a friend can copy it and paste it straight into the game.
-    // iMessage sends the link as its own separate message. Don't add any words to "text".
-    navigator.share({text:str,url:url}).catch(function(){});
-  }else if(navigator.clipboard&&window.isSecureContext){
-    navigator.clipboard.writeText(url).then(function(){flash(b,"Link copied!");},function(){prompt("Copy this link:",url);});
-  }else prompt("Copy this link:",url);
-});
 
-// "Send nearby" opens a small panel: a QR code to scan, and a button for AirDrop or Quick Share.
-// Both give only a link, because sending the text as well makes AirDrop messy.
-// The link opens guides/copy.html: one big Copy button, and nothing that touches the friend's own searches.
+// "Share link" opens a panel with every way to share: a QR code, Message, AirDrop (or Quick Share) and More options.
+// The QR code and AirDrop give only a link to guides/copy.html: one big Copy button, and nothing that touches the
+// friend's own searches. Sending text as well makes AirDrop messy.
+// Message sends only the search. More options sends the search, plus a link to this page.
 (function(){
-  var panel=document.getElementById("near"),canvas=document.getElementById("near-qr"),msg=document.getElementById("near-msg"),go=document.getElementById("near-go");
+  function el(id){return document.getElementById(id);}
+  var panel=el("sharing"),canvas=el("share-qr"),msg=el("share-msg"),text=el("share-text"),near=el("share-near"),more=el("share-more"),copy=el("share-copy");
   var QR_MAX=15; // the busiest code allowed (QR sizes run from 1 to 40): anything denser is hard to scan off a phone screen
-  var url="",asked=0;
-  var apple=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
-  go.textContent=!navigator.share?"Copy link":apple?"AirDrop instead":"Share instead";
-  // The same link, a little shorter: "&" and "," don't need coding here. A symbol at the very end does (as in 4*),
+  var search="",pageUrl="",copyUrl="",asked=0;
+  var apple=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent),android=/Android/.test(navigator.userAgent),canShare=!!navigator.share;
+  // Only show what this phone or computer can do
+  text.hidden=!(apple||android);
+  near.hidden=!(canShare&&(apple||android));
+  near.textContent=apple?"AirDrop":"Quick Share";
+  more.hidden=!canShare;
+  copy.hidden=canShare;
+  // The QR code's link is a little shorter: "&" and "," don't need coding here. A symbol at the very end does (as in 4*),
   // or some cameras leave it off the link.
-  function qrLink(str){
-    var s=encodeURIComponent(str).replace(/%26/g,"&").replace(/%2C/g,",");
-    return url.split("#")[0]+"#s="+s.replace(/[^a-z0-9]$/i,function(c){return "%"+c.charCodeAt(0).toString(16).toUpperCase();});
-  }
-  function send(){
-    track("send-nearby-link","Sent a link from Send nearby");
-    if(navigator.share)navigator.share({url:url}).catch(function(){});
-    else if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(url).then(function(){flash(go,"Link copied!");},function(){prompt("Copy this link:",url);});
-    else prompt("Copy this link:",url);
+  function qrLink(){
+    var s=encodeURIComponent(search).replace(/%26/g,"&").replace(/%2C/g,",");
+    return copyUrl.split("#")[0]+"#s="+s.replace(/[^a-z0-9]$/i,function(c){return "%"+c.charCodeAt(0).toString(16).toUpperCase();});
   }
   // qrcode.js is only fetched the first time someone needs it
   function withQr(done,failed){
@@ -866,24 +862,45 @@ document.getElementById("share").addEventListener("click",function(){
     for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(q.isDark(y,x))c.fillRect((x+edge)*px,(y+edge)*px,px,px);
     return true;
   }
-  document.getElementById("nearby").addEventListener("click",function(){
-    var b=this,str=build().str,turn=++asked;
-    if(!str){flash(b,"Pick terms first");return;}
-    url=new URL("guides/copy.html",location.origin+location.pathname).href+"#s="+encodeURIComponent(str);
-    track("send-nearby","Tapped Send nearby");
-    if(!panel.showModal){send();return;} // older phones can't show the panel
+  function shareMore(){
+    track("share-more","Shared with More options");
+    // The message is only the search, so a friend can copy it and paste it straight into the game.
+    // iMessage sends the link as its own separate message. Don't add any words to "text".
+    navigator.share({text:search,url:pageUrl}).catch(function(){});
+  }
+  function copyLink(b){
+    track("share-copy-link","Copied a link to share");
+    if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(pageUrl).then(function(){flash(b,"Link copied!");},function(){prompt("Copy this link:",pageUrl);});
+    else prompt("Copy this link:",pageUrl);
+  }
+  el("share").addEventListener("click",function(){
+    var b=this,turn=++asked;
+    search=build().str;
+    if(!search){flash(b,"Pick some terms first");return;}
+    pageUrl=location.origin+location.pathname+"#s="+encodeURIComponent(search);
+    copyUrl=new URL("guides/copy.html",location.origin+location.pathname).href+"#s="+encodeURIComponent(search);
+    track("share-link","Tapped Share link");
+    if(!panel.showModal){if(canShare)shareMore();else copyLink(b);return;} // older phones can't show the panel
+    // "?&body=" is the version that both iPhone and Android understand. Only the search goes in the message.
+    text.href="sms:?&body="+encodeURIComponent(search);
     canvas.hidden=true;msg.textContent="";
     panel.showModal();
     withQr(function(){
       if(turn!==asked)return;
-      var ok=draw(qrLink(str));
+      var ok=draw(qrLink());
       canvas.hidden=!ok;
-      msg.textContent=ok?"Scan with the phone’s camera, open the link, then tap Copy.":"This search is too long for a QR code to scan well. "+(navigator.share?"Send it with the button below.":"Copy the link instead.");
-      if(!ok)track("send-nearby-too-long","Search too long for a QR code");
-    },function(){if(turn===asked)msg.textContent="The QR code couldn’t load. You can still send the link.";});
+      msg.textContent=ok?"Scan with the phone’s camera":"This search is too long for a QR code to scan well.";
+      if(!ok)track("share-qr-too-long","Search too long for a QR code");
+    },function(){if(turn===asked)msg.textContent="The QR code couldn’t load.";});
   });
-  go.addEventListener("click",send);
-  document.getElementById("near-close").addEventListener("click",function(){panel.close();});
+  text.addEventListener("click",function(){track("share-message","Shared by Message");});
+  near.addEventListener("click",function(){
+    track("share-nearby","Shared by "+near.textContent);
+    navigator.share({url:copyUrl}).catch(function(){});
+  });
+  more.addEventListener("click",shareMore);
+  copy.addEventListener("click",function(){copyLink(copy);});
+  el("share-close").addEventListener("click",function(){panel.close();});
   panel.addEventListener("click",function(e){if(e.target===panel)panel.close();}); // a tap outside the panel
 })();
 
