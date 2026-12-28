@@ -128,6 +128,13 @@ Then Clear all, turn the switch off, paste `4*,shiny`, turn it on and tap "Shini
 
 After building `4*&shiny,lucky&!traded`, the web address must end in `#s=4*%26shiny%2Clucky%26!traded`. Opening that link in a new tab must load the same search.
 
+### Send nearby
+
+- With `4*&shiny,lucky&!traded` in the builder, Send nearby must share only a link, with no text. It ends in `guides/copy.html#s=4*%26shiny%2Clucky%26!traded`.
+- Opening it shows "Finds: 4★ 100%, (shiny or lucky), not traded". Copy gives exactly the same search back.
+- Opening it must not change `pgs-last` (the friend's own last search).
+- `guides/copy.html` with nothing after it, or a broken link such as `#s=%E0%A4%A`, says there's no search in the link.
+
 ### Battle League data script
 
 These come from `scripts/update-pvp-data.mjs` (run with Node):
@@ -167,6 +174,9 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 - [ ] Copy another in the same visit: the bar doesn't come back.
 - [ ] Reload, copy again, and tap ✕ on the bar. Reload and copy once more: it stays away for good.
 - [ ] Share link, Share list, and Share on the raid counters page, sent by iMessage: one message with only the search, and a separate link. Copy the first message and paste it into the game: it works as is.
+- [ ] Send nearby, then AirDrop to another iPhone: after Accept, a page opens with one big Copy button and nothing else arrives. Tap Copy and paste into the game.
+- [ ] On that other iPhone, open the main page: its own last search is still there.
+- [ ] Tap Send nearby with nothing picked: it says "Pick terms first".
 - [ ] Open the shared raid link: the same types and tick boxes are filled in.
 
 **Trade list** (its own page: `guides/trading.html`)
