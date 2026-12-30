@@ -115,6 +115,8 @@ One line per Pokémon in Pokédex order: `[name, forms, family id]`. Position in
 
 - Matt wants this to run with no upkeep. **Never edit `guides/events.html` or `data/events.json` by hand**: change `scripts/update-events.mjs`.
 - It covers Community Days, Spotlight Hours, weekly raid bosses, named raid days, Max Mondays and Gigantamax days, from the same calendar as Battle League. `data/events.json` also has `raids`: every boss in raids now, for the raid counters page only. Other events don't list their Pokémon, so they're left out.
+- When several raid bosses share one slot (such as the Therian trio, Dec 2026), the calendar leaves its bosses list empty. `bossesFromShinies()` then uses its shiny list, but only if the names match the event's title.
+- The raid list comes from LeekDuck and can run late. On 30 December 2026 it had none of the regular three-star bosses. The other free feed (pokemon-go-api) copies LeekDuck, so switching doesn't help.
 - If it isn't certain which Pokémon or types are meant, it leaves that one out and adds a note to the run. Keep it that way: a wrong search is worse than none.
 - Event times are local, with no time zone. The script keeps 14 hours of slack, and `guides/guides.js` hides finished events using the visitor's own clock.
 - It emails (by failing the run) only after 3 days of trouble, then at most weekly. The Battle League script still emails straight away if the same calendar fails.
