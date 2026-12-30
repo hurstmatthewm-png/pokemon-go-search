@@ -1,6 +1,6 @@
 {
- "version": 1,
- "about": "Made by scripts/update-events.mjs. Calendar: LeekDuck via ScrapedDuck. Types: PvPoke (MIT licence).",
+ "version": 2,
+ "about": "Made by scripts/update-events.mjs. Raid line-ups: LeekDuck. Calendar: LeekDuck via ScrapedDuck. Types: PvPoke (MIT licence).",
  "events": [
   {
    "id": "shadow-dialga-in-shadow-raids-december-2026",
@@ -473,96 +473,294 @@
    ]
   }
  ],
- "raids": [
+ "lineups": [
   {
-   "name": "Party Top Hat Pikachu",
-   "star": 1,
-   "types": [
-    "electric"
+   "id": "shadow-dialga-december-2026-january-2027",
+   "title": "Shadow Dialga December 2026–January 2027",
+   "start": "2026-12-02T06:00:00",
+   "end": "2027-01-05T20:00:00",
+   "shadow": true,
+   "bosses": [
+    {
+     "name": "Shadow Dratini",
+     "star": 1,
+     "types": [
+      "dragon"
+     ]
+    },
+    {
+     "name": "Shadow Cacnea",
+     "star": 1,
+     "types": [
+      "grass"
+     ]
+    },
+    {
+     "name": "Shadow Inkay",
+     "star": 1,
+     "types": [
+      "dark",
+      "psychic"
+     ]
+    },
+    {
+     "name": "Shadow Onix",
+     "star": 3,
+     "types": [
+      "rock",
+      "ground"
+     ]
+    },
+    {
+     "name": "Shadow Lapras",
+     "star": 3,
+     "types": [
+      "water",
+      "ice"
+     ]
+    },
+    {
+     "name": "Shadow Stantler",
+     "star": 3,
+     "types": [
+      "normal"
+     ]
+    },
+    {
+     "name": "Shadow Dialga",
+     "star": 5,
+     "types": [
+      "steel",
+      "dragon"
+     ]
+    }
    ]
   },
   {
-   "name": "Jigglypuff wearing a ribbon",
-   "star": 1,
-   "types": [
-    "normal",
-    "fairy"
+   "id": "lugia-mega-glalie-december-2026",
+   "title": "Lugia and Mega Glalie in Raids",
+   "start": "2026-12-23T06:00:00",
+   "end": "2026-12-29T22:00:00",
+   "bosses": [
+    {
+     "name": "Lugia",
+     "star": 5,
+     "types": [
+      "psychic",
+      "flying"
+     ]
+    },
+    {
+     "name": "Mega Glalie",
+     "star": 0,
+     "types": [
+      "ice"
+     ]
+    }
    ]
   },
   {
-   "name": "Hoothoot wearing a New Year's outfit",
-   "star": 1,
-   "types": [
-    "normal",
-    "flying"
+   "id": "new-years-2027",
+   "title": "New Year's 2027 (Lugia and Mega Glalie)",
+   "start": "2026-12-29T10:00:00",
+   "end": "2026-12-30T06:00:00",
+   "tag": "event",
+   "bosses": [
+    {
+     "name": "Party Top Hat Pikachu",
+     "star": 1,
+     "types": [
+      "electric"
+     ]
+    },
+    {
+     "name": "Jigglypuff wearing a ribbon",
+     "star": 1,
+     "types": [
+      "normal",
+      "fairy"
+     ]
+    },
+    {
+     "name": "Hoothoot wearing a New Year's outfit",
+     "star": 1,
+     "types": [
+      "normal",
+      "flying"
+     ]
+    },
+    {
+     "name": "Lugia",
+     "star": 5,
+     "types": [
+      "psychic",
+      "flying"
+     ]
+    },
+    {
+     "name": "Mega Glalie",
+     "star": 0,
+     "types": [
+      "ice"
+     ]
+    }
    ]
   },
   {
-   "name": "Lugia",
-   "star": 5,
-   "types": [
-    "psychic",
-    "flying"
+   "id": "new-years-2027-therian-formes",
+   "title": "New Year's 2027 (Therian Formes and Mega Falinks)",
+   "start": "2026-12-30T06:00:00",
+   "end": "2027-01-04T20:00:00",
+   "tag": "event",
+   "bosses": [
+    {
+     "name": "Party Top Hat Pikachu",
+     "star": 1,
+     "types": [
+      "electric"
+     ]
+    },
+    {
+     "name": "Jigglypuff wearing a ribbon",
+     "star": 1,
+     "types": [
+      "normal",
+      "fairy"
+     ]
+    },
+    {
+     "name": "Hoothoot wearing a New Year's outfit",
+     "star": 1,
+     "types": [
+      "normal",
+      "flying"
+     ]
+    },
+    {
+     "name": "Galarian Mr. Mime",
+     "star": 3,
+     "types": [
+      "ice",
+      "psychic"
+     ]
+    },
+    {
+     "name": "Aggron",
+     "star": 3,
+     "types": [
+      "steel",
+      "rock"
+     ]
+    },
+    {
+     "name": "Hisuian Avalugg",
+     "star": 3,
+     "types": [
+      "ice",
+      "rock"
+     ]
+    },
+    {
+     "name": "Tornadus (Therian)",
+     "star": 5,
+     "types": [
+      "flying"
+     ]
+    },
+    {
+     "name": "Thundurus (Therian)",
+     "star": 5,
+     "types": [
+      "electric",
+      "flying"
+     ]
+    },
+    {
+     "name": "Landorus (Therian)",
+     "star": 5,
+     "types": [
+      "ground",
+      "flying"
+     ]
+    },
+    {
+     "name": "Mega Falinks",
+     "star": 0,
+     "types": [
+      "fighting"
+     ]
+    }
    ]
   },
   {
-   "name": "Mega Glalie",
-   "star": 0,
-   "types": [
-    "ice"
+   "id": "therian-formes-mega-falinks-december-2026",
+   "title": "Tornadus, Thundurus, and Landorus (Therian Formes) and Mega Falinks in Raids",
+   "start": "2026-12-30T06:00:00",
+   "end": "2027-01-05T22:00:00",
+   "bosses": [
+    {
+     "name": "Tornadus (Therian)",
+     "star": 5,
+     "types": [
+      "flying"
+     ]
+    },
+    {
+     "name": "Thundurus (Therian)",
+     "star": 5,
+     "types": [
+      "electric",
+      "flying"
+     ]
+    },
+    {
+     "name": "Landorus (Therian)",
+     "star": 5,
+     "types": [
+      "ground",
+      "flying"
+     ]
+    },
+    {
+     "name": "Mega Falinks",
+     "star": 0,
+     "types": [
+      "fighting"
+     ]
+    }
    ]
   },
   {
-   "name": "Shadow Dratini",
-   "star": 1,
-   "types": [
-    "dragon"
+   "id": "mega-latios-january-2027",
+   "title": "Mega Latios in Raids",
+   "start": "2027-01-06T06:00:00",
+   "end": "2027-01-12T22:00:00",
+   "bosses": [
+    {
+     "name": "Mega Latios",
+     "star": 0,
+     "types": [
+      "dragon",
+      "psychic"
+     ]
+    }
    ]
   },
   {
-   "name": "Shadow Cacnea",
-   "star": 1,
-   "types": [
-    "grass"
-   ]
-  },
-  {
-   "name": "Shadow Inkay",
-   "star": 1,
-   "types": [
-    "dark",
-    "psychic"
-   ]
-  },
-  {
-   "name": "Shadow Onix",
-   "star": 3,
-   "types": [
-    "rock",
-    "ground"
-   ]
-  },
-  {
-   "name": "Shadow Lapras",
-   "star": 3,
-   "types": [
-    "water",
-    "ice"
-   ]
-  },
-  {
-   "name": "Shadow Stantler",
-   "star": 3,
-   "types": [
-    "normal"
-   ]
-  },
-  {
-   "name": "Shadow Dialga",
-   "star": 5,
-   "types": [
-    "steel",
-    "dragon"
+   "id": "shadow-palkia-january-2027",
+   "title": "Shadow Palkia January 2027",
+   "start": "2027-01-06T06:00:00",
+   "end": "2027-02-02T22:00:00",
+   "shadow": true,
+   "bosses": [
+    {
+     "name": "Shadow Palkia",
+     "star": 5,
+     "types": [
+      "water",
+      "dragon"
+     ]
+    }
    ]
   }
  ]
