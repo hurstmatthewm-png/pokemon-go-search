@@ -590,6 +590,28 @@
      ]
     },
     {
+     "name": "Alolan Raichu",
+     "star": 3,
+     "types": [
+      "electric",
+      "psychic"
+     ]
+    },
+    {
+     "name": "Primeape",
+     "star": 3,
+     "types": [
+      "fighting"
+     ]
+    },
+    {
+     "name": "Absol",
+     "star": 3,
+     "types": [
+      "dark"
+     ]
+    },
+    {
      "name": "Lugia",
      "star": 5,
      "types": [
