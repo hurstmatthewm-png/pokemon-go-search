@@ -73,9 +73,11 @@
     ],seen={};
     function add(tab,row,p,max){
       if(!Array.isArray(p.types)||!p.types.length||!p.types.every(function(t){return T.TYPES.indexOf(t)>-1;}))return;
-      var id=tab+p.name;if(seen[id])return;seen[id]=1;
+      var id=tab+same(p.name);if(seen[id])return;seen[id]=1;
       (tabs[tab].rows[row]=tabs[tab].rows[row]||[]).push({name:p.name,types:p.types,max:max});
     }
+    // "Tornadus (Therian)" and "Therian Forme Tornadus" are the same boss
+    function same(n){return n.toLowerCase().replace(/[()]/g," ").replace(/\bformes?\b/g," ").split(/\s+/).filter(Boolean).sort().join(" ");}
     function shadow(n){return /^Shadow /.test(n);}
     [["On now",function(s,e){return s<=now&&now<e;}],["Next up",function(s){return s>now&&s-now<7*864e5;}]].forEach(function(row){
       events.forEach(function(e){
@@ -83,10 +85,10 @@
         e.pokemon.forEach(function(p){add(e.kind==="max"?3:shadow(p.name)?2:0,row[0],p,e.kind==="max");});
       });
     });
-    var dated={};events.forEach(function(e){if(e.kind==="raid")e.pokemon.forEach(function(p){dated[p.name]=1;});});
+    var dated={};events.forEach(function(e){if(e.kind==="raid")e.pokemon.forEach(function(p){dated[same(p.name)]=1;});});
     raids.forEach(function(p){
       var low=p.star>0&&p.star<5;
-      if(!low&&dated[p.name])return; // the calendar has exact times for this one, so trust those
+      if(!low&&dated[same(p.name)])return; // the calendar has exact times for this one, so trust those
       if(shadow(p.name))add(2,low?p.star+"-star":"On now",p);
       else add(low?1:0,low?p.star+"-star":"On now",p);
     });

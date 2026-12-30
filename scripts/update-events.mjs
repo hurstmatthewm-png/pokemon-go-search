@@ -94,6 +94,21 @@ const tidy = s => String(s).replace(/\.\d+/, "");
 
 const isBattle = kind => kind === "raid" || kind === "max";
 
+// When several bosses share one raid slot, the calendar leaves "bosses" empty and only names them under "shinies".
+// Use those, but only if they match the names in the event's title exactly. Returns null unless it's certain.
+export function bossesFromShinies(title, shinies) {
+  const m = String(title).match(/^(.+) in (?:\S+-Star |Mega |Shadow )?(?:Raid Battles|Raids)$/i);
+  if (!m || !Array.isArray(shinies) || !shinies.length) return null;
+  const base = s => norm(String(s).replace(/\(.*?\)/g, "").replace(/^\s*Shadow\s+/i, ""));
+  const forms = /\(/.test(m[1]);
+  const names = m[1].replace(/\(.*?\)/g, "").split(/,\s*and\s+|,\s*|\s+and\s+/i).map(base).filter(Boolean);
+  const found = names.map(n => shinies.filter(s => s && base(s.name) === n));
+  if (!names.length || found.some(f => !f.length || (f.length > 1 && !forms))) return null;
+  // The title says it's a special form, so the boss's name has to say which one
+  if (forms && found.some(f => f.length === 1 && !/\(.+\)/.test(f[0].name))) return null;
+  return found.flat();
+}
+
 export function readEvents(feed, dex, pokemon, prev, warnings) {
   const oldTypes = new Map(prev.flatMap(e => isBattle(e.kind) ? e.pokemon.map(p => [p.name, p.types]) : []));
   const out = [];
@@ -115,7 +130,12 @@ export function readEvents(feed, dex, pokemon, prev, warnings) {
     let kind, list, prefix = "";
     if (ev.eventType === "community-day") { kind = "community"; list = x.communityday && x.communityday.spawns; }
     else if (ev.eventType === "pokemon-spotlight-hour") { kind = "spotlight"; list = x.spotlight && (x.spotlight.list || [x.spotlight]); }
-    else if (ev.eventType === "raid-battles") { kind = "raid"; list = x.raidbattles && x.raidbattles.bosses; if (/shadow raids?/i.test(ev.name)) prefix = "Shadow "; }
+    else if (ev.eventType === "raid-battles") { kind = "raid"; list = x.raidbattles && x.raidbattles.bosses;
+      if (x.raidbattles && !(Array.isArray(list) && list.length)) {
+        list = bossesFromShinies(ev.name, x.raidbattles.shinies);
+        if (!list) warnings.push(`${ev.name}: the calendar doesn't list its bosses clearly, so it was left out`);
+      }
+      if (/shadow raids?/i.test(ev.name)) prefix = "Shadow "; }
     else if (ev.eventType === "raid-day") {
       const m = String(ev.name).match(/^(.+?) (?:(?:Super )?(Mega|Shadow) )?Raid Day$/i);
       kind = "raid"; list = m && !/^(super|mega|shadow)\b/i.test(m[1]) ? [{ name: (m[2] ? m[2] + " " : "") + m[1] }] : null;
