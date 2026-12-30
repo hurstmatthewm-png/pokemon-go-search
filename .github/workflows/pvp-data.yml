@@ -3,12 +3,14 @@
 # Runs every 6 hours, whenever main changes, and on demand (Actions tab > this workflow > Run workflow).
 # Each run:
 #   1. updates data/pvp.json from LeekDuck's calendar (via ScrapedDuck) and PvPoke's rankings
-#   2. updates data/events.json and guides/events.html (this week's event searches) from the same calendar
+#   2. updates data/events.json and guides/events.html (this week's event searches) from the same calendar,
+#      plus the raid bosses from LeekDuck's own schedule
 #   3. saves those files to the repo if anything changed
 #   4. publishes the site to GitHub Pages
 # If a data source had a problem, the last good data is kept, the site is still published,
 # and the run is then marked as failed so GitHub emails you.
 # The event searches only do this once they've been broken for 3 days, then at most weekly.
+# You also get one email if LeekDuck has had no bosses listed for a size of raid for more than a day.
 # Smaller oddities (such as one calendar entry with strange dates) show as a warning on the run, with no email.
 #
 # One-off setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
@@ -138,6 +140,14 @@ jobs:
           ALERT: ${{ steps.events.outputs.alert }}
         run: |
           echo "::error::The event searches page isn't updating (the site was still published, and finished events still disappear): ${ALERT:-see the 'Update event searches' step}"
+          exit 1
+
+      - name: Report raid bosses LeekDuck hasn't listed
+        if: always() && steps.events.outputs.gap != ''
+        env:
+          GAP: ${{ steps.events.outputs.gap }}
+        run: |
+          echo "::error::$GAP. Nothing is broken, and the site was updated and published as usual. This is the only email about it."
           exit 1
 
       - name: Report data problems

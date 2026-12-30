@@ -52,7 +52,7 @@ If it saves you time, you can [buy me a coffee](https://buymeacoffee.com/muttche
 
 Pokémon names and regional form data from [PokéAPI](https://github.com/PokeAPI/pokeapi) (BSD-3-Clause).
 
-Battle League schedule from [LeekDuck](https://leekduck.com/events/) via [ScrapedDuck](https://github.com/bigfoott/ScrapedDuck). PvP rankings from [PvPoke](https://github.com/pvpoke/pvpoke) (MIT licence).
+Raid bosses from [LeekDuck](https://leekduck.com/raid-bosses/). Battle League and event dates from [LeekDuck](https://leekduck.com/events/) via [ScrapedDuck](https://github.com/bigfoott/ScrapedDuck). PvP rankings from [PvPoke](https://github.com/pvpoke/pvpoke) (MIT licence).
 
 QR codes drawn with [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase (MIT licence).
 

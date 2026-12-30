@@ -1,7 +1,8 @@
 // The type picker on the raid counters page. Pick the boss's one or two types and the search fills in.
-// This week's bosses come from data/events.json, which updates by itself. Max Battles use their own kind of search.
+// This week's bosses come from data/events.json, which updates by itself. Which ones are on now is worked out by
+// guides/raid-lineups.js, using the visitor's own clock. Max Battles use their own kind of search.
 (function(){
-  var T=window.PGS_TYPES,box=document.getElementById("picker");if(!T||!box)return;
+  var T=window.PGS_TYPES,R=window.PGS_RAIDS,box=document.getElementById("picker");if(!T||!box)return;
   function $(id){return document.getElementById(id);}
   function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
   function list(a){a=a.map(cap);return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];}
@@ -66,42 +67,47 @@
   });
   window.addEventListener("hashchange",fromLink);
 
-  // The boss buttons, in tabs. "events" have dates; "raids" is everything in raids right now, at every star level.
-  function bosses(events,raids){
-    var now=Date.now(),tabs=[
-      {name:"5-star and Mega",rows:{}},{name:"1 and 3-star",rows:{}},{name:"Shadow",rows:{}},{name:"Max Battles",rows:{}}
+  // The boss buttons, in tabs. LeekDuck's line-ups say what's on now. The calendar ("events") adds Max Battles and what's next.
+  function bosses(data){
+    if(!R)return;
+    var events=data.events||[],now=Date.now(),tabs=[
+      {name:"5-star and Mega",rows:{},gaps:[]},{name:"1 and 3-star",rows:{},gaps:[]},{name:"Shadow",rows:{},gaps:[]},{name:"Max Battles",rows:{},gaps:[]}
     ],seen={};
+    function time(s){return new Date(s).getTime();} // no time zone in the date means the visitor's own time
     function add(tab,row,p,max){
       if(!Array.isArray(p.types)||!p.types.length||!p.types.every(function(t){return T.TYPES.indexOf(t)>-1;}))return;
-      var id=tab+same(p.name);if(seen[id])return;seen[id]=1;
+      var id=tab+R.same(p.name);if(seen[id])return;seen[id]=1;
       (tabs[tab].rows[row]=tabs[tab].rows[row]||[]).push({name:p.name,types:p.types,max:max});
     }
-    // "Tornadus (Therian)" and "Therian Forme Tornadus" are the same boss
-    function same(n){return n.toLowerCase().replace(/[()]/g," ").replace(/\bformes?\b/g," ").split(/\s+/).filter(Boolean).sort().join(" ");}
-    function shadow(n){return /^Shadow /.test(n);}
-    [["On now",function(s,e){return s<=now&&now<e;}],["Next up",function(s){return s>now&&s-now<7*864e5;}]].forEach(function(row){
+    function calendar(row,fits){
       events.forEach(function(e){
-        if((e.kind!=="raid"&&e.kind!=="max")||!row[1](new Date(e.start).getTime(),new Date(e.end).getTime()))return;
-        e.pokemon.forEach(function(p){add(e.kind==="max"?3:shadow(p.name)?2:0,row[0],p,e.kind==="max");});
+        if((e.kind!=="raid"&&e.kind!=="max")||!fits(time(e.start),time(e.end)))return;
+        e.pokemon.forEach(function(p){add(e.kind==="max"?3:R.isShadow(p.name)?2:0,row,p,e.kind==="max");});
       });
+    }
+    calendar("On now",function(s,e){return s<=now&&now<e;});
+    // The calendar has exact times for 5-star and Mega bosses, so near those dates, trust it over the line-ups
+    var dated={};events.forEach(function(e){
+      if(e.kind==="raid"&&time(e.start)-864e5<=now&&now<time(e.end)+864e5)e.pokemon.forEach(function(p){dated[R.same(p.name)]=1;});
     });
-    var dated={};events.forEach(function(e){if(e.kind==="raid")e.pokemon.forEach(function(p){dated[same(p.name)]=1;});});
-    raids.forEach(function(p){
+    R.onNow(data,now,time).forEach(function(p){
       var low=p.star>0&&p.star<5;
-      if(!low&&dated[same(p.name)])return; // the calendar has exact times for this one, so trust those
-      if(shadow(p.name))add(2,low?p.star+"-star":"On now",p);
-      else add(low?1:0,low?p.star+"-star":"On now",p);
+      if(!low&&dated[R.same(p.name)])return;
+      add(R.isShadow(p.name)?2:low?1:0,low?p.star+"-star":"On now",p);
     });
-    tabs=tabs.filter(function(t){return Object.keys(t.rows).length;});
+    calendar("Next up",function(s){return s>now&&s-now<7*864e5;});
+    R.gaps(data,now,time).forEach(function(size){tabs[size==="5-star"||size==="Mega"?0:1].gaps.push(size);});
+    tabs=tabs.filter(function(t){return Object.keys(t.rows).length||t.gaps.length;});
     if(!tabs.length)return;
     function open(tab){
       Array.prototype.forEach.call($("boss-tabs").children,function(b,i){b.setAttribute("aria-pressed",tabs[i]===tab);});
       var box=$("boss-rows");box.textContent="";
-      ["On now","5-star","4-star","3-star","2-star","1-star","Next up"].forEach(function(row){
-        if(!tab.rows[row])return;
+      ["On now","5-star","Mega","4-star","3-star","2-star","1-star","Next up"].forEach(function(row){
+        var gap=tab.gaps.indexOf(row)>-1;
+        if(!tab.rows[row]&&!gap)return;
         var d=document.createElement("div"),l=document.createElement("span");
-        d.className="bosses";l.textContent=row+":";d.appendChild(l);
-        tab.rows[row].forEach(function(p){
+        d.className="bosses";l.textContent=row+(gap?": not listed yet. If you know the boss, pick its types below.":":");d.appendChild(l);
+        (tab.rows[row]||[]).forEach(function(p){
           var b=document.createElement("button");
           b.type="button";b.className="boss";b.textContent=p.name;b.setAttribute("data-boss",p.name);b.setAttribute("aria-pressed",p.name===bossName);
           b.addEventListener("click",function(){
@@ -124,5 +130,5 @@
   box.hidden=false;
   if(!fromLink())show();
   // No bosses to show (or no signal) just means that part stays hidden
-  fetch("../data/events.json").then(function(r){return r.json();}).then(function(d){bosses(d.events||[],d.raids||[]);}).catch(function(){});
+  fetch("../data/events.json").then(function(r){return r.json();}).then(bosses).catch(function(){});
 })();

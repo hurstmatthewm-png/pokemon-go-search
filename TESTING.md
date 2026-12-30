@@ -233,6 +233,8 @@ Wait a couple of minutes after the change is merged, then close and reopen the t
 - [ ] Tap Fire and Flying. It says "Doubly weak to Rock. Also weak to Water and Electric.", and the search starts `@1water,@1electric,@1rock&`.
 - [ ] Tick "Best moves only": the search becomes `@1rock&@2rock,@3rock`. Tick the second box too: `&!<fire&!<flying` is added.
 - [ ] Tap Electric and Flying: Ground isn't included.
+- [ ] "1 and 3-star" and "5-star and Mega" match what's in raids in the game. A size with no bosses says "not listed yet" instead.
+- [ ] After raids change over (usually 6 am, or 8 pm when an event ends), the old bosses are gone.
 - [ ] Tap one of this week's bosses: its types fill in. Try each tab.
 - [ ] Tap a Dynamax boss: "Max Battle" is ticked. Tap a raid boss: it's unticked.
 - [ ] Tap Ice and Steel with "Max Battle" ticked and "Best moves only" unticked: `maxmove1-&dynamax,charizard,cinderace,centiskorch,machamp,sandaconda&@1fire,@1fighting,@1ground,gigantamax`.
