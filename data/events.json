@@ -396,6 +396,29 @@
  ],
  "raids": [
   {
+   "name": "Party Top Hat Pikachu",
+   "star": 1,
+   "types": [
+    "electric"
+   ]
+  },
+  {
+   "name": "Jigglypuff wearing a ribbon",
+   "star": 1,
+   "types": [
+    "normal",
+    "fairy"
+   ]
+  },
+  {
+   "name": "Hoothoot wearing a New Year's outfit",
+   "star": 1,
+   "types": [
+    "normal",
+    "flying"
+   ]
+  },
+  {
    "name": "Lugia",
    "star": 5,
    "types": [
