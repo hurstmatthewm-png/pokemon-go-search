@@ -2,8 +2,8 @@
  "version": 1,
  "about": "Made by scripts/update-pvp-data.mjs. League calendar: LeekDuck via ScrapedDuck. Rankings: PvPoke (MIT licence).",
  "checked": {
-  "leagues": "2026-12-30T23:43:55.972Z",
-  "rankings": "2026-12-30T23:43:55.972Z"
+  "leagues": "2026-12-31T06:37:22.076Z",
+  "rankings": "2026-12-31T06:37:22.076Z"
  },
  "errors": [],
  "warnings": [],
@@ -27,6 +27,14 @@
   {
    "name": "battlefrontiermaster",
    "title": "Battle Frontier (Master League)"
+  },
+  {
+   "name": "bushido",
+   "title": "武士道カップ (Bushido Cup)"
+  },
+  {
+   "name": "capped",
+   "title": "Battle Frontier (Capped)"
   },
   {
    "name": "catch",
@@ -143,6 +151,10 @@
   {
    "name": "tsuki",
    "title": "Battle Frontier (Tsuki Cup)"
+  },
+  {
+   "name": "untapped",
+   "title": "Battle Frontier (Untapped)"
   },
   {
    "name": "willpower",
