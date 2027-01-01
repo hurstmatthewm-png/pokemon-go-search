@@ -659,6 +659,23 @@
      ]
     }
    ]
+  },
+  {
+   "id": "froslass-super-mega-raid-day-2027",
+   "title": "Froslass Super Mega Raid Day",
+   "start": "2027-01-09T14:00:00",
+   "end": "2027-01-09T17:00:00",
+   "tag": "day",
+   "bosses": [
+    {
+     "name": "Mega Froslass",
+     "star": 0,
+     "types": [
+      "ice",
+      "ghost"
+     ]
+    }
+   ]
   }
  ]
 }
